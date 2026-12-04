@@ -4,6 +4,7 @@ import { LangProvider } from './context/LangContext';
 import Navbar from './components/Navbar';
 import FooterNav from './components/FooterNav';
 import SeoManager from './components/SeoManager';
+import PwaInstallBanner from './components/PwaInstallBanner';
 import HomePage from './pages/HomePage';
 import { CssCrown } from './components/CssIcons';
 
@@ -131,6 +132,7 @@ export default function App() {
           </main>
 
           <FooterNav />
+          <PwaInstallBanner />
         </div>
       </BrowserRouter>
     </LangProvider>
