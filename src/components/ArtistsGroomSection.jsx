@@ -80,7 +80,7 @@ export default function ArtistsGroomSection({
           <div className="md:col-span-8 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#111111] bg-white px-3 py-1 rounded-full border border-[#111111]/10 font-bold">
-                <ZoviLogoMark size={20} /> Zovi — Bridal &amp; Unisex Atelier Team
+                <ZoviLogoMark size={28} /> Zovi — Bridal &amp; Unisex Atelier Team
               </div>
               <span className="text-[11px] font-semibold text-[#111111] bg-white border border-[#C59B38]/50 px-2.5 py-0.5 rounded-full">
                 Limited 4 Brides / Month

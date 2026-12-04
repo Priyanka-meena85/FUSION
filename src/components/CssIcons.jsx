@@ -54,22 +54,22 @@ export function CssCopy({ className = '' }) {
 }
 
 /**
- * Zovi Official Bridal & Unisex Atelier Emblem Badge (Uncropped 3:2 Lockup)
+ * Zovi emblem: transparent PNG, no backdrop box. Frame-free so the gold lockup
+ * sits directly on the page. `onDark` swaps to the flat-gold variant for dark surfaces.
  */
-export function ZoviLogoMark({ size = 40 }) {
+export function ZoviLogoMark({ size = 40, onDark = false, className = '' }) {
   const height = size;
-  const width = Math.round(size * 1.52);
+  const width = Math.round(size * 1.43);
   return (
-    <div
-      className="relative rounded-xl bg-[#050507] border border-[#C59B38]/65 p-0.5 flex items-center justify-center shadow-[0_6px_16px_rgba(17,17,17,0.16)] shrink-0 overflow-hidden"
+    <img
+      src={onDark ? '/images/zovi-logo.png' : '/images/zovi-logo-dark.png'}
+      alt="Zovi — Bridal & Unisex Atelier"
+      width={width}
+      height={height}
       style={{ width, height }}
-    >
-      <img
-        src="/images/zovi-logo.jpg"
-        alt="Zovi — Bridal & Unisex Atelier"
-        className="w-full h-full object-contain rounded-[10px] select-none"
-      />
-    </div>
+      className={`object-contain shrink-0 select-none drop-shadow-[0_2px_6px_rgba(197,155,56,0.25)] ${className}`}
+      draggable={false}
+    />
   );
 }
 

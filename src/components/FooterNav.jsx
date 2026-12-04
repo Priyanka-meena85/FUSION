@@ -31,7 +31,7 @@ export default function FooterNav() {
           <div className="grid md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-6 space-y-4">
               <div className="flex items-center gap-3">
-                <ZoviLogoMark size={46} />
+                <ZoviLogoMark size={84} onDark />
                 <div>
                   <div className="font-display text-2xl sm:text-3xl font-bold text-[#C59B38] leading-none">
                     ZOVI

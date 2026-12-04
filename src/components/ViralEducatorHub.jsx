@@ -41,7 +41,7 @@ export default function ViralEducatorHub() {
                 />
                 <div className="absolute inset-0 bg-black/55" />
                 <div className="relative z-10 flex flex-col items-center">
-                  <ZoviLogoMark size={38} />
+                  <ZoviLogoMark size={64} onDark />
                   <div className="font-display text-sm font-bold text-[#C59B38] mt-2">
                     {reelPlaying ? 'Playing: Before → Royal Bridal Glam' : 'Ready: 15-Sec IG Reel Template'}
                   </div>

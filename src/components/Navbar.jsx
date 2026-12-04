@@ -21,7 +21,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-[#111111]/10 bg-white/90 backdrop-blur-2xl text-[#111111]">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 xl:gap-5">
         <NavLink to="/" onClick={() => setDrawerOpen(false)} className="flex items-center gap-2 sm:gap-3 shrink-0 group">
-          <ZoviLogoMark size={38} />
+          <ZoviLogoMark size={52} />
           <div className="min-w-0">
             <div className="flex items-baseline gap-2 whitespace-nowrap">
               <span className="font-display text-base sm:text-lg font-bold tracking-[0.22em] text-[#111111] leading-none">
