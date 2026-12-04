@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import NailConfigurator from './NailConfigurator';
 import { CssCheck, CssPin } from './CssIcons';
+import { formatIsoDate, isoDateFromToday } from '../data/salonData';
+
+const DEMO_WEDDING_IN_DAYS = 23;
 
 export default function BrideSuiteExtra({ onBookNail }) {
   const [groupMembers, setGroupMembers] = useState([
@@ -30,8 +33,8 @@ export default function BrideSuiteExtra({ onBookNail }) {
               <span className="text-[10px] uppercase tracking-widest text-[#C59B38] font-bold">
                 Wedding Countdown
               </span>
-              <div className="font-display text-3xl font-bold mt-2">23 Days Left</div>
-              <p className="text-xs text-white/75 mt-1">Priya&apos;s Wedding · 12 Feb 2026</p>
+              <div className="font-display text-3xl font-bold mt-2">{DEMO_WEDDING_IN_DAYS} Days Left</div>
+              <p className="text-xs text-white/75 mt-1">Priya&apos;s Wedding · {formatIsoDate(isoDateFromToday(DEMO_WEDDING_IN_DAYS), { day: 'numeric', month: 'short', year: 'numeric' })}</p>
             </div>
             <div className="mt-4 rounded-xl bg-white/10 p-3 text-[11px] border border-white/15">
               <strong>Today&apos;s Tip:</strong> Drink 3L water + apply SPF 50 indoors.

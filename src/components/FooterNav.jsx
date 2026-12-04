@@ -1,5 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import { useSettings } from '../context/SettingsContext';
 import {
   CssCalendar,
   CssClock,
@@ -11,6 +12,7 @@ import {
 } from './CssIcons';
 
 export default function FooterNav() {
+  const { settings, waLink } = useSettings();
   const navItems = [
     { to: '/', label: 'Home', icon: <CssCrown /> },
     { to: '/bridal', label: 'Looks', icon: <CssSparkle size={12} /> },
@@ -50,19 +52,19 @@ export default function FooterNav() {
                   <span className="w-7 h-7 rounded-full bg-white/10 border border-[#C59B38]/40 flex items-center justify-center text-[#C59B38]">
                     <CssPin />
                   </span>
-                  <span>Naka Madar, Ajmer, Near Jain Mandir (Rajasthan)</span>
+                  <span>{settings.business.address}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="w-7 h-7 rounded-full bg-white/10 border border-[#C59B38]/40 flex items-center justify-center text-[#C59B38]">
                     <CssClock />
                   </span>
-                  <span>10:00 AM – 8:30 PM · Open All 7 Days</span>
+                  <span>{settings.hours.text}{settings.hours.holidayNote ? ` · ${settings.hours.holidayNote}` : ''}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="w-7 h-7 rounded-full bg-white/10 border border-[#C59B38]/40 flex items-center justify-center text-[#C59B38]">
                     <CssPhone />
                   </span>
-                  <span>+91 98290 00000 · WhatsApp &amp; Bridal Desk</span>
+                  <span>{settings.business.phone} · WhatsApp &amp; Bridal Desk</span>
                 </div>
               </div>
 
@@ -76,7 +78,7 @@ export default function FooterNav() {
                   Get Directions
                 </a>
                 <a
-                  href="https://wa.me/919829000000"
+                  href={waLink()}
                   target="_blank"
                   rel="noreferrer"
                   className="press-bounce px-5 py-2.5 rounded-full border border-[#C59B38]/60 text-[#C59B38] text-xs font-semibold hover:bg-white/5"
@@ -84,7 +86,7 @@ export default function FooterNav() {
                   Chat on WhatsApp
                 </a>
                 <a
-                  href="https://www.instagram.com/zovi.atelier"
+                  href={settings.social.instagram || 'https://www.instagram.com/zovi.atelier'}
                   target="_blank"
                   rel="noreferrer"
                   className="press-bounce px-5 py-2.5 rounded-full border border-white/20 text-white text-xs font-semibold hover:border-[#C59B38]"
@@ -147,7 +149,7 @@ export default function FooterNav() {
 
       {/* Floating WhatsApp Button on ALL Screens */}
       <a
-        href="https://wa.me/919829000000?text=Hi%20Zovi%20Bridal%20and%20Unisex%20Atelier%20Ajmer"
+        href={waLink(`Hi ${settings.business.name}`)}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"

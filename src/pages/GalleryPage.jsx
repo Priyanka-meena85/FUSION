@@ -1,5 +1,6 @@
 import React from 'react';
 import PageHero from '../components/PageHero';
+import PageCta from '../components/PageCta';
 import GallerySection from '../components/GallerySection';
 import ViralEducatorHub from '../components/ViralEducatorHub';
 
@@ -22,6 +23,7 @@ export default function GalleryPage() {
       />
       <GallerySection />
       <ViralEducatorHub />
+      <PageCta />
     </div>
   );
 }

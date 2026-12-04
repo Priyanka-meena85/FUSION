@@ -60,6 +60,7 @@ export default function ArtistsGroomSection({
             <Tilt3DCard maxTilt={7} scale={1.02} className="rounded-2xl">
               <div className="relative h-72 rounded-2xl overflow-hidden border border-[#C59B38]/45">
                 <img
+                loading="lazy"
                   src="/images/artist-mini.jpg"
                   alt="Mini Jain — Founder & Master Bridal Educator"
                   className={`w-full h-full object-cover ${getPortraitFocusClass('/images/artist-mini.jpg')}`}
@@ -157,6 +158,7 @@ export default function ArtistsGroomSection({
                     <div>
                       <div className="relative h-64 overflow-hidden group">
                         <img
+                loading="lazy"
                           src={portrait}
                           alt={a.name}
                           className={`w-full h-full object-cover ${getPortraitFocusClass(portrait)} transition-transform duration-500 group-hover:scale-105`}
@@ -279,6 +281,7 @@ export default function ArtistsGroomSection({
               <Tilt3DCard key={sp.id} maxTilt={6} scale={1.015} className="rounded-3xl">
                 <div className="h-full rounded-3xl bg-[#F5F5F7] border border-[#111111]/10 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-5 shadow-xs">
                   <img
+                loading="lazy"
                     src={sp.image}
                     alt={sp.name}
                     className={`w-full sm:w-32 h-44 sm:h-40 rounded-2xl object-cover ${getPortraitFocusClass(sp.image)} border border-[#C59B38]/40 shrink-0`}
@@ -349,6 +352,7 @@ export default function ArtistsGroomSection({
             <Tilt3DCard maxTilt={9} scale={1.02} className="rounded-2xl">
               <div className="relative h-72 lg:h-80 rounded-2xl overflow-hidden border border-[#C59B38]/40">
                 <img
+                loading="lazy"
                   src="/images/groom.jpg"
                   alt="Royal Dulha Grooming Studio"
                   className={`w-full h-full object-cover ${getPortraitFocusClass('/images/groom.jpg')}`}

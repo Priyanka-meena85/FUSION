@@ -59,7 +59,7 @@ export function CssCopy({ className = '' }) {
  */
 export function ZoviLogoMark({ size = 40, onDark = false, className = '' }) {
   const height = size;
-  const width = Math.round(size * 1.43);
+  const width = Math.round(size * 1.46);
   return (
     <img
       src={onDark ? '/images/zovi-logo.png' : '/images/zovi-logo-dark.png'}
@@ -69,6 +69,7 @@ export function ZoviLogoMark({ size = 40, onDark = false, className = '' }) {
       style={{ width, height }}
       className={`object-contain shrink-0 select-none drop-shadow-[0_2px_6px_rgba(197,155,56,0.25)] ${className}`}
       draggable={false}
+      decoding="async"
     />
   );
 }

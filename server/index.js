@@ -36,6 +36,7 @@ const {
   requireBookingAccess,
 } = require('./middleware/auth');
 const { apiLimiter, loginLimiter, writeLimiter } = require('./middleware/rateLimit');
+const accounts = require('./accounts');
 const {
   PACKAGE_CATALOG,
   SERVICE_CATALOG,
@@ -388,7 +389,7 @@ app.post('/api/admin/login', loginLimiter, (req, res) => {
     return res.status(400).json({ error: 'PIN format is invalid.' });
   }
   const { adminPinHash, mfaSecret, isProd } = getSecurityConfig();
-  if (!verifyHashedSecret(parsed.data.pin, adminPinHash)) {
+  if (!verifyHashedSecret(parsed.data.pin, accounts.getOwnerPinHash() || adminPinHash)) {
     return res.status(401).json({ error: 'Invalid Owner PIN' });
   }
   if (mfaSecret) {
@@ -603,6 +604,12 @@ app.get('/api/calendar', async (req, res) => {
 });
 
 app.post('/api/bookings', writeLimiter, async (req, res) => {
+  {
+    const bookingSettings = accounts.readSettings().booking;
+    if (!bookingSettings.accepting) {
+      return res.status(403).json({ error: bookingSettings.closedMessage || 'Online bookings are currently paused.' });
+    }
+  }
   releaseExpiredHolds();
   const parsed = createBookingSchema.safeParse(req.body);
   if (!parsed.success) {
@@ -1432,6 +1439,8 @@ app.get('/api/admin/overview', requireAdmin, async (_req, res) => {
     serverTime: Date.now(),
   });
 });
+
+accounts.register(app);
 
 // Production Static Frontend Serving (dist/) + SPA Fallback
 const distDir = path.join(__dirname, '..', 'dist');

@@ -61,7 +61,7 @@ export default function AdminPage({ refreshTrigger }) {
         setIsAuthenticated(true);
         setPin('');
       } else {
-        setError('Static host detected: use Demo PIN 2026 or click "Enter Demo Admin CRM" below.');
+        setError('Incorrect PIN. You can open the sample-data demo CRM below.');
       }
     } finally {
       setLoading(false);
@@ -113,7 +113,7 @@ export default function AdminPage({ refreshTrigger }) {
 
             {!apiAvailable && (
               <div className="rounded-xl bg-white/5 border border-[#C59B38]/40 px-3 py-2 text-[11px] text-[#C59B38]">
-                Running in Static Hosting Preview — Demo CRM mode is enabled with PIN <strong>2026</strong>.
+                Running in Static Hosting Preview — only the sample-data Demo CRM is available.
               </div>
             )}
 
@@ -124,7 +124,9 @@ export default function AdminPage({ refreshTrigger }) {
               required
               value={pin}
               onChange={(e) => setPin(e.target.value)}
-              placeholder="Enter Owner PIN (2026)"
+              placeholder={import.meta.env.DEV ? 'Enter Owner PIN (dev: 2026)' : 'Enter Owner PIN'}
+              aria-label="Owner PIN"
+              autoComplete="off"
               className="w-full text-center tracking-[0.35em] font-mono text-base px-4 py-3 rounded-2xl bg-black/50 border border-white/20 text-[#C59B38] focus:outline-none focus:border-[#C59B38]"
             />
 
@@ -152,19 +154,21 @@ export default function AdminPage({ refreshTrigger }) {
                 {loading ? 'Verifying...' : 'Sign In With Owner PIN'}
               </button>
 
-              <button
-                type="button"
-                onClick={handleEnterDemo}
-                className="press-bounce w-full py-2.5 rounded-full bg-[#C59B38] text-[#111111] text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
-              >
-                <CssSparkle size={12} /> 1-Click Demo Admin CRM (Instant Access)
-              </button>
+              {(!apiAvailable || import.meta.env.DEV) && (
+                <button
+                  type="button"
+                  onClick={handleEnterDemo}
+                  className="press-bounce w-full py-2.5 rounded-full bg-[#C59B38] text-[#111111] text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
+                >
+                  <CssSparkle size={12} /> 1-Click Demo Admin CRM (Instant Access)
+                </button>
+              )}
             </div>
 
             <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-white/65">
-              <span>Dev PIN: <strong className="text-[#C59B38] font-mono">2026</strong></span>
+              <span>{import.meta.env.DEV ? <>Dev PIN: <strong className="text-[#C59B38] font-mono">2026</strong></> : 'Owner access only'}</span>
               <Link to="/staff" className="inline-flex items-center gap-1 text-[#C59B38] hover:underline font-semibold">
-                <CssCrown /> Open Staff Morning View &rarr;
+                <CssCrown /> Staff sign-in &rarr;
               </Link>
             </div>
           </form>

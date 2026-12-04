@@ -1,5 +1,6 @@
 import React from 'react';
 import PageHero from '../components/PageHero';
+import PageCta from '../components/PageCta';
 import ReviewsReferral from '../components/ReviewsReferral';
 import FestivalOffers from '../components/FestivalOffers';
 import ViralEducatorHub from '../components/ViralEducatorHub';
@@ -24,6 +25,7 @@ export default function ReviewsPage() {
       <ReviewsReferral />
       <FestivalOffers />
       <ViralEducatorHub />
+      <PageCta />
     </div>
   );
 }

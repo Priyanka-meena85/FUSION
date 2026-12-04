@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { useSettings } from './SettingsContext';
 
 const DICT = {
   en: {
@@ -42,7 +43,18 @@ const DICT = {
 const LangContext = createContext({ lang: 'en', setLang: () => {}, t: (k) => DICT.en[k] || k });
 
 export function LangProvider({ children }) {
-  const [lang, setLang] = useState('en');
+  const { settings, loaded } = useSettings();
+  const [lang, setLangState] = useState('en');
+  const userChose = useRef(false);
+  const setLang = (l) => {
+    userChose.current = true;
+    setLangState(l);
+  };
+  useEffect(() => {
+    if (loaded && !userChose.current && DICT[settings.display?.defaultLanguage]) {
+      setLangState(settings.display.defaultLanguage);
+    }
+  }, [loaded, settings.display?.defaultLanguage]);
   const t = (key) => (DICT[lang] && DICT[lang][key]) || DICT.en[key] || key;
   return <LangContext.Provider value={{ lang, setLang, t }}>{children}</LangContext.Provider>;
 }

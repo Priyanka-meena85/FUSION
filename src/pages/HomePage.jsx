@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import HeroMirror from '../components/HeroMirror';
 import LookFinder from '../components/LookFinder';
-import AiStudioMirror from '../components/AiStudioMirror';
+import HomeAiTeaser from '../components/HomeAiTeaser';
+import HowItWorks from '../components/HowItWorks';
 import ArtistsGroomSection from '../components/ArtistsGroomSection';
 import BookingFlow from '../components/BookingFlow';
 import ServicesCalculator from '../components/ServicesCalculator';
@@ -97,7 +98,7 @@ export default function HomePage({
   }, []);
 
   useEffect(() => {
-    fetch('/api/calendar?month=2026-12')
+    fetch(`/api/calendar?month=${new Date().toISOString().slice(0, 7)}`)
       .then((r) => r.json())
       .then((d) => {
         if (!d.dates) return;
@@ -125,6 +126,7 @@ export default function HomePage({
       <HeroMirror
         onTryLook={() => scrollTo('looks')}
         onCheckDate={() => scrollTo('book')}
+        onTryAi={() => navigate('/bridal', { state: { scrollTo: 'ai-advisor' } })}
         onOpenAdmin={() => navigate('/admin')}
       />
 
@@ -179,6 +181,9 @@ export default function HomePage({
           </div>
         </div>
       </section>
+
+      <HowItWorks />
+      <HomeAiTeaser />
 
       {/* 3. White Atelier + Signature Packages Comparison */}
       <Reveal3DSection className="py-14 px-4 bg-white">
@@ -285,9 +290,6 @@ export default function HomePage({
       <Reveal3DSection>
         <LookFinder onBookLook={handleBookLook} />
       </Reveal3DSection>
-      <Reveal3DSection>
-        <AiStudioMirror onApplyRecommendation={handleBookLook} />
-      </Reveal3DSection>
 
       {/* 5. Founder, Senior Directors, Parallel Squad & Hygiene Guarantee */}
       <Reveal3DSection>
@@ -355,7 +357,7 @@ export default function HomePage({
           to="/admin"
           className="press-bounce inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#C59B38]/60 text-[#C59B38] text-xs font-semibold hover:bg-[#C59B38] hover:text-[#111111] transition"
         >
-          Open Protected Owner Admin Dashboard (PIN: 2026) &rarr;
+          Owner &amp; staff sign-in &rarr;
         </Link>
       </section>
     </>

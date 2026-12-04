@@ -264,10 +264,23 @@ export const HYGIENE_STANDARDS = [
   },
 ];
 
+/** Local-date helpers so demo/fallback dates stay relative to today. */
+export function isoDateFromToday(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+export function formatIsoDate(iso, opts = { day: 'numeric', month: 'short' }) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-IN', opts);
+}
+
 export const FALLBACK_ARTISTS = [
-  { id: 1, name: 'Riya Sen', specialty: 'Bridal & Airbrush Director', experience: '8+ Yrs · 320+ Brides', rating: 4.9, leave_dates: '2026-02-25' },
-  { id: 2, name: 'Neha Kapoor', specialty: 'Pastel, Dewy & Engagement', experience: '6+ Yrs · 180+ Looks', rating: 4.8, leave_dates: '2026-02-16' },
-  { id: 3, name: 'Arjun Mehta', specialty: 'Groom Grooming & Hair Styling', experience: '7+ Yrs · Unisex Lead', rating: 4.7, leave_dates: '2026-02-22' },
+  { id: 1, name: 'Riya Sen', specialty: 'Bridal & Airbrush Director', experience: '8+ Yrs · 320+ Brides', rating: 4.9, leave_dates: isoDateFromToday(21) },
+  { id: 2, name: 'Neha Kapoor', specialty: 'Pastel, Dewy & Engagement', experience: '6+ Yrs · 180+ Looks', rating: 4.8, leave_dates: isoDateFromToday(12) },
+  { id: 3, name: 'Arjun Mehta', specialty: 'Groom Grooming & Hair Styling', experience: '7+ Yrs · Unisex Lead', rating: 4.7, leave_dates: isoDateFromToday(18) },
   { id: 4, name: 'Simran Verma', specialty: 'Pre-Bridal Skin & Hydra Facial', experience: '5+ Yrs · Skin Specialist', rating: 4.8, leave_dates: '' },
 ];
 
@@ -287,14 +300,14 @@ export const FALLBACK_CAMPAIGNS = [
 export const FALLBACK_JOURNEY_STEPS = [
   { id: 1, day_label: 'D-30', title: 'Skincare Start', subtitle: 'Hydration & Barrier Prep', detail: 'AM/PM gentle cleanser, hyaluronic serum & SPF 50. Avoid new actives.', completed: 1 },
   { id: 2, day_label: 'D-15', title: 'Facial + Trial Reminder', subtitle: 'Glow Clean-up & Shade Match', detail: 'Visit Zovi Naka Madar for Hydra-Glow Facial and undertone patch test.', completed: 1 },
-  { id: 3, day_label: 'D-7', title: 'Final Trial — 25 Jan, 4 PM', subtitle: 'Lehenga & Jewellery Sync', detail: 'Full eye & lip look lock with Riya Sen. Bring blouse & dupatta.', completed: 0 },
+  { id: 3, day_label: 'D-7', title: `Final Trial — ${formatIsoDate(isoDateFromToday(16))}, 4 PM`, subtitle: 'Lehenga & Jewellery Sync', detail: 'Full eye & lip look lock with Riya Sen. Bring blouse & dupatta.', completed: 0 },
   { id: 4, day_label: 'D-1', title: 'Venue: Hotel, Reporting 5:30 AM', subtitle: 'Artist Checklist & Bag Ready', detail: 'Riya Sen (+91 98290 44100) confirmed. Keep safety pins & lenses ready.', completed: 0 },
   { id: 5, day_label: 'D-Day', title: 'Dulhan Ready!', subtitle: 'Royal Bridal Transformation', detail: '3-hour calm glam session with setting mist lock for 16-hour wear.', completed: 0 },
   { id: 6, day_label: 'D+1', title: 'Thank You + Review', subtitle: 'Share Your Glow & Earn ₹500', detail: 'Rate your Zovi experience on Google & unlock your ZOVI500 referral.', completed: 0 },
 ];
 
 const MUHURAT_DAYS = new Set([5, 8, 12, 14, 18, 21, 24, 27]);
-export function buildFallbackMonthDates(monthStr = '2026-02') {
+export function buildFallbackMonthDates(monthStr = isoDateFromToday(0).slice(0, 7)) {
   const [y, m] = monthStr.split('-').map(Number);
   const days = new Date(y, m, 0).getDate();
   return Array.from({ length: days }, (_, idx) => {

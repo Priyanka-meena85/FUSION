@@ -18,7 +18,7 @@ export default function BridalJourney({ onJourneyUpdate }) {
   const [rescheduleDate, setRescheduleDate] = useState('2026-12-26');
   const [rescheduleMsg, setRescheduleMsg] = useState('');
   const [celebrateDDay, setCelebrateDDay] = useState(false);
-  const [otpPhone, setOtpPhone] = useState('+91 98290 44120');
+  const [otpPhone, setOtpPhone] = useState('');
   const [otpCode, setOtpCode] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [otpNotice, setOtpNotice] = useState('');
@@ -42,6 +42,10 @@ export default function BridalJourney({ onJourneyUpdate }) {
 
   const handleRequestOtp = async () => {
     setOtpNotice('');
+    if (otpPhone.replace(/\D/g, '').length < 10) {
+      setOtpNotice('Enter your 10-digit WhatsApp number first.');
+      return;
+    }
     try {
       const res = await fetch('/api/portal/request-otp', {
         method: 'POST',
@@ -188,7 +192,10 @@ export default function BridalJourney({ onJourneyUpdate }) {
 
             <form onSubmit={handleVerifyOtp} className="flex flex-wrap items-center gap-2 shrink-0">
               <input
-                type="text"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                aria-label="WhatsApp phone number"
                 value={otpPhone}
                 onChange={(e) => setOtpPhone(e.target.value)}
                 placeholder="WhatsApp Phone"

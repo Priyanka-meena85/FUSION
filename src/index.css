@@ -84,10 +84,10 @@ body {
   100% { transform: translateX(104%); }
 }
 .curtain-left {
-  animation: curtainLeft 1.05s cubic-bezier(0.77, 0, 0.175, 1) 0.12s forwards;
+  animation: curtainLeft 1.05s cubic-bezier(0.77, 0, 0.175, 1) 0.45s forwards;
 }
 .curtain-right {
-  animation: curtainRight 1.05s cubic-bezier(0.77, 0, 0.175, 1) 0.12s forwards;
+  animation: curtainRight 1.05s cubic-bezier(0.77, 0, 0.175, 1) 0.45s forwards;
 }
 
 @keyframes float3DGentle {
@@ -396,4 +396,16 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* AI Look Advisor scan sweep */
+@keyframes aiScan {
+  0% { top: -6rem; }
+  100% { top: 100%; }
+}
+.ai-scanline {
+  animation: aiScan 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-scanline { animation: none; top: 40%; }
 }

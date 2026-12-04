@@ -30,6 +30,7 @@ function BeforeAfterCard({ item, lightingFilter }) {
           {/* After Layer (Full Radiant Glam) */}
           <div className="absolute inset-0">
             <img
+                loading="lazy"
               src={item.afterImage}
               alt={`${item.title} After`}
               style={{ filter: lightingFilter }}
@@ -46,6 +47,7 @@ function BeforeAfterCard({ item, lightingFilter }) {
             style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
           >
             <img
+                loading="lazy"
               src={item.beforeImage}
               alt={`${item.title} Before`}
               className={`w-full h-full object-cover ${getPortraitFocusClass(item.beforeImage)} grayscale-[80%] contrast-[0.9] brightness-[1.03]`}
@@ -149,6 +151,7 @@ export default function GallerySection() {
             <Tilt3DCard maxTilt={8} scale={1.02} className="rounded-2xl">
               <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden border border-[#C59B38]/40 shadow-md">
                 <img
+                loading="lazy"
                   src="/images/nails.jpg"
                   alt="Zovi Signature French Manicure Bridal Nail Art Studio"
                   className="w-full h-full object-cover object-center"
@@ -172,6 +175,7 @@ export default function GallerySection() {
                 <div className="group bg-white rounded-2xl overflow-hidden border border-[#111111]/10 shadow-xs hover:shadow-xl transition">
                   <div className="h-56 sm:h-64 overflow-hidden">
                     <img
+                loading="lazy"
                       src={b.image}
                       alt={b.name}
                       className={`w-full h-full object-cover ${getPortraitFocusClass(b.image)} transition-transform duration-500 group-hover:scale-105`}

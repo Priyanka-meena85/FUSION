@@ -157,6 +157,19 @@ function revokeAdminToken(token) {
   }
 }
 
+function signStaffToken(staffId) {
+  return signPayload({
+    role: 'staff',
+    staffId: Number(staffId),
+    jti: crypto.randomUUID(),
+    exp: Date.now() + 12 * 3600 * 1000,
+  });
+}
+
+function extractStaffToken(req) {
+  return req.cookies?.zovi_staff_session || '';
+}
+
 function signBookingToken(bookingId) {
   return signPayload({ role: 'bride', bookingId: Number(bookingId), exp: Date.now() + 90 * 24 * 3600 * 1000 });
 }
@@ -212,6 +225,18 @@ function requireAdmin(req, res, next) {
   next();
 }
 
+function requireStaff(req, res, next) {
+  const data = verifySignedToken(extractStaffToken(req));
+  if (!data || data.role !== 'staff' || !data.staffId) {
+    return res.status(401).json({ error: 'Unauthorized: Staff sign-in required' });
+  }
+  if (!isTrustedOrigin(req)) {
+    return res.status(403).json({ error: 'Forbidden: Untrusted origin for state-changing staff request' });
+  }
+  req.staff = data;
+  next();
+}
+
 function requireBookingAccess(req, res, next) {
   const adminData = verifySignedToken(extractAdminToken(req));
   if (adminData && adminData.role === 'owner') {
@@ -241,6 +266,10 @@ module.exports = {
   signAdminToken,
   revokeAdminToken,
   signBookingToken,
+  signStaffToken,
+  extractStaffToken,
+  requireStaff,
+  isWeakSecret: (s) => WEAK_PROD_PINS.has(String(s).toLowerCase()),
   verifySignedToken,
   extractAdminToken,
   requireTrustedOrigin,

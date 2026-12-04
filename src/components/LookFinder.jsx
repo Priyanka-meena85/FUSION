@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { Link } from 'react-router-dom';
 import { CssSparkle, MirrorLookVisual } from './CssIcons';
+import { useSettings } from '../context/SettingsContext';
 import { Tilt3DCard } from './ThreeDShowcase';
 
 const LEHENGA_OPTIONS = [
@@ -20,6 +22,7 @@ const JEWELLERY_OPTIONS = ['Kundan', 'Polki', 'Gold'];
 const MAKEUP_OPTIONS = ['HD', 'Airbrush'];
 
 export default function LookFinder({ onBookLook }) {
+  const { waLink } = useSettings();
   const [lehenga, setLehenga] = useState(LEHENGA_OPTIONS[0]);
   const [heritage, setHeritage] = useState(HERITAGE_STYLES[0]);
   const [jewellery, setJewellery] = useState('Kundan');
@@ -83,7 +86,7 @@ export default function LookFinder({ onBookLook }) {
 
         <div className="grid md:grid-cols-12 gap-8 items-center bg-white rounded-3xl p-6 sm:p-9 shadow-[0_24px_60px_-20px_rgba(17,17,17,0.08)] border border-[#111111]/10">
           {/* Left: 3D Tilting Interactive Mirror Preview */}
-          <div className="md:col-span-5 flex flex-col items-center">
+          <div className="md:col-span-5 flex flex-col items-center md:sticky md:top-24 self-start">
             <Tilt3DCard maxTilt={10} scale={1.02} className="rounded-t-[136px] rounded-b-2xl">
               <div className="p-2 rounded-t-[136px] rounded-b-2xl bg-[#111111] border border-[#C59B38]/65 shadow-[0_24px_50px_-14px_rgba(17,17,17,0.28)]">
                 <div className="p-1 rounded-t-[128px] rounded-b-xl bg-white">
@@ -103,6 +106,14 @@ export default function LookFinder({ onBookLook }) {
                 Curated Bridal Match
               </span>
               <p className="font-display text-base font-bold text-[#111111] mt-0.5">{aiLookName}</p>
+              <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-[#111111]/10 text-[10px] font-semibold text-[#111111]/75">
+                  <span className="w-3 h-3 rounded-full border border-white/80 shadow-xs" style={{ backgroundColor: lehenga.swatch }} />
+                  {lehenga.label} lehenga
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-[#111111]/10 text-[10px] font-semibold text-[#111111]/75">{jewellery}</span>
+                <span className="px-2.5 py-1 rounded-full bg-[#111111] text-[#C59B38] text-[10px] font-semibold">{makeup} finish</span>
+              </div>
             </div>
           </div>
 
@@ -218,6 +229,11 @@ export default function LookFinder({ onBookLook }) {
               className="rounded-2xl bg-[#F5F5F7] border border-[#111111]/10 p-4 space-y-3"
             >
               <p className="text-xs text-[#111111]/70 leading-relaxed">{aiSummary}</p>
+              <p className="text-[11px] font-semibold text-[#111111]/60">
+                {makeup === 'HD'
+                  ? 'Switch to Airbrush for +₹10,000: silicone-free, feather-light, 16-hr sweat-proof.'
+                  : 'Airbrush adds ₹10,000 over HD for a feather-light, heat-proof finish. Great for outdoor and summer functions.'}
+              </p>
               <div className="grid grid-cols-3 gap-3 pt-3 border-t border-[#111111]/10">
                 <div>
                   <span className="text-[10px] uppercase tracking-wider text-[#111111]/50 block">Recommended</span>
@@ -252,6 +268,24 @@ export default function LookFinder({ onBookLook }) {
             >
               Book This Bridal Look
             </button>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+              <a
+                href={waLink(`Hi! I designed this look on your site: ${aiLookName}, ${makeup} finish, ₹${computedPrice.toLocaleString('en-IN')}. Can we plan a trial?`)}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-[#111111] underline decoration-[#C59B38] underline-offset-4"
+              >
+                Send this look to our team on WhatsApp
+              </a>
+              <Link
+                to="/bridal"
+                state={{ scrollTo: 'ai-advisor' }}
+                className="font-semibold text-[#C59B38] hover:underline"
+              >
+                Not sure? Let AI match you from a selfie →
+              </Link>
+            </div>
           </div>
         </div>
       </div>

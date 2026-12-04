@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import LoyaltyMembership from '../components/LoyaltyMembership';
 import FaqSection from '../components/FaqSection';
+import PageCta from '../components/PageCta';
 import { CssClock, CssPin, CssPhone, CssSparkle } from '../components/CssIcons';
 
 export default function ContactPage() {
@@ -63,6 +64,7 @@ export default function ContactPage() {
 
       <LoyaltyMembership />
       <FaqSection />
+      <PageCta />
     </div>
   );
 }

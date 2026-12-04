@@ -30,7 +30,7 @@ const SKIN_PLANS = {
 };
 
 export default function AiStudioMirror({ onApplyRecommendation }) {
-  const [activeTab, setActiveTab] = useState('ar'); // 'ar' | 'skin' | 'budget' | 'voice'
+  const [activeTab, setActiveTab] = useState('ar'); // 'ar' | 'skin' | 'budget'
   const [lipShade, setLipShade] = useState(LIP_SHADES[0]);
   const [hairColour, setHairColour] = useState(HAIR_COLOURS[0]);
   const [faceShape, setFaceShape] = useState('Oval');
@@ -40,8 +40,6 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
   const [cameraOn, setCameraOn] = useState(false);
   const [cameraErr, setCameraErr] = useState('');
   const [capturedPhoto, setCapturedPhoto] = useState(null);
-  const [voiceText, setVoiceText] = useState('');
-  const [voiceResult, setVoiceResult] = useState('');
   const videoRef = useRef(null);
 
   const toggleCamera = async () => {
@@ -90,50 +88,28 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
 
   const budgetRec = getBudgetRec(budget);
 
-  const handleVoiceDemo = () => {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRec) {
-      const rec = new SpeechRec();
-      rec.lang = 'hi-IN';
-      rec.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
-        setVoiceText(transcript);
-        setVoiceResult('Detected: 12 Feb · Dulhan Bridal Makeup · Checking live calendar...');
-      };
-      rec.onerror = () => {
-        setVoiceText('Mujhe 12 Feb ko dulhan wala makeup karwana hai');
-        setVoiceResult('Parsed Hindi Voice: Date = 12 Feb | Service = HD Bridal | Status = Waitlist/Check');
-      };
-      rec.start();
-    } else {
-      setVoiceText('Mujhe 12 Feb ko dulhan wala makeup karwana hai');
-      setVoiceResult('Parsed Hindi Voice: Date = 12 Feb | Service = HD Bridal | Ready to Lock');
-    }
-  };
-
   return (
     <section className="relative overflow-hidden reveal-section py-16 sm:py-20 px-4 bg-[#111111] text-white border-y border-white/10">
       <Ambient3DLuxeCanvas variant="dark" />
       <div className="relative z-10 max-w-5xl mx-auto">
         <div className="text-center mb-8">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C59B38] bg-white/5 px-4 py-1.5 rounded-full border border-[#C59B38]/35">
-            <CssSparkle size={10} /> Real-Time Mirror Studio
+            <CssSparkle size={10} /> Mirror Studio
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold mt-3 text-white">
-            Live Camera Try-On, Skin Guide &amp; Budget Planner
+            Shade Try-On, Skin Guide &amp; Budget Planner
           </h2>
           <p className="text-sm text-white/65 mt-1.5 max-w-xl mx-auto">
-            Turn on your real-time camera mirror or preview our editorial studio model with live lip &amp; hair shade grading.
+            Preview lip and hair shades on a studio model or your own camera. Colour grading is a preview, final shades are matched at your trial.
           </p>
         </div>
 
         {/* Minimal Studio Tabs */}
         <div className="flex flex-wrap justify-center gap-2 mb-7">
           {[
-            { id: 'ar', label: 'Real-Time Camera & Shade Try-On' },
+            { id: 'ar', label: 'Shade Try-On' },
             { id: 'skin', label: 'Skin & Face Guide' },
             { id: 'budget', label: 'Budget & Lehenga Match' },
-            { id: 'voice', label: 'Voice Booking' },
           ].map((t) => (
             <button
               key={t.id}
@@ -169,6 +145,7 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                       <img src={capturedPhoto} alt="Captured real-time mirror look" className="w-full h-full object-cover" />
                     ) : (
                       <img
+                        loading="lazy"
                         src={lipShade.name === 'Bridal Red' ? '/images/bride-red.jpg' : '/images/bride-pastel.jpg'}
                         alt="Studio model shade preview"
                         className={`w-full h-full object-cover ${
@@ -319,7 +296,7 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                   ))}
                 </div>
                 <div className="rounded-2xl bg-white/5 border border-white/15 p-4 text-xs text-white/90 leading-relaxed">
-                  <strong className="text-[#C59B38]">AI Prescription ({skinType}):</strong> {SKIN_PLANS[skinType]}
+                  <strong className="text-[#C59B38]">Stylist prescription ({skinType}):</strong> {SKIN_PLANS[skinType]}
                 </div>
               </div>
 
@@ -340,7 +317,7 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                   ))}
                 </div>
                 <div className="rounded-2xl bg-white/5 border border-white/15 p-4 text-xs text-white/90 leading-relaxed">
-                  <strong className="text-[#C59B38]">AI Look Match ({faceShape} Face):</strong> {FACE_TIPS[faceShape]}
+                  <strong className="text-[#C59B38]">Stylist match ({faceShape} Face):</strong> {FACE_TIPS[faceShape]}
                 </div>
               </div>
             </div>
@@ -407,32 +384,6 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                   </button>
                 )}
               </div>
-            </div>
-          )}
-
-          {activeTab === 'voice' && (
-            <div className="text-center max-w-xl mx-auto space-y-4">
-              <h3 className="font-display text-xl font-bold text-[#C59B38]">
-                Hands-Free Voice Booking
-              </h3>
-              <p className="text-xs text-white/75">
-                Tap below and say: &ldquo;I want to book bridal makeup for 12 February&rdquo;
-              </p>
-              <button
-                type="button"
-                onClick={handleVoiceDemo}
-                className="btn-shimmer px-7 py-3 rounded-full bg-[#C59B38] text-[#111111] text-sm font-bold cursor-pointer"
-              >
-                Start Voice Booking
-              </button>
-              {voiceText && (
-                <div className="rounded-2xl bg-black/45 border border-white/15 p-4 text-xs space-y-1">
-                  <div className="text-white">&ldquo;{voiceText}&rdquo;</div>
-                  <div className="text-[#C59B38] font-bold inline-flex items-center gap-1.5">
-                    <CssCheck /> {voiceResult}
-                  </div>
-                </div>
-              )}
             </div>
           )}
         </div>

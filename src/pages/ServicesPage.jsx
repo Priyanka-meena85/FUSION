@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageHero from '../components/PageHero';
+import PageCta from '../components/PageCta';
 import ServicesCalculator from '../components/ServicesCalculator';
 import NailConfigurator from '../components/NailConfigurator';
 import ArtistsGroomSection from '../components/ArtistsGroomSection';
@@ -49,6 +50,7 @@ export default function ServicesPage({ selectedArtist, onChooseArtist, onBookGro
         onBookPackage={() => navigate('/book')}
       />
       <LoyaltyMembership />
+      <PageCta />
     </div>
   );
 }

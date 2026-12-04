@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FALLBACK_ARTISTS, PACKAGES, buildFallbackMonthDates } from '../data/salonData';
 import { useLang } from '../context/LangContext';
+import { useSettings } from '../context/SettingsContext';
 import { trackEvent } from '../utils/analytics';
 import { safeJsonFetch } from '../utils/api';
 import { openBridalReceiptPrint } from '../utils/printReceipt';
@@ -54,6 +55,8 @@ function formatCountdown(ms) {
 
 export default function BookingFlow({ preselectedLook, selectedArtist, onBookingSuccess }) {
   const { t } = useLang();
+  const { settings: siteSettings, waLink } = useSettings();
+  const bookingsPaused = !siteSettings.booking.accepting;
   const [selectedMonth, setSelectedMonth] = useState('2026-12');
   const [selectedShift, setSelectedShift] = useState('Morning');
   const [dates, setDates] = useState(() => buildFallbackMonthDates('2026-12'));
@@ -61,9 +64,9 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
   const [localArtist, setLocalArtist] = useState(selectedArtist || 'Riya Sen');
   const [selectedDate, setSelectedDate] = useState('2026-12-18');
   const [selectedPkg, setSelectedPkg] = useState(PACKAGES.find((p) => p.name === 'HD Bridal') || PACKAGES[0]);
-  const [brideName, setBrideName] = useState('Priya Sharma');
+  const [brideName, setBrideName] = useState('');
   const [cityObj, setCityObj] = useState(CITY_TRAVEL[3]); // Jaipur default
-  const [phone, setPhone] = useState('+91 98290 44120');
+  const [phone, setPhone] = useState('');
   const [step, setStep] = useState(1);
   const [holdExpiresAt, setHoldExpiresAt] = useState(() => Date.now() + (47 * 3600 + 12 * 60) * 1000);
   const [now, setNow] = useState(Date.now());
@@ -181,6 +184,10 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
 
   const handlePayAdvance = async (mode = 'pay') => {
     if (isSubmitting) return;
+    if (bookingsPaused) {
+      setErrorMsg(siteSettings.booking.closedMessage || 'Online bookings are currently paused.');
+      return;
+    }
     if (brideName.trim().length < 2) {
       setErrorMsg('Please enter the bride / client name (minimum 2 characters).');
       return;
@@ -596,13 +603,18 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                   value={brideName}
                   onChange={(e) => setBrideName(e.target.value)}
                   placeholder="Bride / Client Name"
+                  aria-label="Bride or client name"
+                  autoComplete="name"
                   className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-white/50 focus:outline-none focus:border-[#C59B38]"
                 />
                 <input
-                  type="text"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="WhatsApp Phone"
+                  placeholder="WhatsApp Phone (+91 …)"
+                  aria-label="WhatsApp phone number"
                   className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-white/50 focus:outline-none focus:border-[#C59B38]"
                 />
               </div>
@@ -631,10 +643,18 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
               {errorMsg && <p className="text-xs text-[#C59B38] bg-white/10 border border-[#C59B38]/40 p-2 rounded-lg">{errorMsg}</p>}
             </div>
 
+            {bookingsPaused && (
+              <p className="mt-4 text-xs text-[#C59B38] bg-white/10 border border-[#C59B38]/40 p-2.5 rounded-lg">
+                {siteSettings.booking.closedMessage || 'Online bookings are currently paused.'}{' '}
+                <a href={waLink('Hi, I would like to check bridal availability')} target="_blank" rel="noreferrer" className="underline font-semibold">
+                  WhatsApp us
+                </a>
+              </p>
+            )}
             <div className="space-y-2 mt-4">
               <button
                 type="button"
-                disabled={isSubmitting}
+                disabled={isSubmitting || bookingsPaused}
                 onClick={() => handlePayAdvance('pay')}
                 className="btn-shimmer w-full py-3 rounded-full bg-[#C59B38] text-[#111111] font-bold text-xs tracking-wide cursor-pointer disabled:opacity-60"
               >
@@ -642,7 +662,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
               </button>
               <button
                 type="button"
-                disabled={isSubmitting}
+                disabled={isSubmitting || bookingsPaused}
                 onClick={() => handlePayAdvance('hold')}
                 className="press-bounce w-full py-2 rounded-full border border-[#C59B38]/50 text-[#C59B38] text-[11px] font-semibold hover:bg-white/10 cursor-pointer"
               >

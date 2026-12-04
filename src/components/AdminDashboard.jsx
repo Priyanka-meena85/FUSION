@@ -1,6 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { safeJsonFetch } from '../utils/api';
 import { CssCheck, CssClock, CssCrown, CssLock } from './CssIcons';
+import { isoDateFromToday } from '../data/salonData';
+import AdminTeamPanel from './admin/AdminTeamPanel';
+import AdminSettingsPanel from './admin/AdminSettingsPanel';
+
+const ADMIN_TABS = [
+  { id: 'operations', label: 'Live Operations' },
+  { id: 'reports', label: 'Monthly Reports' },
+  { id: 'pro', label: 'Owner Pro Suite' },
+  { id: 'team', label: 'Team & Staff' },
+  { id: 'settings', label: 'Settings' },
+  { id: 'media', label: 'Upload IG Photos' },
+];
 
 function buildDemoAdminData() {
   const h47 = Date.now() + (47 * 3600 + 12 * 60) * 1000;
@@ -12,25 +24,25 @@ function buildDemoAdminData() {
       pendingTimersCount: 2,
     },
     bookings: [
-      { id: 1, customer_name: 'Ananya Rathore', city: 'Jaipur', event_date: '2026-02-12', package_name: 'HD Bridal', lehenga_colour: 'Red', jewellery: 'Kundan', artist_name: 'Riya Sen', total_price: 28500, advance_amount: 10000, status: 'locked', hold_expires_at: null, receipt_code: 'ZOV-2026-0212' },
-      { id: 2, customer_name: 'Priya Sharma', city: 'Ajmer', event_date: '2026-02-14', package_name: 'Airbrush Bridal', lehenga_colour: 'Maroon', jewellery: 'Kundan', artist_name: 'Riya Sen', total_price: 35000, advance_amount: 10000, status: 'hold', hold_expires_at: h47, receipt_code: 'HOLD-2026-0214' },
-      { id: 3, customer_name: 'Meera Jain', city: 'Ajmer', event_date: '2026-02-05', package_name: 'Engagement', lehenga_colour: 'Pastel', jewellery: 'Polki', artist_name: 'Neha Kapoor', total_price: 15000, advance_amount: 10000, status: 'locked', hold_expires_at: null, receipt_code: 'ZOV-2026-0205' },
-      { id: 4, customer_name: 'Kavya Solanki', city: 'Kishangarh', event_date: '2026-02-21', package_name: 'HD Bridal', lehenga_colour: 'Pink', jewellery: 'Gold', artist_name: 'Simran Verma', total_price: 26500, advance_amount: 10000, status: 'hold', hold_expires_at: h11, receipt_code: 'HOLD-2026-0221' },
-      { id: 5, customer_name: 'Rohan & Simran', city: 'Ajmer', event_date: '2026-02-18', package_name: 'Groom Package', lehenga_colour: 'Ivory', jewellery: 'Gold', artist_name: 'Arjun Mehta', total_price: 8000, advance_amount: 2500, status: 'locked', hold_expires_at: null, receipt_code: 'ZOV-2026-0218' },
+      { id: 1, customer_name: 'Ananya Rathore', city: 'Jaipur', event_date: isoDateFromToday(9), package_name: 'HD Bridal', lehenga_colour: 'Red', jewellery: 'Kundan', artist_name: 'Riya Sen', total_price: 28500, advance_amount: 10000, status: 'locked', hold_expires_at: null, receipt_code: 'ZOV-2026-0212' },
+      { id: 2, customer_name: 'Priya Sharma', city: 'Ajmer', event_date: isoDateFromToday(11), package_name: 'Airbrush Bridal', lehenga_colour: 'Maroon', jewellery: 'Kundan', artist_name: 'Riya Sen', total_price: 35000, advance_amount: 10000, status: 'hold', hold_expires_at: h47, receipt_code: 'HOLD-2026-0214' },
+      { id: 3, customer_name: 'Meera Jain', city: 'Ajmer', event_date: isoDateFromToday(2), package_name: 'Engagement', lehenga_colour: 'Pastel', jewellery: 'Polki', artist_name: 'Neha Kapoor', total_price: 15000, advance_amount: 10000, status: 'locked', hold_expires_at: null, receipt_code: 'ZOV-2026-0205' },
+      { id: 4, customer_name: 'Kavya Solanki', city: 'Kishangarh', event_date: isoDateFromToday(18), package_name: 'HD Bridal', lehenga_colour: 'Pink', jewellery: 'Gold', artist_name: 'Simran Verma', total_price: 26500, advance_amount: 10000, status: 'hold', hold_expires_at: h11, receipt_code: 'HOLD-2026-0221' },
+      { id: 5, customer_name: 'Rohan & Simran', city: 'Ajmer', event_date: isoDateFromToday(15), package_name: 'Groom Package', lehenga_colour: 'Ivory', jewellery: 'Gold', artist_name: 'Arjun Mehta', total_price: 8000, advance_amount: 2500, status: 'locked', hold_expires_at: null, receipt_code: 'ZOV-2026-0218' },
     ],
     leads: [
-      { id: 1, name: 'Priya Sharma', source: 'Instagram', city: 'Ajmer', event_date: '2026-02-14', makeup_type: 'Airbrush Bridal', status: '48-Hr Hold', notes: 'Red/Maroon Lehenga + Kundan' },
-      { id: 2, name: 'Ananya Rathore', source: 'WhatsApp', city: 'Jaipur', event_date: '2026-02-12', makeup_type: 'HD Bridal', status: 'Confirmed', notes: 'Advance ₹10,000 paid via UPI' },
-      { id: 3, name: 'Nidhi Agarwal', source: 'Website', city: 'Ajmer', event_date: '2026-02-24', makeup_type: 'Engagement', status: 'New', notes: 'Look Finder: Pastel + Polki' },
-      { id: 4, name: 'Rohan Mathur', source: 'WhatsApp', city: 'Ajmer', event_date: '2026-02-19', makeup_type: 'Groom Package', status: 'New', notes: 'Beard styling + matte HD' },
+      { id: 1, name: 'Priya Sharma', source: 'Instagram', city: 'Ajmer', event_date: isoDateFromToday(11), makeup_type: 'Airbrush Bridal', status: '48-Hr Hold', notes: 'Red/Maroon Lehenga + Kundan' },
+      { id: 2, name: 'Ananya Rathore', source: 'WhatsApp', city: 'Jaipur', event_date: isoDateFromToday(9), makeup_type: 'HD Bridal', status: 'Confirmed', notes: 'Advance ₹10,000 paid via UPI' },
+      { id: 3, name: 'Nidhi Agarwal', source: 'Website', city: 'Ajmer', event_date: isoDateFromToday(21), makeup_type: 'Engagement', status: 'New', notes: 'Look Finder: Pastel + Polki' },
+      { id: 4, name: 'Rohan Mathur', source: 'WhatsApp', city: 'Ajmer', event_date: isoDateFromToday(16), makeup_type: 'Groom Package', status: 'New', notes: 'Beard styling + matte HD' },
     ],
     waitlist: [
-      { id: 1, date_str: '2026-02-12', bride_name: 'Komal Rathore', phone: '+91 98288 71234', package_name: 'HD Bridal', notified: 0 },
+      { id: 1, date_str: isoDateFromToday(9), bride_name: 'Komal Rathore', phone: '+91 98288 71234', package_name: 'HD Bridal', notified: 0 },
     ],
     artists: [
-      { id: 1, name: 'Riya Sen', specialty: 'Bridal & Airbrush Director', experience: '8+ Yrs · 320+ Brides', rating: 4.9, leave_dates: '2026-02-25' },
-      { id: 2, name: 'Neha Kapoor', specialty: 'Pastel, Dewy & Engagement', experience: '6+ Yrs · 180+ Looks', rating: 4.8, leave_dates: '2026-02-16' },
-      { id: 3, name: 'Arjun Mehta', specialty: 'Groom Grooming & Hair Styling', experience: '7+ Yrs · Unisex Lead', rating: 4.7, leave_dates: '2026-02-22' },
+      { id: 1, name: 'Riya Sen', specialty: 'Bridal & Airbrush Director', experience: '8+ Yrs · 320+ Brides', rating: 4.9, leave_dates: isoDateFromToday(22) },
+      { id: 2, name: 'Neha Kapoor', specialty: 'Pastel, Dewy & Engagement', experience: '6+ Yrs · 180+ Looks', rating: 4.8, leave_dates: isoDateFromToday(13) },
+      { id: 3, name: 'Arjun Mehta', specialty: 'Groom Grooming & Hair Styling', experience: '7+ Yrs · Unisex Lead', rating: 4.7, leave_dates: isoDateFromToday(19) },
       { id: 4, name: 'Simran Verma', specialty: 'Pre-Bridal Skin & Hydra Facial', experience: '5+ Yrs · Skin Specialist', rating: 4.8, leave_dates: '' },
     ],
   };
@@ -49,7 +61,7 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
   const [data, setData] = useState(null);
   const [isDemoActive, setIsDemoActive] = useState(demoMode);
   const [selectedBride, setSelectedBride] = useState(null);
-  const [activeTab, setActiveTab] = useState('operations'); // 'operations' | 'reports' | 'pro' | 'media'
+  const [activeTab, setActiveTab] = useState('operations');
   const [peakPricingOn, setPeakPricingOn] = useState(true);
   const [flashSent, setFlashSent] = useState(false);
   const [reminderStatus, setReminderStatus] = useState('');
@@ -216,50 +228,21 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveTab('operations')}
-              className={`px-4 py-2 rounded-full text-xs font-bold border cursor-pointer ${
-                activeTab === 'operations'
-                  ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]'
-                  : 'border-white/15 text-white/80 hover:border-[#C59B38]'
-              }`}
-            >
-              Live Operations
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('reports')}
-              className={`px-4 py-2 rounded-full text-xs font-bold border cursor-pointer ${
-                activeTab === 'reports'
-                  ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]'
-                  : 'border-white/15 text-white/80 hover:border-[#C59B38]'
-              }`}
-            >
-              Monthly Reports
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('pro')}
-              className={`px-4 py-2 rounded-full text-xs font-bold border cursor-pointer ${
-                activeTab === 'pro'
-                  ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]'
-                  : 'border-white/15 text-white/80 hover:border-[#C59B38]'
-              }`}
-            >
-              Owner Pro Suite
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('media')}
-              className={`px-4 py-2 rounded-full text-xs font-bold border cursor-pointer ${
-                activeTab === 'media'
-                  ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]'
-                  : 'border-white/15 text-white/80 hover:border-[#C59B38]'
-              }`}
-            >
-              Upload IG Photos
-            </button>
+            {ADMIN_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                aria-pressed={activeTab === tab.id}
+                className={`px-4 py-2 rounded-full text-xs font-bold border cursor-pointer ${
+                  activeTab === tab.id
+                    ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]'
+                    : 'border-white/15 text-white/80 hover:border-[#C59B38]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
             {onLogout && (
               <button
                 type="button"
@@ -306,7 +289,17 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
           </div>
         </div>
 
-        {activeTab === 'media' ? (
+        {activeTab === 'team' || activeTab === 'settings' ? (
+          isDemoActive ? (
+            <div className="rounded-3xl bg-white/[0.04] border border-[#C59B38]/40 p-6 text-sm text-white/80">
+              Team accounts and settings need the live server. Sign out and sign in with the real owner PIN to use this tab.
+            </div>
+          ) : activeTab === 'team' ? (
+            <AdminTeamPanel artists={data?.artists || []} />
+          ) : (
+            <AdminSettingsPanel />
+          )
+        ) : activeTab === 'media' ? (
           <div className="rounded-3xl bg-white/[0.04] border border-white/15 p-6 space-y-4">
             <div>
               <h3 className="font-display text-xl font-bold text-[#C59B38]">

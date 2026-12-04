@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CssCheck, CssSparkle } from './CssIcons';
+import { isoDateFromToday } from '../data/salonData';
 
 const INITIAL_MESSAGES = [
   { id: 1, sender: 'bride', text: 'How much does bridal makeup cost?' },
@@ -84,7 +85,7 @@ export default function ChatbotDemo({ onJumpToBook, onLeadSaved }) {
           phone: '+91 98290 77889',
           source: 'WhatsApp Bot',
           city: 'Ajmer',
-          event_date: '2026-02-20',
+          event_date: isoDateFromToday(30),
           makeup_type: 'Custom Consult',
           status: 'Human Handover',
           notes: 'URGENT: Bot handed over — Artist callback in 30 min',
