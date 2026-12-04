@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { CssSparkle, MirrorLookVisual } from './CssIcons';
+import { Tilt3DCard } from './ThreeDShowcase';
 
 const LEHENGA_OPTIONS = [
-  { id: 'Red', label: 'Red', swatch: '#B91C3B', variant: 'red-bride' },
-  { id: 'Maroon', label: 'Maroon', swatch: '#B01E2E', variant: 'red-bride' },
+  { id: 'Red', label: 'Red', swatch: '#9E1B2B', variant: 'red-bride' },
+  { id: 'Maroon', label: 'Maroon', swatch: '#6E101C', variant: 'red-bride' },
   { id: 'Pastel', label: 'Pastel', swatch: '#E598AC', variant: 'pastel-bride' },
-  { id: 'Pink', label: 'Pink', swatch: '#D9468F', variant: 'engagement' },
+  { id: 'Pink', label: 'Pink', swatch: '#C94A7C', variant: 'engagement' },
 ];
 
 const JEWELLERY_OPTIONS = ['Kundan', 'Polki', 'Gold'];
@@ -59,49 +60,52 @@ export default function LookFinder({ onBookLook }) {
   };
 
   return (
-    <section id="looks" className="reveal-section py-14 sm:py-18 px-4 bg-[#FFF8F0]">
+    <section id="looks" className="reveal-section py-16 sm:py-20 px-4 bg-[#FDFBF7]">
       <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-9">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#B01E2E] bg-[#FADADD] px-3.5 py-1 rounded-full">
-            <CssSparkle size={11} /> Look Finder — Virtual Mirror Preview
+        <div className="text-center mb-10">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-white px-4 py-1.5 rounded-full border border-[#C9A227]/35 shadow-xs">
+            <CssSparkle size={10} className="text-[#C9A227]" /> Look Finder — 3D Mirror Preview
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#121212] mt-3">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
             Design Your Signature Bridal Look
           </h2>
-          <p className="text-sm text-[#121212]/70 mt-2 max-w-xl mx-auto">
-            Select your lehenga colour, jewellery &amp; makeup finish. The Magical Mirror previews your custom look with exact transparent pricing.
+          <p className="text-sm text-stone-600 mt-2 max-w-xl mx-auto">
+            Select your lehenga palette, jewellery &amp; makeup finish. Preview real photography in 3D with transparent Ajmer pricing.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-12 gap-7 items-center bg-white rounded-3xl p-5 sm:p-8 shadow-[0_20px_50px_rgba(107,15,42,0.08)] border border-[#D4AF37]/30">
-          {/* Left: Interactive Mirror Preview */}
+        <div className="grid md:grid-cols-12 gap-8 items-center bg-white rounded-3xl p-6 sm:p-9 shadow-[0_24px_60px_-20px_rgba(17,17,17,0.1)] border border-stone-200/90">
+          {/* Left: 3D Tilting Interactive Mirror Preview */}
           <div className="md:col-span-5 flex flex-col items-center">
-            <div className="p-2.5 rounded-t-[130px] rounded-b-2xl bg-gradient-to-br from-[#F5E08E] via-[#D4AF37] to-[#8C6B14] shadow-xl">
-              <div className="w-[240px] sm:w-[260px] h-[300px] rounded-t-[120px] rounded-b-xl overflow-hidden border border-[#FFF8F0]/50">
-                <MirrorLookVisual
-                  variant={lehenga.variant}
-                  jewellery={jewellery}
-                  makeup={makeup}
-                  sparkleBurstKey={sparkleKey}
-                />
+            <Tilt3DCard maxTilt={10} scale={1.02} className="rounded-t-[136px] rounded-b-2xl">
+              <div className="p-2 rounded-t-[136px] rounded-b-2xl bg-gradient-to-br from-[#F3DF98] via-[#C9A227] to-[#8C6812] shadow-[0_24px_50px_-14px_rgba(17,17,17,0.3)]">
+                <div className="p-1 rounded-t-[128px] rounded-b-xl bg-white">
+                  <div className="w-[240px] sm:w-[270px] h-[320px] rounded-t-[122px] rounded-b-lg overflow-hidden">
+                    <MirrorLookVisual
+                      variant={lehenga.variant}
+                      jewellery={jewellery}
+                      makeup={makeup}
+                      sparkleBurstKey={sparkleKey}
+                    />
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className="mt-3 text-center">
-              <span className="text-[11px] uppercase tracking-widest text-[#B01E2E] font-semibold">
+            </Tilt3DCard>
+            <div className="mt-4 text-center">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#9E1B2B] font-bold">
                 Curated Bridal Match
               </span>
-              <p className="font-display text-base font-bold text-[#121212]">{aiLookName}</p>
+              <p className="font-display text-base font-bold text-[#111111] mt-0.5">{aiLookName}</p>
             </div>
           </div>
 
-          {/* Right: 3 Selectors + Output */}
+          {/* Right: 3 Clean Selectors + Output */}
           <div className="md:col-span-7 space-y-6">
-            {/* 1. Lehenga Colour */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#B01E2E] mb-2.5">
+              <label className="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-2.5">
                 1. Lehenga Colour
               </label>
-              <div className="grid grid-cols-4 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {LEHENGA_OPTIONS.map((opt) => {
                   const active = lehenga.id === opt.id;
                   return (
@@ -109,14 +113,14 @@ export default function LookFinder({ onBookLook }) {
                       key={opt.id}
                       type="button"
                       onClick={() => setLehenga(opt)}
-                      className={`press-bounce flex items-center justify-center gap-2 py-2.5 px-2 rounded-xl border text-xs font-semibold cursor-pointer transition ${
+                      className={`press-bounce flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition ${
                         active
-                          ? 'border-[#D4AF37] bg-[#FADADD] text-[#B01E2E] shadow-sm'
-                          : 'border-stone-200 bg-[#FFF8F0] text-[#121212]/80 hover:border-[#D4AF37]/60'
+                          ? 'border-[#111111] bg-[#111111] text-white shadow-sm'
+                          : 'border-stone-200 bg-[#FDFBF7] text-stone-700 hover:border-[#C9A227]'
                       }`}
                     >
                       <span
-                        className="w-3.5 h-3.5 rounded-full border border-white shadow-sm"
+                        className="w-3.5 h-3.5 rounded-full border border-white/80 shadow-xs"
                         style={{ backgroundColor: opt.swatch }}
                       />
                       <span>{opt.label}</span>
@@ -126,9 +130,8 @@ export default function LookFinder({ onBookLook }) {
               </div>
             </div>
 
-            {/* 2. Jewellery */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#B01E2E] mb-2.5">
+              <label className="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-2.5">
                 2. Jewellery Style
               </label>
               <div className="grid grid-cols-3 gap-2.5">
@@ -141,8 +144,8 @@ export default function LookFinder({ onBookLook }) {
                       onClick={() => handleJewellery(j)}
                       className={`press-bounce py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer transition ${
                         active
-                          ? 'border-[#D4AF37] bg-[#B01E2E] text-[#FFF8F0] shadow-md'
-                          : 'border-stone-200 bg-[#FFF8F0] text-[#121212]/80 hover:border-[#D4AF37]'
+                          ? 'border-[#C9A227] bg-[#9E1B2B] text-white shadow-sm'
+                          : 'border-stone-200 bg-[#FDFBF7] text-stone-700 hover:border-[#C9A227]'
                       }`}
                     >
                       {j}
@@ -152,9 +155,8 @@ export default function LookFinder({ onBookLook }) {
               </div>
             </div>
 
-            {/* 3. Makeup Type */}
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#B01E2E] mb-2.5">
+              <label className="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-2.5">
                 3. Makeup Finish
               </label>
               <div className="grid grid-cols-2 gap-3">
@@ -167,8 +169,8 @@ export default function LookFinder({ onBookLook }) {
                       onClick={() => setMakeup(m)}
                       className={`press-bounce py-2.5 px-4 rounded-xl border text-xs font-semibold cursor-pointer transition ${
                         active
-                          ? 'border-[#D4AF37] bg-[#B01E2E] text-[#FFF8F0] shadow-md'
-                          : 'border-stone-200 bg-[#FFF8F0] text-[#121212]/80 hover:border-[#D4AF37]'
+                          ? 'border-[#C9A227] bg-[#9E1B2B] text-white shadow-sm'
+                          : 'border-stone-200 bg-[#FDFBF7] text-stone-700 hover:border-[#C9A227]'
                       }`}
                     >
                       {m} Bridal Finish
@@ -178,26 +180,26 @@ export default function LookFinder({ onBookLook }) {
               </div>
             </div>
 
-            {/* Output Card */}
+            {/* Minimal Editorial Output Card */}
             <div
               ref={descRef}
-              className="rounded-2xl bg-gradient-to-br from-[#FFF8F0] to-[#FADADD]/70 border border-[#D4AF37]/45 p-4 space-y-3"
+              className="rounded-2xl bg-[#FDFBF7] border border-[#C9A227]/35 p-4 space-y-3"
             >
-              <p className="text-xs text-[#121212]/80 leading-relaxed">{aiSummary}</p>
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#D4AF37]/25">
+              <p className="text-xs text-stone-600 leading-relaxed">{aiSummary}</p>
+              <div className="grid grid-cols-3 gap-3 pt-3 border-t border-stone-200">
                 <div>
-                  <span className="text-[10px] uppercase text-[#121212]/60 block">Recommended</span>
-                  <span className="text-xs sm:text-sm font-bold text-[#B01E2E]">{recommendedPackage}</span>
+                  <span className="text-[10px] uppercase tracking-wider text-stone-500 block">Recommended</span>
+                  <span className="text-xs sm:text-sm font-bold text-[#9E1B2B]">{recommendedPackage}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase text-[#121212]/60 block">Exact Price</span>
-                  <span className="font-display text-lg sm:text-xl font-bold text-[#121212]">
+                  <span className="text-[10px] uppercase tracking-wider text-stone-500 block">Exact Price</span>
+                  <span className="font-display text-lg sm:text-xl font-bold text-[#111111]">
                     ₹{displayPrice.toLocaleString('en-IN')}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase text-[#121212]/60 block">Lead Artist</span>
-                  <span className="text-xs font-semibold text-[#121212]">{artistName.split(' (')[0]}</span>
+                  <span className="text-[10px] uppercase tracking-wider text-stone-500 block">Lead Artist</span>
+                  <span className="text-xs font-semibold text-[#111111]">{artistName.split(' (')[0]}</span>
                 </div>
               </div>
             </div>
@@ -214,7 +216,7 @@ export default function LookFinder({ onBookLook }) {
                   artist: artistName,
                 })
               }
-              className="btn-shimmer w-full py-3.5 rounded-full bg-gradient-to-r from-[#B01E2E] via-[#8D173A] to-[#B01E2E] text-[#FFF8F0] font-bold text-sm tracking-wide border border-[#D4AF37] cursor-pointer"
+              className="btn-shimmer w-full py-3.5 rounded-full bg-[#111111] hover:bg-[#9E1B2B] text-white font-semibold text-sm tracking-wide border border-[#C9A227]/50 cursor-pointer transition-colors"
             >
               Book This Bridal Look
             </button>

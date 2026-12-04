@@ -22,8 +22,10 @@ function formatCountdown(ms) {
 
 export default function BookingFlow({ preselectedLook, selectedArtist, onBookingSuccess }) {
   const [dates, setDates] = useState([]);
+  const [artistsList, setArtistsList] = useState([]);
+  const [localArtist, setLocalArtist] = useState(selectedArtist || 'Riya Sen');
   const [selectedDate, setSelectedDate] = useState('2026-02-18');
-  const [selectedPkg, setSelectedPkg] = useState(PACKAGES[0]);
+  const [selectedPkg, setSelectedPkg] = useState(PACKAGES.find((p) => p.name === 'HD Bridal') || PACKAGES[0]);
   const [brideName, setBrideName] = useState('Priya Sharma');
   const [cityObj, setCityObj] = useState(CITY_TRAVEL[3]); // Jaipur default
   const [phone, setPhone] = useState('+91 98290 44120');
@@ -38,13 +40,15 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
   const [upsellAdded, setUpsellAdded] = useState([]);
   const pendingAttemptRef = useRef(null);
 
-  const activeArtist = selectedArtist || preselectedLook?.artist?.split(' (')[0] || 'Riya Sen';
+  const activeArtist = localArtist || selectedArtist || preselectedLook?.artist?.split(' (')[0] || 'Riya Sen';
 
   const fetchCalendar = async () => {
     try {
-      const res = await fetch('/api/calendar');
-      const data = await res.json();
-      if (data.dates) setDates(data.dates);
+      const [calRes, artRes] = await Promise.all([fetch('/api/calendar'), fetch('/api/artists')]);
+      const calData = await calRes.json();
+      const artData = await artRes.json();
+      if (calData.dates) setDates(calData.dates);
+      if (artData.artists) setArtistsList(artData.artists);
     } catch {
       // ignore
     }
@@ -55,12 +59,25 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
   }, []);
 
   useEffect(() => {
+    if (selectedArtist) setLocalArtist(selectedArtist);
+  }, [selectedArtist]);
+
+  useEffect(() => {
     if (preselectedLook) {
-      const matched = PACKAGES.find((p) => p.name === preselectedLook.packageName) || PACKAGES[0];
+      const matched = PACKAGES.find((p) => p.name === preselectedLook.packageName) || PACKAGES.find((p) => p.name === 'HD Bridal') || PACKAGES[0];
       setSelectedPkg(matched);
+      if (preselectedLook.artist) {
+        setLocalArtist(preselectedLook.artist.split(' (')[0]);
+      }
       setStep(2);
     }
   }, [preselectedLook]);
+
+  const activeArtistObj = artistsList.find((a) => a.name === activeArtist);
+  const activeArtistLeaves = (activeArtistObj?.leave_dates || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
 
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000);
@@ -204,51 +221,51 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
   const formattedDateLabel = selectedDate ? `${Number(selectedDate.slice(-2))} Feb` : '18 Feb';
 
   return (
-    <section id="book" className="reveal-section py-14 sm:py-18 px-4 bg-[#FADADD]/45 border-y border-[#D4AF37]/40">
+    <section id="book" className="reveal-section py-16 sm:py-20 px-4 bg-[#F7F3EB] border-y border-stone-200/80">
       <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-8">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#B01E2E] bg-[#FFF8F0] px-3.5 py-1 rounded-full border border-[#D4AF37]/55">
+        <div className="text-center mb-9">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-white px-4 py-1.5 rounded-full border border-[#C9A227]/35">
             <CssCalendar /> Lock Your Date in 3 Clicks
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#121212] mt-3">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
             3-Click Bridal Booking &amp; 48-Hr Lock
           </h2>
-          <p className="text-sm text-[#121212]/70 mt-1.5">
+          <p className="text-sm text-stone-600 mt-1.5">
             Green = Available · Red Lock = Booked (Tap to Join Waitlist) · Gold = 48-Hr Hold
           </p>
         </div>
 
-        {/* Live 48-Hr Countdown Banner: Bridal Red with Gold Glow */}
+        {/* Live 48-Hr Countdown Banner */}
         <div
-          className={`mb-7 rounded-2xl p-4 border-2 flex flex-col sm:flex-row items-center justify-between gap-3 transition-colors shadow-[0_0_28px_rgba(212,175,55,0.35)] ${
+          className={`mb-8 rounded-2xl p-4 sm:px-6 border flex flex-col sm:flex-row items-center justify-between gap-3 transition-colors shadow-sm ${
             isLastHour
-              ? 'bg-[#7D111E] text-white border-[#D4AF37] animate-pulse'
-              : 'bg-[#B01E2E] text-[#FFF8F0] border-[#D4AF37]'
+              ? 'bg-[#6E101C] text-white border-[#C9A227]'
+              : 'bg-[#111111] text-[#FDFBF7] border-[#C9A227]/50'
           }`}
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#121212] border border-[#D4AF37] flex items-center justify-center text-[#D4AF37]">
+            <div className="w-10 h-10 rounded-full bg-white/10 border border-[#C9A227]/50 flex items-center justify-center text-[#F3DF98]">
               <CssClock />
             </div>
             <div>
-              <div className="text-[11px] uppercase tracking-widest text-[#F5E08E] font-bold">48-Hour Auto-Release Rule</div>
-              <p className="text-xs text-[#FFF8F0]/90">
+              <div className="text-[10px] uppercase tracking-[0.2em] text-[#F3DF98] font-bold">48-Hour Auto-Release Rule</div>
+              <p className="text-xs text-white/80">
                 Unpaid holds release automatically after 48 hours and notify the next waitlisted bride.
               </p>
             </div>
           </div>
           <div className="text-center sm:text-right">
-            <div className="font-mono text-2xl sm:text-3xl font-bold tracking-wider text-[#F5E08E]">
+            <div className="font-mono text-2xl sm:text-3xl font-bold tracking-wider text-[#F3DF98]">
               {formatCountdown(remainingMs)}
             </div>
-            <span className="text-[10px] uppercase tracking-widest text-[#FFF8F0]/80">
+            <span className="text-[10px] uppercase tracking-widest text-white/65">
               Artist: {activeArtist}
             </span>
           </div>
         </div>
 
         {/* 3-Step Indicator */}
-        <div className="grid grid-cols-3 gap-2 mb-6">
+        <div className="grid grid-cols-3 gap-2.5 mb-6">
           {[
             { num: 1, label: '1. Feb 2026 Date' },
             { num: 2, label: '2. Package + Travel' },
@@ -258,10 +275,10 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
               key={s.num}
               type="button"
               onClick={() => setStep(s.num)}
-              className={`press-bounce py-2.5 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
+              className={`press-bounce py-2.5 px-3 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                 step === s.num
-                  ? 'bg-[#B01E2E] text-[#FFF8F0] border-[#D4AF37] shadow-md'
-                  : 'bg-white text-[#121212]/75 border-[#D4AF37]/30'
+                  ? 'bg-[#111111] text-white border-[#111111] shadow-sm'
+                  : 'bg-white text-stone-600 border-stone-200 hover:border-[#C9A227]'
               }`}
             >
               {s.label}
@@ -270,11 +287,29 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
         </div>
 
         <div className="grid lg:grid-cols-12 gap-6">
-          {/* CLICK 1: Feb 2026 Calendar + Waitlist */}
-          <div className="lg:col-span-5 bg-white rounded-3xl p-5 border border-[#D4AF37]/35 shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-display text-lg font-bold text-[#B01E2E]">February 2026</h3>
-              <span className="text-[11px] font-semibold text-[#121212]/65">Tap locked date for Waitlist</span>
+          {/* CLICK 1: Feb 2026 Calendar + Per-Artist Availability + Waitlist */}
+          <div className="lg:col-span-5 bg-white rounded-3xl p-5 border border-stone-200/90 shadow-[0_14px_40px_-18px_rgba(17,17,17,0.08)]">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-display text-lg font-bold text-[#111111]">February 2026</h3>
+              <span className="text-[11px] font-medium text-stone-500">Per-Artist Live View</span>
+            </div>
+
+            {/* Per-Artist Filter Selector */}
+            <div className="flex flex-wrap gap-1.5 mb-3 pb-3 border-b border-stone-100">
+              {['Mini Jain', 'Riya Sen', 'Neha Kapoor', 'Simran Verma', 'Arjun Mehta'].map((aName) => (
+                <button
+                  key={aName}
+                  type="button"
+                  onClick={() => setLocalArtist(aName)}
+                  className={`px-2.5 py-1 rounded-full text-[10px] font-semibold border cursor-pointer transition ${
+                    activeArtist === aName
+                      ? 'bg-[#111111] text-[#F3DF98] border-[#111111]'
+                      : 'bg-[#FDFBF7] text-stone-600 border-stone-200 hover:border-[#C9A227]'
+                  }`}
+                >
+                  {aName}
+                </button>
+              ))}
             </div>
 
             <div className="grid grid-cols-7 gap-1.5 text-center text-[10px] font-bold text-[#121212]/50 mb-2">
@@ -288,20 +323,31 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                 const isSelected = selectedDate === d.date_str;
                 const isLocked = d.status === 'locked';
                 const isHold = d.status === 'hold';
+                const isArtistLeave = activeArtistLeaves.includes(d.date_str);
                 return (
                   <button
                     key={d.date_str}
                     type="button"
-                    onClick={() => handleDateClick(d)}
+                    onClick={() => {
+                      if (isArtistLeave && !isLocked) {
+                        setErrorMsg(`${activeArtist} is on scheduled leave on ${d.day_num} Feb — choose another date or switch artist.`);
+                        return;
+                      }
+                      handleDateClick(d);
+                    }}
                     title={
-                      isLocked
-                        ? `Booked: ${d.bride_name} (Tap to join Waitlist)`
+                      isArtistLeave
+                        ? `${activeArtist} Leave / Off`
+                        : isLocked
+                        ? `Booked: ${d.bride_name || 'Locked'} (Tap to join Waitlist)`
                         : isHold
-                        ? `48-Hr Hold: ${d.bride_name}`
-                        : 'Available'
+                        ? `48-Hr Hold`
+                        : `${activeArtist} Available`
                     }
                     className={`press-bounce relative h-10 rounded-xl text-xs font-bold flex flex-col items-center justify-center border transition cursor-pointer ${
-                      isLocked
+                      isArtistLeave
+                        ? 'bg-stone-100 text-stone-400 border-stone-200 line-through'
+                        : isLocked
                         ? 'bg-red-50 text-red-700 border-red-200'
                         : isHold
                         ? 'bg-amber-50 text-amber-800 border-amber-300'
@@ -344,13 +390,19 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400" /> 48-Hr Hold
               </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-stone-400" /> Artist Leave
+              </span>
+            </div>
+            <div className="mt-3 rounded-xl bg-[#FDFBF7] border border-stone-200 px-3 py-2 text-[10px] text-stone-600">
+              <strong className="text-[#9E1B2B]">Team Backup Guarantee:</strong> If {activeArtist} has an unforeseen emergency, a Mini Jain-certified director steps in at ₹0 extra cost.
             </div>
           </div>
 
           {/* CLICK 2: Package Select */}
-          <div className="lg:col-span-4 bg-white rounded-3xl p-5 border border-[#D4AF37]/35 shadow-sm flex flex-col justify-between">
+          <div className="lg:col-span-4 bg-white rounded-3xl p-5 border border-stone-200/90 shadow-[0_14px_40px_-18px_rgba(17,17,17,0.08)] flex flex-col justify-between">
             <div>
-              <h3 className="font-display text-lg font-bold text-[#B01E2E] mb-3">Select Package</h3>
+              <h3 className="font-display text-lg font-bold text-[#111111] mb-3">Select Package</h3>
               <div className="space-y-2">
                 {PACKAGES.map((pkg) => {
                   const active = selectedPkg.id === pkg.id;
@@ -362,19 +414,19 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                         setSelectedPkg(pkg);
                         setStep(3);
                       }}
-                      className={`press-bounce w-full text-left p-2.5 rounded-2xl border transition cursor-pointer flex items-center justify-between ${
+                      className={`press-bounce w-full text-left p-3 rounded-2xl border transition cursor-pointer flex items-center justify-between ${
                         active
-                          ? 'border-[#D4AF37] bg-[#FFF8F0] shadow-[0_8px_20px_rgba(201,162,39,0.2)] -translate-y-0.5'
-                          : 'border-stone-200 hover:border-[#D4AF37]/60'
+                          ? 'border-[#111111] bg-[#111111] text-white shadow-sm'
+                          : 'border-stone-200 bg-[#FDFBF7] text-[#111111] hover:border-[#C9A227]'
                       }`}
                     >
                       <div>
-                        <div className="text-xs font-bold text-[#121212]">{pkg.name}</div>
-                        <div className="text-[10px] text-[#121212]/60">
+                        <div className="text-xs font-bold">{pkg.name}</div>
+                        <div className={`text-[10px] ${active ? 'text-white/70' : 'text-stone-500'}`}>
                           {pkg.duration} · {pkg.tag}
                         </div>
                       </div>
-                      <div className="font-display text-sm font-bold text-[#B01E2E]">
+                      <div className={`font-display text-sm font-bold ${active ? 'text-[#F3DF98]' : 'text-[#9E1B2B]'}`}>
                         ₹{pkg.price.toLocaleString('en-IN')}
                       </div>
                     </button>
@@ -383,15 +435,14 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
               </div>
             </div>
 
-            {/* #13 Outstation Travel Charge Clear */}
             <div className="mt-4 pt-3 border-t border-stone-100">
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-[#B01E2E] mb-1.5">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1.5">
                 Venue City (Outstation Travel Clear)
               </label>
               <select
                 value={cityObj.city}
                 onChange={(e) => setCityObj(CITY_TRAVEL.find((c) => c.city === e.target.value) || CITY_TRAVEL[0])}
-                className="w-full px-3 py-2 rounded-xl border border-[#D4AF37]/45 bg-[#FFF8F0] text-xs font-semibold"
+                className="w-full px-3 py-2 rounded-xl border border-stone-200 bg-[#FDFBF7] text-xs font-semibold"
               >
                 {CITY_TRAVEL.map((c) => (
                   <option key={c.city} value={c.city}>
@@ -403,7 +454,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
           </div>
 
           {/* CLICK 3: Payment & Instant Lock */}
-          <div className="lg:col-span-3 bg-gradient-to-b from-[#B01E2E] to-[#4A081C] text-[#FFF8F0] rounded-3xl p-5 border border-[#D4AF37] shadow-xl flex flex-col justify-between">
+          <div className="lg:col-span-3 bg-[#111111] text-[#FDFBF7] rounded-3xl p-5 border border-[#C9A227]/40 shadow-xl flex flex-col justify-between">
             <div className="space-y-3">
               <div className="text-[11px] uppercase tracking-widest text-[#F5E08E]">Click 3 · Instant Lock</div>
               <h3 className="font-display text-xl font-bold">

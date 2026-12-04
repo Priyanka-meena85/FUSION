@@ -9,36 +9,44 @@ export default function ViralEducatorHub() {
   const [communityJoined, setCommunityJoined] = useState(false);
 
   return (
-    <section className="reveal-section py-14 px-4 bg-[#FADADD]/35 border-y border-[#D4AF37]/35">
+    <section className="reveal-section py-16 px-4 bg-[#F7F3EB] border-y border-stone-200/80">
       <div className="max-w-5xl mx-auto space-y-8">
         <div className="text-center">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#B01E2E] bg-[#FFF8F0] px-3.5 py-1 rounded-full border border-[#D4AF37]/45">
-            <CssCrown /> Viral Brand, Educator &amp; Community
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-white px-4 py-1.5 rounded-full border border-[#C9A227]/35">
+            <CssCrown className="text-[#C9A227]" /> Viral Brand, Educator &amp; Community
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#121212] mt-3">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
             Masterclass, Bride Stories &amp; Digital Loyalty
           </h2>
         </div>
 
         <div className="grid md:grid-cols-3 gap-5">
           {/* #25 Reels Auto-Generator */}
-          <div className="rounded-3xl bg-[#121212] text-[#FFF8F0] p-5 border border-[#D4AF37]/60 flex flex-col justify-between">
+          <div className="rounded-3xl bg-[#111111] text-[#FDFBF7] p-5 border border-[#C9A227]/40 flex flex-col justify-between">
             <div>
-              <span className="text-[10px] uppercase tracking-widest text-[#D4AF37] font-bold">
+              <span className="text-[10px] uppercase tracking-widest text-[#F3DF98] font-bold">
                 Bridal Reel Preview
               </span>
               <div
-                className={`mt-3 h-36 rounded-2xl border border-[#D4AF37]/50 flex flex-col items-center justify-center p-3 text-center transition-all ${
-                  reelPlaying
-                    ? 'bg-gradient-to-br from-[#B01E2E] via-[#D4AF37]/30 to-[#121212] scale-[1.02]'
-                    : 'bg-[#1D1214]'
+                className={`relative mt-3 h-40 rounded-2xl border border-[#C9A227]/45 overflow-hidden flex flex-col items-center justify-center p-3 text-center transition-all ${
+                  reelPlaying ? 'scale-[1.02]' : ''
                 }`}
               >
-                <FusionLogoMark size={34} />
-                <div className="font-display text-sm font-bold text-[#D4AF37] mt-2">
-                  {reelPlaying ? 'Playing: Before → Royal Bridal Glam' : 'Ready: 15-Sec IG Reel Template'}
+                <img
+                  src="/images/mirror-bride.jpg"
+                  alt="Bridal Reel Preview"
+                  className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ${
+                    reelPlaying ? 'scale-110 brightness-110' : 'opacity-65'
+                  }`}
+                />
+                <div className="absolute inset-0 bg-black/55" />
+                <div className="relative z-10 flex flex-col items-center">
+                  <FusionLogoMark size={34} />
+                  <div className="font-display text-sm font-bold text-[#F3DF98] mt-2">
+                    {reelPlaying ? 'Playing: Before → Royal Bridal Glam' : 'Ready: 15-Sec IG Reel Template'}
+                  </div>
+                  <span className="font-script text-base text-white">By Mini Jain</span>
                 </div>
-                <span className="font-script text-base text-[#FADADD]">By Mini Jain</span>
               </div>
             </div>
             <button

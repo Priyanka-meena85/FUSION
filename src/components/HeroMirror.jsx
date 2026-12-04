@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { HERO_LOOKS } from '../data/salonData';
-import { CssClock, CssCrown, CssPhone, CssSparkle, CssStar, FusionLogoMark, MirrorLookVisual } from './CssIcons';
+import { CssCrown, CssSparkle, CssStar, MirrorLookVisual } from './CssIcons';
+import { Ambient3DLuxeCanvas, Carousel3DMirror, Tilt3DCard } from './ThreeDShowcase';
 
-export default function HeroMirror({ onTryLook, onCheckDate, onOpenAdmin }) {
+export default function HeroMirror({ onTryLook, onCheckDate }) {
   const [activeLookIdx, setActiveLookIdx] = useState(0);
+  const [viewMode, setViewMode] = useState('mirror'); // 'mirror' | 'orbit3d'
   const [bridesCount, setBridesCount] = useState(0);
   const [ratingCount, setRatingCount] = useState(0);
   const mirrorContentRef = useRef(null);
@@ -18,8 +20,8 @@ export default function HeroMirror({ onTryLook, onCheckDate, onOpenAdmin }) {
       const words = headlineRef.current.querySelectorAll('.hero-word');
       gsap.fromTo(
         words,
-        { y: 26, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65, stagger: 0.08, delay: 0.75, ease: 'power3.out' }
+        { y: 22, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.65, stagger: 0.07, delay: 0.45, ease: 'power3.out' }
       );
     }
 
@@ -27,8 +29,8 @@ export default function HeroMirror({ onTryLook, onCheckDate, onOpenAdmin }) {
     gsap.to(counter, {
       brides: 500,
       rating: 4.4,
-      duration: 1.8,
-      delay: 0.85,
+      duration: 1.6,
+      delay: 0.6,
       ease: 'power2.out',
       onUpdate: () => {
         setBridesCount(Math.round(counter.brides));
@@ -43,138 +45,213 @@ export default function HeroMirror({ onTryLook, onCheckDate, onOpenAdmin }) {
     if (mirrorContentRef.current) {
       gsap.fromTo(
         mirrorContentRef.current,
-        { opacity: 0.35, scale: 0.94 },
+        { opacity: 0.4, scale: 0.96 },
         { opacity: 1, scale: 1, duration: 0.55, ease: 'power2.out' }
       );
     }
   };
 
   return (
-    <section id="home" className="relative overflow-hidden bg-gradient-to-b from-[#121212] via-[#3B0A10] to-[#B01E2E] text-[#FFF8F0] pb-14">
-      <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[540px] rounded-full bg-[#D4AF37]/15 blur-3xl" />
+    <section
+      id="home"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-[#FDFBF7] to-[#F7F3EB] text-[#111111] pt-8 pb-20 sm:pt-12 sm:pb-24 border-b border-stone-200/80"
+    >
+      {/* Subtle architectural salon interior backdrop + 3D projected gold facets */}
+      <img
+        src="/images/salon-interior.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.06]"
+      />
+      <Ambient3DLuxeCanvas variant="light" />
+      <div className="pointer-events-none absolute top-0 right-0 w-[520px] h-[520px] rounded-full bg-[#C9A227]/10 blur-3xl" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 pt-8 sm:pt-10 flex flex-col items-center text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#D4AF37]/50 bg-[#121212]/65 text-[#D4AF37] text-xs tracking-widest uppercase mb-5">
-          <CssSparkle size={11} />
-          <span>@fusionsaloon16 · Bridal &amp; Nail Studio, Ajmer</span>
-          <CssSparkle size={11} />
-        </div>
-
-        <h1
-          ref={headlineRef}
-          className="font-display text-3xl sm:text-5xl font-bold leading-tight max-w-2xl mb-7 text-[#FFF8F0]"
-        >
-          {headlineWords.map((word, idx) => (
-            <span
-              key={idx}
-              className={`hero-word inline-block mr-2.5 ${
-                word.toLowerCase().includes('bridal') || word.toLowerCase().includes('glow')
-                  ? 'text-[#D4AF37] italic pr-1'
-                  : ''
-              }`}
-            >
-              {word}
-            </span>
-          ))}
-        </h1>
-
-        {/* Ornate Royal Gold Mirror Frame */}
-        <div className="relative flex items-center justify-center my-2">
-          <span className="gold-particle -top-4 -left-6" style={{ animationDelay: '0s' }} />
-          <span className="gold-particle top-12 -right-8" style={{ animationDelay: '0.9s', width: 10, height: 10 }} />
-          <span className="gold-particle bottom-20 -left-8" style={{ animationDelay: '1.7s', width: 7, height: 7 }} />
-          <span className="gold-particle -bottom-3 right-10" style={{ animationDelay: '2.4s', width: 9, height: 9 }} />
-
-          <div className="relative p-3 sm:p-4 rounded-t-[160px] rounded-b-[28px] bg-gradient-to-br from-[#F5E08E] via-[#D4AF37] to-[#7C5B10] shadow-[0_24px_60px_rgba(0,0,0,0.65),0_0_40px_rgba(212,175,55,0.4)]">
-            <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-12 h-8 rounded-t-full bg-gradient-to-b from-[#FFF8F0] via-[#F5E08E] to-[#D4AF37] border-2 border-[#B01E2E] flex items-center justify-center shadow-lg">
-              <CssCrown className="text-[#B01E2E]" />
-            </div>
-
-            <div className="p-1.5 rounded-t-[148px] rounded-b-[20px] bg-[#121212] border border-[#FFF8F0]/40">
-              <div className="relative w-[270px] sm:w-[310px] h-[340px] sm:h-[370px] rounded-t-[140px] rounded-b-[16px] overflow-hidden border border-[#D4AF37]/60">
-                <div ref={mirrorContentRef} className="w-full h-full">
-                  <MirrorLookVisual variant={activeLook.id} jewellery="Kundan" makeup="HD" />
-                </div>
-
-                <div className="absolute bottom-3 inset-x-3 rounded-xl bg-[#121212]/80 backdrop-blur-md border border-[#D4AF37]/60 px-3.5 py-2.5 text-left z-20">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <p className="text-[10px] uppercase tracking-widest text-[#D4AF37]">
-                        {activeLook.packageName}
-                      </p>
-                      <p className="font-display text-sm font-semibold text-white">
-                        {activeLook.label}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-xs text-[#FFF8F0]/65 block">Package</span>
-                      <span className="font-display text-base font-bold text-[#D4AF37]">
-                        ₹{activeLook.price.toLocaleString('en-IN')}
-                      </span>
-                    </div>
-                  </div>
-                  <p className="text-[11px] text-[#FFF8F0]/75 mt-1">{activeLook.tagline}</p>
-                </div>
-              </div>
-            </div>
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Left Editorial Column */}
+        <div className="lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#C9A227]/40 bg-white/90 shadow-xs text-[#9E1B2B] text-[11px] font-semibold tracking-[0.18em] uppercase mb-5">
+            <CssSparkle size={10} className="text-[#C9A227]" />
+            <span>@fusionsaloon16 · Bridal &amp; Unisex Atelier, Ajmer</span>
           </div>
-        </div>
 
-        {/* 4 Look Switcher Buttons */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-6 w-full max-w-2xl">
-          {HERO_LOOKS.map((look, idx) => {
-            const selected = idx === activeLookIdx;
-            return (
-              <button
-                key={look.id}
-                type="button"
-                onClick={() => handleSelectLook(idx)}
-                className={`press-bounce px-3 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-                  selected
-                    ? 'bg-[#D4AF37] text-[#121212] border-[#FFF8F0] shadow-[0_0_20px_rgba(212,175,55,0.5)]'
-                    : 'bg-[#121212]/60 text-[#FFF8F0] border-[#D4AF37]/40 hover:border-[#F5E08E]'
+          <h1
+            ref={headlineRef}
+            className="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.12] tracking-tight text-[#111111] mb-4"
+          >
+            {headlineWords.map((word, idx) => (
+              <span
+                key={idx}
+                className={`hero-word inline-block mr-2.5 ${
+                  word.toLowerCase().includes('bridal') || word.toLowerCase().includes('glow')
+                    ? 'text-[#9E1B2B] italic font-semibold pr-1'
+                    : ''
                 }`}
               >
-                {look.label}
-              </button>
-            );
-          })}
-        </div>
+                {word}
+              </span>
+            ))}
+          </h1>
 
-        {/* 2 Primary Red + Gold Shimmer CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-7 w-full sm:w-auto">
-          <button
-            type="button"
-            onClick={onTryLook}
-            className="btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#B01E2E] border-2 border-[#D4AF37] text-[#FFF8F0] font-bold text-sm tracking-wide shadow-lg cursor-pointer"
-          >
-            Try Look in Mirror
-          </button>
-          <button
-            type="button"
-            onClick={onCheckDate}
-            className="btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#121212]/85 border border-[#D4AF37] text-[#D4AF37] font-semibold text-sm tracking-wide cursor-pointer"
-          >
-            Check Bridal Dates
-          </button>
-        </div>
+          <p className="text-sm sm:text-base text-stone-600 max-w-xl leading-relaxed mb-6">
+            Experience Ajmer&apos;s interactive 3D Magical Mirror before your wedding day. Preview real HD &amp; Airbrush bridal transformations, select your artist, and lock your date in 3 clicks.
+          </p>
 
-        <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-8 w-full max-w-xl border-t border-[#D4AF37]/30 pt-5">
-          <div>
-            <div className="font-display text-xl sm:text-2xl font-bold text-[#D4AF37]">{bridesCount}+</div>
-            <div className="text-[11px] sm:text-xs text-[#FFF8F0]/75">Brides Styled</div>
+          {/* 4 Minimal Look Selector Pills */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full max-w-xl mb-7">
+            {HERO_LOOKS.map((look, idx) => {
+              const selected = idx === activeLookIdx;
+              return (
+                <button
+                  key={look.id}
+                  type="button"
+                  onClick={() => handleSelectLook(idx)}
+                  className={`press-bounce px-3 py-2.5 rounded-2xl text-xs font-semibold border text-left transition cursor-pointer flex items-center gap-2 ${
+                    selected
+                      ? 'bg-[#111111] text-white border-[#111111] shadow-md'
+                      : 'bg-white/90 text-stone-700 border-stone-200 hover:border-[#C9A227]'
+                  }`}
+                >
+                  <img
+                    src={look.image}
+                    alt=""
+                    className="w-7 h-7 rounded-full object-cover object-top shrink-0 border border-[#C9A227]/50"
+                  />
+                  <span className="leading-tight line-clamp-2 text-[11px]">{look.label}</span>
+                </button>
+              );
+            })}
           </div>
-          <div className="border-x border-[#D4AF37]/30 px-2">
-            <div className="font-display text-xl sm:text-2xl font-bold text-[#D4AF37] inline-flex items-center gap-1.5">
-              <span>{ratingCount}</span>
-              <CssStar size={14} className="text-[#D4AF37]" />
+
+          {/* 2 Clean Luxury CTAs */}
+          <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={onTryLook}
+              className="btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#9E1B2B] border border-[#C9A227]/60 text-white font-semibold text-sm tracking-wide shadow-md cursor-pointer"
+            >
+              Customize Look in Mirror
+            </button>
+            <button
+              type="button"
+              onClick={onCheckDate}
+              className="press-bounce w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border border-stone-300 hover:border-[#111111] text-[#111111] font-semibold text-sm tracking-wide shadow-xs cursor-pointer"
+            >
+              Check Bridal Dates
+            </button>
+          </div>
+
+          {/* Architectural Trust Metrics */}
+          <div className="mt-9 grid grid-cols-3 gap-6 sm:gap-10 w-full max-w-lg border-t border-stone-200 pt-6">
+            <div>
+              <div className="font-display text-2xl sm:text-3xl font-bold text-[#111111]">{bridesCount}+</div>
+              <div className="text-[11px] text-stone-500 uppercase tracking-wider mt-0.5">Brides Styled</div>
             </div>
-            <div className="text-[11px] sm:text-xs text-[#FFF8F0]/75">JustDial &amp; Google</div>
+            <div className="border-x border-stone-200 px-3">
+              <div className="font-display text-2xl sm:text-3xl font-bold text-[#111111] inline-flex items-center gap-1.5">
+                <span>{ratingCount}</span>
+                <CssStar size={14} className="text-[#C9A227]" />
+              </div>
+              <div className="text-[11px] text-stone-500 uppercase tracking-wider mt-0.5">Google &amp; JD</div>
+            </div>
+            <div>
+              <div className="font-display text-2xl sm:text-3xl font-bold text-[#9E1B2B]">48-Hr</div>
+              <div className="text-[11px] text-stone-500 uppercase tracking-wider mt-0.5">Auto Date Lock</div>
+            </div>
           </div>
-          <div>
-            <div className="font-display text-xl sm:text-2xl font-bold text-[#D4AF37]">48-Hr</div>
-            <div className="text-[11px] sm:text-xs text-[#FFF8F0]/75">Auto Date Lock</div>
+        </div>
+
+        {/* Right 3D Interactive Mirror Column */}
+        <div className="lg:col-span-6 flex flex-col items-center">
+          {/* 3D Mode Switcher: 3D Tilt Arch vs 3D Orbital Carousel */}
+          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-stone-200 shadow-xs mb-5">
+            <button
+              type="button"
+              onClick={() => setViewMode('mirror')}
+              className={`px-3.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${
+                viewMode === 'mirror' ? 'bg-[#111111] text-white' : 'text-stone-600 hover:text-[#111111]'
+              }`}
+            >
+              3D Studio Mirror
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('orbit3d')}
+              className={`px-3.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${
+                viewMode === 'orbit3d' ? 'bg-[#111111] text-white' : 'text-stone-600 hover:text-[#111111]'
+              }`}
+            >
+              3D Orbital Carousel
+            </button>
           </div>
+
+          {viewMode === 'orbit3d' ? (
+            <div className="w-full">
+              <Carousel3DMirror
+                items={HERO_LOOKS}
+                activeIndex={activeLookIdx}
+                onSelect={handleSelectLook}
+              />
+              <p className="text-center text-[11px] text-stone-500 mt-1">
+                Drag horizontally or tap any card to orbit in 3D space
+              </p>
+            </div>
+          ) : (
+            <div className="relative flex items-center justify-center py-2">
+              {/* Subtle orbital gold wireframe ring behind the 3D mirror */}
+              <div
+                aria-hidden="true"
+                className="orbit-slow pointer-events-none absolute w-[340px] sm:w-[390px] h-[340px] sm:h-[390px] rounded-full border border-dashed border-[#C9A227]/35"
+              />
+
+              <Tilt3DCard maxTilt={11} scale={1.02} className="rounded-t-[170px] rounded-b-3xl">
+                <div className="relative p-2.5 sm:p-3 rounded-t-[170px] rounded-b-3xl bg-gradient-to-br from-[#F3DF98] via-[#C9A227] to-[#8C6812] shadow-[0_32px_70px_-18px_rgba(17,17,17,0.35)]">
+                  {/* Minimal Crest Crown */}
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-10 h-7 rounded-t-full bg-white border border-[#C9A227] flex items-center justify-center shadow-sm depth-36">
+                    <CssCrown className="text-[#9E1B2B]" />
+                  </div>
+
+                  {/* Floating 3D Specular Glass Chip */}
+                  <div className="hidden sm:flex float-3d absolute -right-12 top-16 z-30 glass-white rounded-2xl px-3.5 py-2 shadow-lg items-center gap-2.5 depth-36">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    <div className="text-left">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#111111]">
+                        Real Studio Shot
+                      </div>
+                      <div className="text-[10px] text-stone-500">{activeLook.artist.split(' (')[0]}</div>
+                    </div>
+                  </div>
+
+                  <div className="p-1 rounded-t-[160px] rounded-b-[22px] bg-white">
+                    <div className="relative w-[270px] sm:w-[320px] h-[360px] sm:h-[410px] rounded-t-[152px] rounded-b-[18px] overflow-hidden">
+                      <div ref={mirrorContentRef} className="w-full h-full">
+                        <MirrorLookVisual variant={activeLook.id} jewellery="Kundan" makeup="HD" />
+                      </div>
+
+                      <div className="absolute bottom-3 inset-x-3 rounded-2xl glass-dark px-4 py-3 text-left z-20 depth-20">
+                        <div className="flex items-center justify-between gap-2">
+                          <div>
+                            <p className="text-[10px] uppercase tracking-[0.18em] text-[#F3DF98]">
+                              {activeLook.packageName}
+                            </p>
+                            <p className="font-display text-sm sm:text-base font-semibold text-white">
+                              {activeLook.label}
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            <span className="text-[10px] text-white/60 block">Starting</span>
+                            <span className="font-display text-base sm:text-lg font-bold text-[#F3DF98]">
+                              ₹{activeLook.price.toLocaleString('en-IN')}
+                            </span>
+                          </div>
+                        </div>
+                        <p className="text-[11px] text-white/80 mt-1 line-clamp-1">{activeLook.tagline}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Tilt3DCard>
+            </div>
+          )}
         </div>
       </div>
     </section>

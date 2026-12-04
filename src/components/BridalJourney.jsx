@@ -90,16 +90,16 @@ export default function BridalJourney({ onJourneyUpdate }) {
   };
 
   return (
-    <section id="journey" className="reveal-section py-14 sm:py-18 px-4 bg-gradient-to-b from-[#4A081C] to-[#2A0510] text-[#FFF8F0]">
+    <section id="journey" className="reveal-section py-16 sm:py-20 px-4 bg-[#111111] text-[#FDFBF7] border-y border-[#C9A227]/30">
       <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-8">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F5E08E] bg-white/10 px-3.5 py-1 rounded-full border border-[#D4AF37]/40">
-            <CssSparkle size={11} /> Bride Personal Dashboard &amp; Prep
+        <div className="text-center mb-9">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3DF98] bg-white/5 px-4 py-1.5 rounded-full border border-[#C9A227]/35">
+            <CssSparkle size={10} /> Bride Personal Dashboard &amp; Prep
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold mt-3">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold mt-3 text-white">
             My Bridal Journey &amp; Personal Portal
           </h2>
-          <p className="text-sm text-[#FFF8F0]/75 mt-1.5">
+          <p className="text-sm text-white/70 mt-1.5">
             Track your D-30 to D+1 reminders, submit your Outfit &amp; Jewellery form, or reschedule 1-time without calling.
           </p>
         </div>

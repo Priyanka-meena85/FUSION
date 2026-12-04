@@ -32,13 +32,13 @@ export default function FaqSection() {
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <section id="faq" className="reveal-section py-14 sm:py-18 px-4 bg-[#FFF8F0]">
+    <section id="faq" className="reveal-section py-16 sm:py-20 px-4 bg-[#FDFBF7]">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#B01E2E] bg-[#FADADD] px-3.5 py-1 rounded-full">
-            <CssSparkle size={11} /> Brides &amp; Clients FAQ
+        <div className="text-center mb-9">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-white px-4 py-1.5 rounded-full border border-[#C9A227]/35">
+            <CssSparkle size={10} className="text-[#C9A227]" /> Brides &amp; Clients FAQ
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#121212] mt-3">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
             Frequently Asked Questions
           </h2>
           <p className="text-sm text-stone-600 mt-1.5">
@@ -52,10 +52,10 @@ export default function FaqSection() {
             return (
               <div
                 key={item.q}
-                className={`rounded-2xl border-2 transition ${
+                className={`rounded-2xl border transition ${
                   isOpen
-                    ? 'bg-white border-[#D4AF37] shadow-[0_10px_28px_rgba(212,175,55,0.16)]'
-                    : 'bg-white/80 border-[#D4AF37]/35 hover:border-[#B01E2E]/50'
+                    ? 'bg-white border-[#C9A227] shadow-[0_14px_34px_-16px_rgba(17,17,17,0.12)]'
+                    : 'bg-white/90 border-stone-200 hover:border-[#C9A227]/60'
                 }`}
               >
                 <button
@@ -64,21 +64,21 @@ export default function FaqSection() {
                   onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                   className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"
                 >
-                  <span className="font-display text-sm sm:text-base font-bold text-[#121212]">
+                  <span className="font-display text-sm sm:text-base font-bold text-[#111111]">
                     {item.q}
                   </span>
                   <span
                     className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-sm font-bold border transition ${
                       isOpen
-                        ? 'bg-[#B01E2E] text-[#D4AF37] border-[#D4AF37]'
-                        : 'bg-[#FADADD] text-[#B01E2E] border-[#D4AF37]/40'
+                        ? 'bg-[#111111] text-[#F3DF98] border-[#111111]'
+                        : 'bg-[#FDFBF7] text-[#111111] border-stone-300'
                     }`}
                   >
                     {isOpen ? '−' : '+'}
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 text-xs sm:text-sm text-stone-700 leading-relaxed border-t border-[#D4AF37]/20 pt-3">
+                  <div className="px-5 pb-4 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-100 pt-3">
                     {item.a}
                   </div>
                 )}

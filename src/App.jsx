@@ -27,7 +27,7 @@ export default function App() {
   const [adminRefresh, setAdminRefresh] = useState(0);
 
   useEffect(() => {
-    const timer = setTimeout(() => setCurtainVisible(false), 1350);
+    const timer = setTimeout(() => setCurtainVisible(false), 1150);
     return () => clearTimeout(timer);
   }, []);
 
@@ -45,17 +45,17 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-[#FFF8F0] text-[#121212] relative">
+      <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#111111] relative overflow-x-clip">
         {curtainVisible && (
           <div className="fixed inset-0 z-50 pointer-events-none flex overflow-hidden">
-            <div className="curtain-left w-1/2 h-full bg-gradient-to-r from-[#121212] via-[#3B0A10] to-[#B01E2E] border-r-2 border-[#D4AF37] flex items-center justify-end pr-4">
-              <span className="font-display text-xl sm:text-3xl font-bold text-[#D4AF37] tracking-widest">
+            <div className="curtain-left w-1/2 h-full bg-[#FDFBF7] border-r border-[#C9A227]/45 flex items-center justify-end pr-4 shadow-[12px_0_40px_rgba(17,17,17,0.08)]">
+              <span className="font-display text-xl sm:text-3xl font-bold text-[#111111] tracking-[0.28em]">
                 FUSION
               </span>
             </div>
-            <div className="curtain-right w-1/2 h-full bg-gradient-to-l from-[#121212] via-[#3B0A10] to-[#B01E2E] border-l-2 border-[#D4AF37] flex items-center justify-start pl-4">
-              <span className="font-display text-sm sm:text-xl text-[#FFF8F0]/90 tracking-[0.25em] uppercase inline-flex items-center gap-2">
-                <CssCrown className="text-[#D4AF37]" /> MIRROR
+            <div className="curtain-right w-1/2 h-full bg-[#FDFBF7] border-l border-[#C9A227]/45 flex items-center justify-start pl-4 shadow-[-12px_0_40px_rgba(17,17,17,0.08)]">
+              <span className="font-display text-xs sm:text-base text-[#9E1B2B] tracking-[0.3em] uppercase inline-flex items-center gap-2 font-semibold">
+                <CssCrown className="text-[#C9A227]" /> ATELIER
               </span>
             </div>
           </div>

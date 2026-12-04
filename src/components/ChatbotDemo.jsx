@@ -117,17 +117,17 @@ export default function ChatbotDemo({ onJumpToBook, onLeadSaved }) {
   };
 
   return (
-    <section className="reveal-section py-14 sm:py-18 px-4 bg-[#FFF8F0]">
+    <section className="reveal-section py-16 sm:py-20 px-4 bg-[#FDFBF7]">
       <div className="max-w-5xl mx-auto grid md:grid-cols-12 gap-8 items-center">
         <div className="md:col-span-6 space-y-4">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#B01E2E] bg-[#FADADD] px-3.5 py-1 rounded-full">
-            <CssSparkle size={11} /> 24x7 Auto Inquiry Bot
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-white px-4 py-1.5 rounded-full border border-[#C9A227]/35">
+            <CssSparkle size={10} className="text-[#C9A227]" /> 24x7 Auto Inquiry Bot
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#121212]">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111]">
             From First DM to Date Lock — Zero Missed Leads
           </h2>
-          <p className="text-sm text-[#121212]/75 leading-relaxed">
-            Whether a bride messages at 2 AM on Instagram or WhatsApp, Fusion&apos;s bot checks availability, shares <span className="font-semibold text-[#B01E2E]">Bridal_Packages.pdf</span>, saves the lead to CRM, and triggers Human Handover when needed.
+          <p className="text-sm text-stone-600 leading-relaxed">
+            Whether a bride messages at 2 AM on Instagram or WhatsApp, Fusion&apos;s bot checks availability, shares <span className="font-semibold text-[#9E1B2B]">Bridal_Packages.pdf</span>, saves the lead to CRM, and triggers Human Handover when needed.
           </p>
           <div className="space-y-2 text-xs text-[#121212]/80 pt-1">
             <div className="flex items-center gap-2">
@@ -191,7 +191,7 @@ export default function ChatbotDemo({ onJumpToBook, onLeadSaved }) {
                     <button
                       type="button"
                       onClick={() => setPdfToast(true)}
-                      className="press-bounce mt-1.5 px-3 py-1.5 rounded-xl bg-[#B01E2E] border border-[#D4AF37] text-[#FFF8F0] text-[11px] font-bold shadow-sm animate-bounce cursor-pointer"
+                      className="press-bounce mt-1.5 px-3 py-1.5 rounded-xl bg-[#9E1B2B] border border-[#C9A227]/60 text-white text-[11px] font-semibold shadow-sm cursor-pointer"
                     >
                       Bridal_Packages.pdf (Tap to Preview)
                     </button>

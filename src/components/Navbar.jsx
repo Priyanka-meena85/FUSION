@@ -16,49 +16,46 @@ export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#D4AF37]/40 bg-[#121212]/95 backdrop-blur-md text-[#FFF8F0]">
-      <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-        {/* Left: Circular Instagram Logo + FUSION + THE MAGICAL MIRROR + By Mini Jain */}
-        <NavLink to="/" onClick={() => setDrawerOpen(false)} className="flex items-center gap-2.5 sm:gap-3">
-          <FusionLogoMark size={42} />
+    <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-white/88 backdrop-blur-xl text-[#111111]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        {/* Left: Circular Brand Crest + Minimal Wordmark */}
+        <NavLink to="/" onClick={() => setDrawerOpen(false)} className="flex items-center gap-3 group">
+          <FusionLogoMark size={40} />
           <div>
-            <div className="flex items-baseline gap-1.5 sm:gap-2">
-              <span className="font-display text-base sm:text-xl font-extrabold tracking-widest text-[#D4AF37] leading-none">
+            <div className="flex items-baseline gap-2">
+              <span className="font-display text-base sm:text-xl font-bold tracking-[0.22em] text-[#111111] leading-none">
                 FUSION
               </span>
-              <span className="font-script text-sm sm:text-lg text-[#FADADD] leading-none">
+              <span className="font-script text-base sm:text-lg text-[#9E1B2B] leading-none">
                 By Mini Jain
               </span>
             </div>
-            <div className="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-[#FFF8F0]/80 mt-0.5">
-              THE MAGICAL MIRROR
-            </div>
-            <div className="text-[10px] text-[#FFF8F0]/60 hidden sm:flex items-center gap-2 mt-0.5">
+            <div className="hidden sm:flex items-center gap-2 text-[10px] tracking-[0.14em] uppercase text-stone-500 mt-1">
               <span>Naka Madar, Ajmer</span>
-              <span className="text-[#D4AF37]">|</span>
-              <span className="inline-flex items-center gap-1 text-[#D4AF37] font-semibold">
-                <CssStar size={10} /> 4.4
+              <span className="text-[#C9A227]">·</span>
+              <span className="inline-flex items-center gap-1 text-[#111111] font-semibold">
+                <CssStar size={9} className="text-[#C9A227]" /> 4.4
               </span>
-              <span className="text-[#D4AF37]">|</span>
+              <span className="text-[#C9A227]">·</span>
               <span className="inline-flex items-center gap-1">
-                <CssClock /> 10 AM - 8:30 PM
+                <CssClock /> 10 AM – 8:30 PM
               </span>
             </div>
           </div>
         </NavLink>
 
-        {/* Center: Multi-Page Desktop Navigation */}
-        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1">
+        {/* Center: Minimal Desktop Navigation */}
+        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1 bg-[#F7F3EB]/70 p-1 rounded-full border border-stone-200/80">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.to === '/'}
               className={({ isActive }) =>
-                `px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+                `px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all ${
                   isActive
-                    ? 'bg-[#B01E2E] text-[#FFF8F0] border border-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.3)]'
-                    : 'text-[#FFF8F0]/80 hover:text-[#D4AF37] hover:bg-white/5'
+                    ? 'bg-[#111111] text-white shadow-sm'
+                    : 'text-stone-600 hover:text-[#111111] hover:bg-white/75'
                 }`
               }
             >
@@ -73,10 +70,10 @@ export default function Navbar() {
             to="/admin"
             onClick={() => setDrawerOpen(false)}
             className={({ isActive }) =>
-              `press-bounce hidden sm:inline-block text-[11px] px-3 py-1.5 rounded-full border transition ${
+              `press-bounce hidden sm:inline-block text-[11px] font-semibold px-3.5 py-1.5 rounded-full border transition ${
                 isActive
-                  ? 'bg-[#D4AF37] text-[#121212] border-white font-bold'
-                  : 'border-[#D4AF37]/55 text-[#D4AF37] hover:bg-[#D4AF37]/15'
+                  ? 'bg-[#111111] text-[#F3DF98] border-[#111111]'
+                  : 'border-stone-300 text-stone-700 hover:border-[#C9A227] hover:text-[#111111] bg-white'
               }`
             }
           >
@@ -86,23 +83,22 @@ export default function Navbar() {
             href="https://wa.me/919829000000?text=Hi%20Fusion%20The%20Magical%20Mirror%20By%20Mini%20Jain%20Ajmer"
             target="_blank"
             rel="noreferrer"
-            className="press-bounce inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1F8A4C] text-white text-xs font-semibold shadow-md hover:bg-[#19743E]"
+            className="press-bounce inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] text-white text-xs font-semibold shadow-sm hover:bg-[#9E1B2B] transition-colors"
           >
             <CssPhone />
             <span className="hidden sm:inline">WhatsApp</span>
           </a>
 
-          {/* Pure CSS Mobile Hamburger Button */}
           <button
             type="button"
             aria-label="Toggle Menu"
             aria-expanded={drawerOpen}
             onClick={() => setDrawerOpen((o) => !o)}
-            className="lg:hidden w-9 h-9 rounded-full border border-[#D4AF37]/55 flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+            className="lg:hidden w-9 h-9 rounded-full border border-stone-300 bg-white flex flex-col items-center justify-center gap-1.5 cursor-pointer"
           >
-            <span className={`w-4 h-0.5 bg-[#D4AF37] transition-transform ${drawerOpen ? 'rotate-45 translate-y-2' : ''}`} />
-            <span className={`w-4 h-0.5 bg-[#D4AF37] transition-opacity ${drawerOpen ? 'opacity-0' : ''}`} />
-            <span className={`w-4 h-0.5 bg-[#D4AF37] transition-transform ${drawerOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+            <span className={`w-4 h-0.5 bg-[#111111] transition-transform ${drawerOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`w-4 h-0.5 bg-[#111111] transition-opacity ${drawerOpen ? 'opacity-0' : ''}`} />
+            <span className={`w-4 h-0.5 bg-[#111111] transition-transform ${drawerOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </button>
         </div>
       </div>
@@ -111,7 +107,7 @@ export default function Navbar() {
       {drawerOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="lg:hidden border-t border-[#D4AF37]/30 bg-[#121212] px-4 py-4 grid grid-cols-2 gap-2"
+          className="lg:hidden border-t border-stone-200 bg-white px-4 py-4 grid grid-cols-2 gap-2 shadow-lg"
         >
           {[...NAV_LINKS, { to: '/admin', label: 'Owner Admin' }].map((link) => (
             <NavLink
@@ -120,10 +116,10 @@ export default function Navbar() {
               end={link.to === '/'}
               onClick={() => setDrawerOpen(false)}
               className={({ isActive }) =>
-                `px-3.5 py-2.5 rounded-xl text-xs font-bold border text-center transition ${
+                `px-3.5 py-2.5 rounded-xl text-xs font-semibold border text-center transition ${
                   isActive
-                    ? 'bg-[#B01E2E] text-[#FFF8F0] border-[#D4AF37]'
-                    : 'bg-white/5 text-[#FFF8F0]/85 border-white/10 hover:border-[#D4AF37]/50'
+                    ? 'bg-[#111111] text-white border-[#111111]'
+                    : 'bg-[#FDFBF7] text-stone-700 border-stone-200 hover:border-[#C9A227]'
                 }`
               }
             >

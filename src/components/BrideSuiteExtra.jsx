@@ -194,18 +194,26 @@ export default function BrideSuiteExtra({ onBookNail }) {
               )}
             </div>
 
-            {/* Hand Try-On Visual + #15/#16 Hair Health & Reorder */}
+            {/* Hand Try-On Real Studio Photo + Finish Overlay */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-2xl bg-black/50 border border-[#D4AF37]/40 p-4 flex items-center justify-center gap-3">
-                {[0, 1, 2, 3].map((idx) => (
-                  <div
-                    key={idx}
-                    className="w-9 h-18 rounded-t-full rounded-b-lg border border-[#D4AF37] overflow-hidden"
-                    style={{ backgroundColor: selectedNail.base }}
-                  >
-                    <div className="h-3.5 w-full rounded-b-[50%]" style={{ backgroundColor: selectedNail.tip }} />
-                  </div>
-                ))}
+              <div className="relative rounded-2xl overflow-hidden border border-[#C9A227]/40 h-44 bg-black">
+                <img
+                  src="/images/nails.jpg"
+                  alt="Bridal Nail Art Studio Preview"
+                  className="w-full h-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none mix-blend-color opacity-40 transition-colors duration-300"
+                  style={{ backgroundColor: selectedNail.base }}
+                />
+                <div className="absolute bottom-2.5 inset-x-2.5 glass-dark rounded-xl px-3 py-1.5 flex items-center justify-between text-[10px]">
+                  <span className="text-[#F3DF98] font-semibold">{selectedNail.name}</span>
+                  <span className="inline-flex items-center gap-1">
+                    <span className="w-3 h-3 rounded-full border border-white/60" style={{ backgroundColor: selectedNail.base }} />
+                    <span className="w-3 h-3 rounded-full border border-white/60" style={{ backgroundColor: selectedNail.tip }} />
+                  </span>
+                </div>
               </div>
 
               <div className="rounded-2xl bg-white/5 border border-white/15 p-4 text-xs space-y-2">

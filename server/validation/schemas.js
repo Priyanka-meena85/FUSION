@@ -1,8 +1,10 @@
 const { z } = require('zod');
 
 const PACKAGE_CATALOG = {
-  'HD Bridal': { price: 25000, advance: 10000 },
+  'Mini Jain Signature': { price: 45000, advance: 15000 },
   'Airbrush Bridal': { price: 35000, advance: 10000 },
+  'HD Bridal': { price: 25000, advance: 10000 },
+  'Studio Team Bridal': { price: 20000, advance: 8000 },
   Engagement: { price: 15000, advance: 5000 },
   'Party Makeup': { price: 5000, advance: 1500 },
   'Groom Package': { price: 8000, advance: 2500 },

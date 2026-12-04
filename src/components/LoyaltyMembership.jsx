@@ -7,62 +7,62 @@ export default function LoyaltyMembership() {
   const [bdaySaved, setBdaySaved] = useState(false);
 
   return (
-    <section className="reveal-section py-14 px-4 bg-[#FFF8F0]">
+    <section className="reveal-section py-16 px-4 bg-white">
       <div className="max-w-5xl mx-auto space-y-8">
         <div className="text-center">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#B01E2E] bg-[#FADADD] px-3.5 py-1 rounded-full">
-            <CssCrown /> Membership, Loyalty &amp; Policies
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-[#FDFBF7] px-4 py-1.5 rounded-full border border-[#C9A227]/35">
+            <CssCrown className="text-[#C9A227]" /> Membership, Loyalty &amp; Policies
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#121212] mt-3">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
             Repeat Glow Packs &amp; Transparent Policies
           </h2>
         </div>
 
         <div className="grid md:grid-cols-3 gap-5">
           {/* #23 Membership Pack 1 */}
-          <div className="rounded-3xl bg-white p-6 border border-[#D4AF37]/40 shadow-sm flex flex-col justify-between">
+          <div className="rounded-3xl bg-[#FDFBF7] p-6 border border-stone-200 shadow-xs flex flex-col justify-between">
             <div>
-              <span className="text-[10px] uppercase tracking-widest font-bold text-[#B01E2E] bg-[#FADADD] px-2.5 py-1 rounded-full">
+              <span className="text-[10px] uppercase tracking-widest font-bold text-[#9E1B2B] bg-white px-2.5 py-1 rounded-full border border-stone-200">
                 Most Popular Pack
               </span>
-              <h3 className="font-display text-xl font-bold mt-3 text-[#121212]">Hair Spa 4 + 1 Free</h3>
+              <h3 className="font-display text-xl font-bold mt-3 text-[#111111]">Hair Spa 4 + 1 Free</h3>
               <p className="text-xs text-stone-600 mt-1.5">
                 5 Moroccan Keratin Hair Spa sessions valid for 6 months. Save ₹999 instantly.
               </p>
-              <div className="font-display text-2xl font-bold text-[#B01E2E] mt-4">₹3,996</div>
+              <div className="font-display text-2xl font-bold text-[#9E1B2B] mt-4">₹3,996</div>
             </div>
             <button
               type="button"
               onClick={() => setJoinedPack('Hair Spa 4+1 Free')}
-              className="btn-shimmer mt-5 w-full py-2.5 rounded-full bg-[#B01E2E] text-[#FFF8F0] text-xs font-bold cursor-pointer"
+              className="btn-shimmer mt-5 w-full py-2.5 rounded-full bg-[#111111] hover:bg-[#9E1B2B] text-white text-xs font-semibold cursor-pointer transition-colors"
             >
               {joinedPack === 'Hair Spa 4+1 Free' ? 'Pack Activated!' : 'Activate Hair Spa Pack'}
             </button>
           </div>
 
           {/* #23 Membership Pack 2 */}
-          <div className="rounded-3xl bg-white p-6 border border-[#D4AF37]/40 shadow-sm flex flex-col justify-between">
+          <div className="rounded-3xl bg-[#FDFBF7] p-6 border border-stone-200 shadow-xs flex flex-col justify-between">
             <div>
-              <span className="text-[10px] uppercase tracking-widest font-bold text-[#B01E2E] bg-[#FADADD] px-2.5 py-1 rounded-full">
+              <span className="text-[10px] uppercase tracking-widest font-bold text-[#9E1B2B] bg-white px-2.5 py-1 rounded-full border border-stone-200">
                 Pre-Bridal Monthly
               </span>
-              <h3 className="font-display text-xl font-bold mt-3 text-[#121212]">Hydra-Glow Facial Club</h3>
+              <h3 className="font-display text-xl font-bold mt-3 text-[#111111]">Hydra-Glow Facial Club</h3>
               <p className="text-xs text-stone-600 mt-1.5">
                 4 Monthly Hydra-Glow Facials + Free Eyebrow &amp; Upper Lip every visit.
               </p>
-              <div className="font-display text-2xl font-bold text-[#B01E2E] mt-4">₹4,999</div>
+              <div className="font-display text-2xl font-bold text-[#9E1B2B] mt-4">₹4,999</div>
             </div>
             <button
               type="button"
               onClick={() => setJoinedPack('Hydra-Glow Facial Club')}
-              className="btn-shimmer mt-5 w-full py-2.5 rounded-full bg-[#B01E2E] text-[#FFF8F0] text-xs font-bold cursor-pointer"
+              className="btn-shimmer mt-5 w-full py-2.5 rounded-full bg-[#111111] hover:bg-[#9E1B2B] text-white text-xs font-semibold cursor-pointer transition-colors"
             >
               {joinedPack === 'Hydra-Glow Facial Club' ? 'Pack Activated!' : 'Join Facial Club'}
             </button>
           </div>
 
           {/* #24 Birthday / Anniversary Auto-Offer */}
-          <div className="rounded-3xl bg-gradient-to-br from-[#B01E2E] to-[#4A081C] text-[#FFF8F0] p-6 border border-[#D4AF37] shadow-lg flex flex-col justify-between">
+          <div className="rounded-3xl bg-[#111111] text-[#FDFBF7] p-6 border border-[#C9A227]/45 shadow-lg flex flex-col justify-between">
             <div>
               <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-widest font-bold text-[#F5E08E]">
                 <CssSparkle size={10} /> Birthday &amp; Anniversary Auto-Gift
@@ -89,8 +89,8 @@ export default function LoyaltyMembership() {
         </div>
 
         {/* #44 Cancel / Refund Policy Clear */}
-        <div className="rounded-2xl bg-[#FADADD]/65 border border-[#D4AF37]/40 p-5">
-          <h4 className="font-display text-base font-bold text-[#B01E2E] mb-2">
+        <div className="rounded-2xl bg-[#F7F3EB] border border-stone-200 p-5">
+          <h4 className="font-display text-base font-bold text-[#111111] mb-2.5">
             Clear Booking, Reschedule &amp; Cancellation Policy
           </h4>
           <div className="grid sm:grid-cols-3 gap-3 text-xs text-[#121212]/80">

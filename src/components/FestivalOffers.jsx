@@ -38,16 +38,16 @@ export default function FestivalOffers() {
   };
 
   return (
-    <section className="reveal-section py-14 px-4 bg-[#FADADD]/55 border-y border-[#D4AF37]/25">
+    <section className="reveal-section py-16 px-4 bg-[#F7F3EB] border-y border-stone-200/80">
       <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-8">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#B01E2E] bg-white px-3.5 py-1 rounded-full border border-[#D4AF37]/35">
-            <CssSparkle size={11} /> Auto Repeat Bookings
+        <div className="text-center mb-9">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-white px-4 py-1.5 rounded-full border border-[#C9A227]/35">
+            <CssSparkle size={10} className="text-[#C9A227]" /> Auto Repeat Bookings
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#121212] mt-3">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
             Festival Offers — Auto WhatsApp Campaign
           </h2>
-          <p className="text-sm text-[#121212]/70 mt-1.5">
+          <p className="text-sm text-stone-600 mt-1.5">
             Toggle ON any festival campaign to auto-send party makeup offers to past brides &amp; Ajmer regulars.
           </p>
           {authNotice && (
@@ -63,8 +63,8 @@ export default function FestivalOffers() {
                 key={c.id}
                 className={`relative rounded-3xl p-5 border transition-all duration-300 ${
                   on
-                    ? 'bg-gradient-to-br from-[#B01E2E] to-[#4A081C] text-[#FFF8F0] border-[#D4AF37] shadow-[0_14px_35px_rgba(201,162,39,0.3)]'
-                    : 'bg-white text-[#121212] border-[#D4AF37]/30 opacity-90'
+                    ? 'bg-[#111111] text-[#FDFBF7] border-[#C9A227] shadow-[0_18px_40px_-15px_rgba(17,17,17,0.3)]'
+                    : 'bg-white text-[#111111] border-stone-200'
                 }`}
               >
                 {on && (

@@ -94,38 +94,43 @@ export default function FooterNav() {
               </div>
             </div>
 
-            {/* Styled CSS Map Placeholder */}
+            {/* Styled Architectural Studio Map Card */}
             <div className="md:col-span-6">
-              <div className="relative h-56 rounded-3xl overflow-hidden border border-[#D4AF37]/45 bg-[#2A0510] p-5 flex flex-col justify-between">
-                {/* Grid lines */}
+              <div className="relative h-60 rounded-3xl overflow-hidden border border-[#C9A227]/35 bg-[#191614] p-5 flex flex-col justify-between">
+                <img
+                  src="/images/salon-interior.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover opacity-20"
+                />
                 <div
                   className="absolute inset-0 opacity-20"
                   style={{
                     backgroundImage:
-                      'linear-gradient(#D4AF37 1px, transparent 1px), linear-gradient(90deg, #D4AF37 1px, transparent 1px)',
+                      'linear-gradient(#C9A227 1px, transparent 1px), linear-gradient(90deg, #C9A227 1px, transparent 1px)',
                     backgroundSize: '28px 28px',
                   }}
                 />
                 <div className="relative z-10 flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-[#121212]/80 border border-[#D4AF37]/40 text-[11px] text-[#F5E08E] font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-[#111111]/85 border border-[#C9A227]/40 text-[11px] text-[#F3DF98] font-semibold">
                     Naka Madar · Ajmer
                   </span>
-                  <span className="text-[11px] text-[#FFF8F0]/70">26.4499° N, 74.6399° E</span>
+                  <span className="text-[11px] text-white/75">26.4499° N, 74.6399° E</span>
                 </div>
 
                 {/* Animated Map Pin */}
                 <div className="relative z-10 flex flex-col items-center justify-center">
-                  <div className="w-10 h-10 rounded-full bg-[#D4AF37]/25 flex items-center justify-center animate-pulse">
-                    <div className="w-6 h-6 rounded-full bg-[#D4AF37] text-[#121212] flex items-center justify-center shadow-lg">
+                  <div className="w-10 h-10 rounded-full bg-[#C9A227]/25 flex items-center justify-center">
+                    <div className="w-6 h-6 rounded-full bg-[#C9A227] text-[#111111] flex items-center justify-center shadow-lg">
                       <CssPin />
                     </div>
                   </div>
-                  <span className="mt-2 px-3 py-1 rounded-lg bg-[#121212]/85 text-[11px] font-bold text-[#F5E08E] border border-[#D4AF37]/40">
+                  <span className="mt-2 px-3 py-1 rounded-lg bg-[#111111]/90 text-[11px] font-bold text-[#F3DF98] border border-[#C9A227]/40">
                     Fusion Salon · Near Jain Mandir
                   </span>
                 </div>
 
-                <div className="relative z-10 text-[10px] text-[#FFF8F0]/60 text-center">
+                <div className="relative z-10 text-[10px] text-white/70 text-center">
                   Free Bridal Parking Available · 5 min from Ajmer Junction
                 </div>
               </div>
