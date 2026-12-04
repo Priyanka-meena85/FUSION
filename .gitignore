@@ -3,4 +3,6 @@ dist/
 .env
 server/*.sqlite
 server/*.sqlite-journal
+server/*.sqlite.bak*
+server/backups/
 .DS_Store

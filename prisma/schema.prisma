@@ -1,0 +1,425 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum BookingType {
+  bridal
+  groom
+  daily_token
+}
+
+enum BookingStatus {
+  pending_payment
+  hold
+  confirmed
+  completed
+  cancelled
+  expired
+}
+
+enum PaymentStatus {
+  created
+  verified
+  failed
+  refunded
+}
+
+enum CalendarSlotStatus {
+  available
+  blocked
+}
+
+model Customer {
+  id              Int      @id @default(autoincrement())
+  fullName        String   @map("full_name")
+  normalizedPhone String   @map("normalized_phone")
+  normalizedName  String   @map("normalized_name")
+  phoneVerified   Boolean  @default(true) @map("phone_verified")
+  city            String?
+  birthday        DateTime? @db.Date
+  referralCode    String?  @unique @map("referral_code")
+  referredById    Int?     @map("referred_by_id")
+  whatsappOptIn   Boolean  @default(true) @map("whatsapp_opt_in")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  referredBy          Customer?            @relation("CustomerReferrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referredCustomers   Customer[]           @relation("CustomerReferrals")
+  bookings            Booking[]
+  waitlistEntries     Waitlist[]
+  leads               Lead[]
+  reviews             Review[]
+  referralsSent       Referral[]           @relation("ReferrerCustomer")
+  referralsReceived   Referral[]           @relation("ReferredCustomer")
+  loyaltyTransactions LoyaltyTransaction[]
+  notifications       Notification[]
+
+  @@unique([normalizedPhone, normalizedName], map: "uq_customers_phone_name")
+  @@index([normalizedPhone], map: "idx_customers_normalized_phone")
+  @@map("customers")
+}
+
+model AdminUser {
+  id             Int        @id @default(autoincrement())
+  name           String
+  email          String     @unique
+  credentialHash String     @map("credential_hash")
+  role           String     @default("owner")
+  isActive       Boolean    @default(true) @map("is_active")
+  createdAt      DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  auditLogs AuditLog[]
+
+  @@map("admin_users")
+}
+
+model Artist {
+  id         Int      @id @default(autoincrement())
+  name       String
+  specialty  String
+  experience String
+  phone      String?
+  rating     Float    @default(5.0)
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  leaves        ArtistLeave[]
+  bookings      Booking[]
+  calendarSlots CalendarSlot[]
+
+  @@map("artists")
+}
+
+model ArtistLeave {
+  id        Int      @id @default(autoincrement())
+  artistId  Int      @map("artist_id")
+  leaveDate DateTime @map("leave_date") @db.Date
+  reason    String?
+
+  artist Artist @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@unique([artistId, leaveDate], map: "uq_artist_leaves_artist_date")
+  @@map("artist_leaves")
+}
+
+model Service {
+  id           String  @id
+  category     String
+  name         String
+  priceInr     Int     @map("price_inr")
+  durationMins Int     @default(30) @map("duration_mins")
+  isActive     Boolean @default(true) @map("is_active")
+
+  bookingServices BookingService[]
+
+  @@map("services")
+}
+
+model Package {
+  id           String  @id
+  name         String  @unique
+  priceInr     Int     @map("price_inr")
+  advanceInr   Int     @map("advance_inr")
+  durationMins Int     @map("duration_mins")
+  tag          String?
+  isActive     Boolean @default(true) @map("is_active")
+
+  bookings        Booking[]
+  waitlistEntries Waitlist[]
+
+  @@map("packages")
+}
+
+model Booking {
+  id               Int           @id @default(autoincrement())
+  customerId       Int           @map("customer_id")
+  artistId         Int?          @map("artist_id")
+  packageId        String?       @map("package_id")
+  bookingType      BookingType   @map("booking_type")
+  eventDate        DateTime      @map("event_date") @db.Date
+  startsAt         DateTime      @map("starts_at") @db.Timestamptz(6)
+  endsAt           DateTime      @map("ends_at") @db.Timestamptz(6)
+  venueCity        String        @default("Udaipur") @map("venue_city")
+  travelChargeInr  Int           @default(0) @map("travel_charge_inr")
+  totalPriceInr    Int           @map("total_price_inr")
+  advanceAmountInr Int           @map("advance_amount_inr")
+  status           BookingStatus @default(pending_payment)
+  legacyStatus     String?       @map("legacy_status")
+  legacyArtistName String?       @map("legacy_artist_name")
+  rescheduleCount  Int           @default(0) @map("reschedule_count")
+  holdExpiresAt    DateTime?     @map("hold_expires_at") @db.Timestamptz(6)
+  receiptCode      String        @unique @map("receipt_code")
+  idempotencyKey   String?       @unique @map("idempotency_key")
+  createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  customer            Customer             @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  artist              Artist?              @relation(fields: [artistId], references: [id], onDelete: SetNull)
+  package             Package?             @relation(fields: [packageId], references: [id], onDelete: SetNull)
+  bookingServices     BookingService[]
+  payments            Payment[]
+  paymentAuditLogs    PaymentAuditLog[]
+  journeySteps        BookingJourneyStep[]
+  bridePrepForm       BridePrepForm?
+  convertedLeads      Lead[]               @relation("ConvertedLeadBooking")
+  reviews             Review[]
+  referrals           Referral[]
+  loyaltyTransactions LoyaltyTransaction[]
+  notifications       Notification[]
+
+  @@index([eventDate, status], map: "idx_bookings_event_date_status")
+  @@index([artistId, startsAt, endsAt], map: "idx_bookings_artist_window")
+  @@index([status, holdExpiresAt], map: "idx_bookings_expiry_scan")
+  @@map("bookings")
+}
+
+model BookingService {
+  id           Int     @id @default(autoincrement())
+  bookingId    Int     @map("booking_id")
+  serviceId    String? @map("service_id")
+  itemName     String  @map("item_name")
+  priceInr     Int     @map("price_inr")
+  durationMins Int     @default(30) @map("duration_mins")
+  isUpsell     Boolean @default(false) @map("is_upsell")
+
+  booking Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  service Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  @@index([bookingId], map: "idx_booking_services_booking_id")
+  @@map("booking_services")
+}
+
+model Payment {
+  id            Int           @id @default(autoincrement())
+  bookingId     Int           @map("booking_id")
+  provider      String        @default("razorpay")
+  orderId       String        @unique @map("order_id")
+  paymentId     String?       @unique @map("payment_id")
+  amountInr     Int           @map("amount_inr")
+  currency      String        @default("INR")
+  status        PaymentStatus @default(created)
+  failureReason String?       @map("failure_reason")
+  verifiedAt    DateTime?     @map("verified_at") @db.Timestamptz(6)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  booking       Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  webhookEvents WebhookEvent[]
+
+  @@index([bookingId, status], map: "idx_payments_booking_status")
+  @@map("payments")
+}
+
+model PaymentAuditLog {
+  id        Int      @id @default(autoincrement())
+  bookingId Int?     @map("booking_id")
+  orderId   String?  @map("order_id")
+  paymentId String?  @map("payment_id")
+  eventType String   @map("event_type")
+  status    String
+  message   String?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  booking Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  @@index([bookingId, createdAt], map: "idx_payment_audit_logs_booking")
+  @@map("payment_audit_logs")
+}
+
+model WebhookEvent {
+  eventId         String   @id @map("event_id")
+  provider        String   @default("razorpay")
+  eventType       String   @map("event_type")
+  orderId         String?  @map("order_id")
+  paymentId       String?  @map("payment_id")
+  paymentRecordId Int?     @map("payment_record_id")
+  processedAt     DateTime @default(now()) @map("processed_at") @db.Timestamptz(6)
+
+  paymentRecord Payment? @relation(fields: [paymentRecordId], references: [id], onDelete: SetNull)
+
+  @@map("webhook_events")
+}
+
+model BookingJourneyStep {
+  id        Int     @id @default(autoincrement())
+  bookingId Int     @map("booking_id")
+  dayLabel  String  @map("day_label")
+  title     String
+  subtitle  String?
+  detail    String?
+  completed Boolean @default(false)
+  sortOrder Int     @default(0) @map("sort_order")
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@unique([bookingId, dayLabel], map: "uq_booking_journey_booking_day")
+  @@map("booking_journey_steps")
+}
+
+model BridePrepForm {
+  id              Int      @id @default(autoincrement())
+  bookingId       Int      @unique @map("booking_id")
+  lehengaColour   String?  @map("lehenga_colour")
+  blouseNote      String?  @map("blouse_note")
+  jewellery       String?
+  lensNeeded      String?  @map("lens_needed")
+  extensionNeeded String?  @map("extension_needed")
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@map("bride_prep_forms")
+}
+
+model Waitlist {
+  id         Int       @id @default(autoincrement())
+  targetDate DateTime  @map("target_date") @db.Date
+  customerId Int       @map("customer_id")
+  packageId  String?   @map("package_id")
+  notifiedAt DateTime? @map("notified_at") @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  package  Package? @relation(fields: [packageId], references: [id], onDelete: SetNull)
+
+  @@index([targetDate, notifiedAt], map: "idx_waitlist_target_date")
+  @@map("waitlist")
+}
+
+model Lead {
+  id                 Int      @id @default(autoincrement())
+  customerId         Int?     @map("customer_id")
+  convertedBookingId Int?     @map("converted_booking_id")
+  name               String
+  phone              String
+  source             String
+  city               String?
+  eventDate          String?  @map("event_date")
+  makeupType         String?  @map("makeup_type")
+  status             String   @default("New")
+  notes              String?
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  customer         Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  convertedBooking Booking?  @relation("ConvertedLeadBooking", fields: [convertedBookingId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt], map: "idx_leads_status")
+  @@map("leads")
+}
+
+model Review {
+  id         Int      @id @default(autoincrement())
+  bookingId  Int?     @map("booking_id")
+  customerId Int?     @map("customer_id")
+  brideName  String   @map("bride_name")
+  city       String?
+  lookType   String?  @map("look_type")
+  rating     Int      @default(5)
+  comment    String
+  isVerified Boolean  @default(false) @map("is_verified")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  booking  Booking?  @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  @@map("reviews")
+}
+
+model Campaign {
+  id          Int       @id @default(autoincrement())
+  key         String    @unique
+  title       String
+  subtitle    String?
+  offerText   String    @map("offer_text")
+  targetCount Int       @default(0) @map("target_count")
+  enabled     Boolean   @default(true)
+  lastSentAt  DateTime? @map("last_sent_at") @db.Timestamptz(6)
+
+  notifications Notification[]
+
+  @@map("campaigns")
+}
+
+model Referral {
+  id                 Int      @id @default(autoincrement())
+  referrerCustomerId Int      @map("referrer_customer_id")
+  referredCustomerId Int      @map("referred_customer_id")
+  bookingId          Int?     @map("booking_id")
+  code               String
+  discountInr        Int      @default(0) @map("discount_inr")
+  status             String   @default("pending")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  referrerCustomer Customer @relation("ReferrerCustomer", fields: [referrerCustomerId], references: [id], onDelete: Cascade)
+  referredCustomer Customer @relation("ReferredCustomer", fields: [referredCustomerId], references: [id], onDelete: Cascade)
+  booking          Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  @@map("referrals")
+}
+
+model LoyaltyTransaction {
+  id          Int      @id @default(autoincrement())
+  customerId  Int      @map("customer_id")
+  bookingId   Int?     @map("booking_id")
+  stampsDelta Int      @map("stamps_delta")
+  packName    String?  @map("pack_name")
+  note        String?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  booking  Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  @@index([customerId], map: "idx_loyalty_transactions_customer")
+  @@map("loyalty_transactions")
+}
+
+model Notification {
+  id           Int       @id @default(autoincrement())
+  customerId   Int       @map("customer_id")
+  bookingId    Int?      @map("booking_id")
+  campaignId   Int?      @map("campaign_id")
+  channel      String    @default("whatsapp")
+  templateName String    @map("template_name")
+  status       String    @default("queued")
+  sentAt       DateTime? @map("sent_at") @db.Timestamptz(6)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  customer Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  booking  Booking?  @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  campaign Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  @@map("notifications")
+}
+
+model CalendarSlot {
+  id         Int                @id @default(autoincrement())
+  artistId   Int?               @map("artist_id")
+  slotDate   DateTime           @map("slot_date") @db.Date
+  startsAt   DateTime           @map("starts_at") @db.Timestamptz(6)
+  endsAt     DateTime           @map("ends_at") @db.Timestamptz(6)
+  slotStatus CalendarSlotStatus @default(available) @map("slot_status")
+  reason     String?
+
+  artist Artist? @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@index([slotDate, artistId], map: "idx_calendar_slots_date_artist")
+  @@map("calendar_slots")
+}
+
+model AuditLog {
+  id          Int      @id @default(autoincrement())
+  adminUserId Int?     @map("admin_user_id")
+  action      String
+  entityType  String   @map("entity_type")
+  entityId    String?  @map("entity_id")
+  metadata    Json?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  adminUser AdminUser? @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId], map: "idx_audit_logs_entity")
+  @@map("audit_logs")
+}

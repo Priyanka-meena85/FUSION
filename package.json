@@ -9,13 +9,23 @@
     "server": "node server/index.js",
     "client": "vite",
     "build": "node ./node_modules/vite/bin/vite.js build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prisma:validate": "prisma validate",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:dev": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "db:migrate:dry-run": "node server/scripts/migrate_sqlite_to_pg.js --dry-run",
+    "db:migrate:test": "node server/scripts/test_migration.js",
+    "test:prisma": "node server/scripts/test_prisma_services.js",
+    "test:contracts": "node server/scripts/test_api_contracts.js",
+    "test:phase1": "node server/scripts/test_phase1_suite.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@prisma/client": "^6.19.3",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
@@ -32,6 +42,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.3.0",
     "concurrently": "^10.0.7",
+    "prisma": "^6.19.3",
     "tailwindcss": "^4.3.5",
     "vite": "^8.3.8"
   }

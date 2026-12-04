@@ -6,6 +6,7 @@ const cookieParser = require('cookie-parser');
 const fs = require('node:fs');
 const path = require('node:path');
 const db = require('./db');
+const { assertDatabaseAdapterReady } = require('./db/adapter');
 const {
   createPaymentOrder,
   verifyRazorpaySignature,
@@ -56,6 +57,8 @@ const {
 
 // Validate required secrets on startup (fails fast in production)
 const secConfig = getSecurityConfig();
+// Safe DB adapter: defaults to SQLite; fails closed if DB_DRIVER=prisma without valid DATABASE_URL
+const dbAdapter = assertDatabaseAdapterReady();
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -124,7 +127,15 @@ const CONFIRMED_STATUSES = new Set(['confirmed', 'locked', 'token_locked']);
 app.post('/api/webhooks/razorpay', express.raw({ type: 'application/json', limit: '256kb' }), async (req, res) => {
   const signature = req.headers['x-razorpay-signature'];
   if (!verifyWebhookSignature(req.body, typeof signature === 'string' ? signature : '')) {
-    logPaymentAudit({ eventType: 'webhook.signature_failed', status: 'rejected', message: 'Invalid webhook signature' });
+    if (dbAdapter.driver === 'prisma') {
+      await dbAdapter.prismaBackend.logPaymentAudit(dbAdapter.prismaBackend.prisma, {
+        eventType: 'webhook.signature_failed',
+        status: 'rejected',
+        message: 'Invalid webhook signature',
+      });
+    } else {
+      logPaymentAudit({ eventType: 'webhook.signature_failed', status: 'rejected', message: 'Invalid webhook signature' });
+    }
     return res.status(400).json({ error: 'Invalid webhook signature' });
   }
 
@@ -147,6 +158,21 @@ app.post('/api/webhooks/razorpay', express.raw({ type: 'application/json', limit
 
   if (!orderId || !paymentId) {
     return res.status(400).json({ error: 'Missing order_id or payment_id in webhook payload' });
+  }
+
+  if (dbAdapter.driver === 'prisma') {
+    const result = await dbAdapter.prismaBackend.processRazorpayWebhook(dbAdapter.prismaBackend.prisma, {
+      eventId: String(eventId),
+      eventType,
+      orderId,
+      paymentId,
+      amountPaise: entity?.amount,
+      currency: entity?.currency,
+      failureReason: entity?.error_description || entity?.error_reason || 'payment_failed',
+    });
+    if (result.duplicate) return res.status(200).json({ ok: true, duplicate: true });
+    if (result.ignored) return res.status(404).json({ error: 'Unknown payment order' });
+    return res.status(200).json({ ok: true, eventType });
   }
 
   // Replay protection
@@ -408,25 +434,41 @@ function sanitizeBookingPublic(b) {
 
 // Public & Customer Endpoints
 // ---------------------------------------------------------------------------
-app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, salon: 'FUSION - THE MAGICAL MIRROR', city: 'Ajmer' });
+app.get('/api/health', async (_req, res) => {
+  if (dbAdapter.driver === 'prisma') {
+    try {
+      await dbAdapter.prismaBackend.healthCheck(dbAdapter.prismaBackend.prisma);
+    } catch {
+      return res.status(503).json({ ok: false, salon: 'FUSION - THE MAGICAL MIRROR', city: 'Ajmer', driver: dbAdapter.driver, error: 'Database unavailable' });
+    }
+  }
+  res.json({ ok: true, salon: 'FUSION - THE MAGICAL MIRROR', city: 'Ajmer', driver: dbAdapter.driver });
 });
 
 // Public artist roster (omits private phone numbers)
-app.get('/api/artists', (_req, res) => {
+app.get('/api/artists', async (_req, res) => {
+  if (dbAdapter.driver === 'prisma') {
+    const artists = await dbAdapter.prismaBackend.listPublicArtists(dbAdapter.prismaBackend.prisma);
+    return res.json({ artists });
+  }
   const artists = db
     .prepare('SELECT id, name, specialty, experience, rating, leave_dates FROM artists ORDER BY id ASC')
     .all();
   res.json({ artists });
 });
 
-app.patch('/api/artists/:id/leave', requireAdmin, (req, res) => {
+app.patch('/api/artists/:id/leave', requireAdmin, async (req, res) => {
   const param = idParamSchema.safeParse(req.params);
   if (!param.success) return res.status(400).json({ error: 'Invalid artist id' });
   const parsed = artistLeaveSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Invalid date_str' });
   const { id } = param.data;
   const { date_str } = parsed.data;
+  if (dbAdapter.driver === 'prisma') {
+    const artist = await dbAdapter.prismaBackend.toggleArtistLeave(dbAdapter.prismaBackend.prisma, id, date_str);
+    if (!artist) return res.status(404).json({ error: 'Artist not found' });
+    return res.json({ artist });
+  }
   const artist = db.prepare('SELECT * FROM artists WHERE id = ?').get(id);
   if (!artist) return res.status(404).json({ error: 'Artist not found' });
   const currentLeaves = artist.leave_dates ? artist.leave_dates.split(',').filter(Boolean) : [];
@@ -438,7 +480,11 @@ app.patch('/api/artists/:id/leave', requireAdmin, (req, res) => {
 });
 
 // Public calendar (strips customer PII)
-app.get('/api/calendar', (_req, res) => {
+app.get('/api/calendar', async (_req, res) => {
+  if (dbAdapter.driver === 'prisma') {
+    const cal = await dbAdapter.prismaBackend.getPublicCalendar(dbAdapter.prismaBackend.prisma);
+    return res.json(cal);
+  }
   releaseExpiredHolds();
   const dates = db
     .prepare('SELECT date_str, day_num, status, hold_expires_at FROM calendar_dates ORDER BY day_num ASC')
@@ -466,6 +512,49 @@ app.post('/api/bookings', writeLimiter, async (req, res) => {
     artist_name,
     mode,
   } = parsed.data;
+
+  if (dbAdapter.driver === 'prisma') {
+    const idempotencyKey =
+      typeof req.headers['x-idempotency-key'] === 'string' && req.headers['x-idempotency-key'].trim()
+        ? req.headers['x-idempotency-key'].trim().slice(0, 128)
+        : null;
+    try {
+      const result = await dbAdapter.prismaBackend.createBookingWithOrder(
+        dbAdapter.prismaBackend.prisma,
+        parsed.data,
+        {
+          idempotencyKey,
+          createOrderFn: ({ amountInInr, receiptCode, customerName }) =>
+            createPaymentOrder({ amountInInr, receiptCode, customerName }),
+        }
+      );
+      if (!result.idempotentReplay) {
+        await sendWhatsAppTemplate({
+          phone,
+          templateName: 'bridal_48hr_hold',
+          params: [customer_name, event_date, package_name, result.receiptCode],
+        });
+      }
+      const bookingToken = signBookingToken(result.booking.id);
+      res.cookie('fusion_booking_token', bookingToken, {
+        httpOnly: true,
+        secure: secConfig.isProd,
+        sameSite: 'strict',
+        path: '/',
+        maxAge: 90 * 24 * 3600 * 1000,
+      });
+      return res.status(result.idempotentReplay ? 200 : 201).json({
+        booking: result.booking,
+        receiptCode: result.receiptCode || result.booking.receipt_code,
+        payment: result.payment || result.order,
+        idempotentReplay: result.idempotentReplay || undefined,
+      });
+    } catch (err) {
+      const isConflict = err?.code === 'P2002' || err?.code === '23P01' || err?.meta?.code === '23P01';
+      const statusCode = err?.statusCode || (isConflict ? 409 : 500);
+      return res.status(statusCode).json({ error: err?.message || 'Could not process booking transaction.' });
+    }
+  }
 
   // Authoritative server-side pricing
   let basePrice = 0;
@@ -685,6 +774,30 @@ app.post('/api/payments/verify', writeLimiter, async (req, res) => {
     return res.status(403).json({ error: 'Forbidden: Valid booking session required to verify payment.' });
   }
 
+  if (dbAdapter.driver === 'prisma') {
+    const result = await dbAdapter.prismaBackend.verifyAndConfirmPayment(dbAdapter.prismaBackend.prisma, {
+      bookingId: booking_id,
+      orderId,
+      paymentId,
+      signature,
+      verifySigFn: verifyRazorpaySignature,
+      fetchGatewayFn: fetchRazorpayPayment,
+    });
+    if (result.whatsappContext) {
+      await sendWhatsAppTemplate({
+        phone: result.whatsappContext.phone,
+        templateName: 'bridal_booking_confirmed',
+        params: [
+          result.whatsappContext.customerName,
+          result.whatsappContext.eventDate,
+          result.whatsappContext.packageName,
+          result.whatsappContext.receiptCode,
+        ],
+      });
+    }
+    return res.status(result.statusCode).json(result.body);
+  }
+
   const paymentRecord = db
     .prepare('SELECT * FROM payments WHERE booking_id = ? AND order_id = ? ORDER BY id DESC LIMIT 1')
     .get(booking_id, orderId);
@@ -786,10 +899,15 @@ app.post('/api/payments/verify', writeLimiter, async (req, res) => {
   res.json({ ok: true, verified: true, booking: sanitizeBookingPublic(updated), receiptCode: finalReceipt });
 });
 
-app.post('/api/bookings/:id/pay', requireAdmin, (req, res) => {
+app.post('/api/bookings/:id/pay', requireAdmin, async (req, res) => {
   const param = idParamSchema.safeParse(req.params);
   if (!param.success) return res.status(400).json({ error: 'Invalid booking id' });
   const { id } = param.data;
+  if (dbAdapter.driver === 'prisma') {
+    const out = await dbAdapter.prismaBackend.adminMarkBookingPaid(dbAdapter.prismaBackend.prisma, id);
+    if (!out) return res.status(404).json({ error: 'Booking not found' });
+    return res.json(out);
+  }
   const booking = db.prepare('SELECT * FROM bookings WHERE id = ?').get(id);
   if (!booking) return res.status(404).json({ error: 'Booking not found' });
 
@@ -804,7 +922,7 @@ app.post('/api/bookings/:id/pay', requireAdmin, (req, res) => {
   res.json({ booking: updated, receiptCode });
 });
 
-app.post('/api/bookings/:id/reschedule', requireBookingAccess, (req, res) => {
+app.post('/api/bookings/:id/reschedule', requireBookingAccess, async (req, res) => {
   const param = idParamSchema.safeParse(req.params);
   if (!param.success) return res.status(400).json({ error: 'Invalid booking id' });
   const { id } = param.data;
@@ -813,6 +931,14 @@ app.post('/api/bookings/:id/reschedule', requireBookingAccess, (req, res) => {
     return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid date' });
   }
   const { new_date } = parsed.data;
+  if (dbAdapter.driver === 'prisma') {
+    try {
+      const booking = await dbAdapter.prismaBackend.rescheduleBooking(dbAdapter.prismaBackend.prisma, id, new_date);
+      return res.json({ booking });
+    } catch (err) {
+      return res.status(err?.statusCode || 500).json({ error: err?.message || 'Reschedule failed' });
+    }
+  }
 
   db.exec('BEGIN IMMEDIATE');
   const booking = db.prepare('SELECT * FROM bookings WHERE id = ?').get(id);
@@ -847,7 +973,7 @@ app.post('/api/bookings/:id/reschedule', requireBookingAccess, (req, res) => {
   res.json({ booking: sanitizeBookingPublic(db.prepare('SELECT * FROM bookings WHERE id = ?').get(id)) });
 });
 
-app.post('/api/bookings/:id/upsell', requireBookingAccess, (req, res) => {
+app.post('/api/bookings/:id/upsell', requireBookingAccess, async (req, res) => {
   const param = idParamSchema.safeParse(req.params);
   if (!param.success) return res.status(400).json({ error: 'Invalid booking id' });
   const { id } = param.data;
@@ -856,6 +982,15 @@ app.post('/api/bookings/:id/upsell', requireBookingAccess, (req, res) => {
     return res.status(400).json({ error: 'Invalid upsell item' });
   }
   const { item_name } = parsed.data;
+  if (dbAdapter.driver === 'prisma') {
+    try {
+      const booking = await dbAdapter.prismaBackend.addBookingUpsell(dbAdapter.prismaBackend.prisma, id, item_name);
+      if (!booking) return res.status(404).json({ error: 'Booking not found' });
+      return res.json({ booking });
+    } catch (err) {
+      return res.status(err?.statusCode || 400).json({ error: err?.message || 'Invalid upsell item' });
+    }
+  }
   const serverPrice = UPSELL_CATALOG[item_name];
   if (serverPrice === undefined) {
     return res.status(400).json({ error: 'Unknown upsell item' });
@@ -870,10 +1005,14 @@ app.post('/api/bookings/:id/upsell', requireBookingAccess, (req, res) => {
   res.json({ booking: sanitizeBookingPublic(db.prepare('SELECT * FROM bookings WHERE id = ?').get(id)) });
 });
 
-app.post('/api/waitlist', writeLimiter, (req, res) => {
+app.post('/api/waitlist', writeLimiter, async (req, res) => {
   const parsed = waitlistSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid waitlist data' });
+  }
+  if (dbAdapter.driver === 'prisma') {
+    const out = await dbAdapter.prismaBackend.createWaitlistEntry(dbAdapter.prismaBackend.prisma, parsed.data);
+    return res.status(201).json(out);
   }
   const { date_str, bride_name, phone, package_name } = parsed.data;
   const info = db
@@ -882,20 +1021,34 @@ app.post('/api/waitlist', writeLimiter, (req, res) => {
   res.status(201).json({ ok: true, id: info.lastInsertRowid, date_str });
 });
 
-app.post('/api/waitlist/:id/notify', requireAdmin, (req, res) => {
+app.post('/api/waitlist/:id/notify', requireAdmin, async (req, res) => {
   const param = idParamSchema.safeParse(req.params);
   if (!param.success) return res.status(400).json({ error: 'Invalid waitlist id' });
   const { id } = param.data;
+  if (dbAdapter.driver === 'prisma') {
+    const entry = await dbAdapter.prismaBackend.markWaitlistNotified(dbAdapter.prismaBackend.prisma, id);
+    if (!entry) return res.status(404).json({ error: 'Waitlist entry not found' });
+    return res.json({ entry });
+  }
   db.prepare('UPDATE waitlist SET notified = 1 WHERE id = ?').run(id);
   res.json({ entry: db.prepare('SELECT * FROM waitlist WHERE id = ?').get(id) });
 });
 
 // Scoped Journey Portal (Never leaks another customer's PII publicly)
-app.get('/api/journey', (req, res) => {
-  const steps = db.prepare('SELECT * FROM journey_steps ORDER BY sort_order ASC').all();
+app.get('/api/journey', async (req, res) => {
   const bookingToken = req.cookies?.fusion_booking_token || '';
   const tokenData = verifySignedToken(bookingToken);
   const adminData = verifySignedToken(extractAdminToken(req));
+
+  if (dbAdapter.driver === 'prisma') {
+    const portal = await dbAdapter.prismaBackend.getJourneyPortal(dbAdapter.prismaBackend.prisma, {
+      bookingId: tokenData?.role === 'bride' ? tokenData.bookingId : null,
+      isOwner: adminData?.role === 'owner',
+    });
+    return res.json(portal);
+  }
+
+  const steps = db.prepare('SELECT * FROM journey_steps ORDER BY sort_order ASC').all();
 
   let activeBooking = null;
   let prepForm = null;
@@ -913,19 +1066,33 @@ app.get('/api/journey', (req, res) => {
   res.json({ steps, prepForm, latestBooking: activeBooking });
 });
 
-app.patch('/api/journey/:id', requireBookingAccess, (req, res) => {
+app.patch('/api/journey/:id', requireBookingAccess, async (req, res) => {
   const param = idParamSchema.safeParse(req.params);
   if (!param.success) return res.status(400).json({ error: 'Invalid journey step id' });
   const parsed = journeyToggleSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Invalid journey toggle payload' });
   const { id } = param.data;
   const { completed } = parsed.data;
+  if (dbAdapter.driver === 'prisma') {
+    const out = await dbAdapter.prismaBackend.toggleJourneyStep(
+      dbAdapter.prismaBackend.prisma,
+      id,
+      completed,
+      {
+        isOwner: req.bookingAccess?.role === 'owner',
+        bookingId: req.bookingAccess?.bookingId || null,
+      }
+    );
+    if (!out) return res.status(404).json({ error: 'Journey step not found' });
+    if (out.forbidden) return res.status(403).json({ error: 'Forbidden: Cannot modify another booking journey.' });
+    return res.json(out);
+  }
   db.prepare('UPDATE journey_steps SET completed = ? WHERE id = ?').run(completed ? 1 : 0, id);
   const steps = db.prepare('SELECT * FROM journey_steps ORDER BY sort_order ASC').all();
   res.json({ steps });
 });
 
-app.post('/api/prep-form', requireBookingAccess, (req, res) => {
+app.post('/api/prep-form', requireBookingAccess, async (req, res) => {
   const parsed = prepFormSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid prep form data' });
@@ -933,6 +1100,10 @@ app.post('/api/prep-form', requireBookingAccess, (req, res) => {
   const targetBookingId = req.bookingAccess?.bookingId;
   if (!targetBookingId) {
     return res.status(400).json({ error: 'Booking session required to save outfit details.' });
+  }
+  if (dbAdapter.driver === 'prisma') {
+    const out = await dbAdapter.prismaBackend.saveBridePrepForm(dbAdapter.prismaBackend.prisma, targetBookingId, parsed.data);
+    return res.status(201).json(out);
   }
   const { lehenga_colour, blouse_note, jewellery, lens_needed, extension_needed } = parsed.data;
   const info = db
@@ -944,15 +1115,21 @@ app.post('/api/prep-form', requireBookingAccess, (req, res) => {
   res.status(201).json({ prepForm: db.prepare('SELECT * FROM bride_prep_forms WHERE id = ?').get(info.lastInsertRowid) });
 });
 
-app.get('/api/reviews', (_req, res) => {
+app.get('/api/reviews', async (_req, res) => {
+  if (dbAdapter.driver === 'prisma') {
+    return res.json(await dbAdapter.prismaBackend.listReviews(dbAdapter.prismaBackend.prisma));
+  }
   const reviews = db.prepare('SELECT * FROM reviews ORDER BY id DESC').all();
   res.json({ reviews });
 });
 
-app.post('/api/reviews', writeLimiter, (req, res) => {
+app.post('/api/reviews', writeLimiter, async (req, res) => {
   const parsed = reviewSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid review data' });
+  }
+  if (dbAdapter.driver === 'prisma') {
+    return res.status(201).json(await dbAdapter.prismaBackend.createReview(dbAdapter.prismaBackend.prisma, parsed.data));
   }
   const { bride_name, city, look_type, rating, comment } = parsed.data;
   const info = db
@@ -961,12 +1138,15 @@ app.post('/api/reviews', writeLimiter, (req, res) => {
   res.status(201).json({ review: db.prepare('SELECT * FROM reviews WHERE id = ?').get(info.lastInsertRowid) });
 });
 
-app.get('/api/campaigns', (_req, res) => {
+app.get('/api/campaigns', async (_req, res) => {
+  if (dbAdapter.driver === 'prisma') {
+    return res.json(await dbAdapter.prismaBackend.listCampaigns(dbAdapter.prismaBackend.prisma));
+  }
   const campaigns = db.prepare('SELECT * FROM campaigns ORDER BY id ASC').all();
   res.json({ campaigns });
 });
 
-app.patch('/api/campaigns/:id', requireAdmin, (req, res) => {
+app.patch('/api/campaigns/:id', requireAdmin, async (req, res) => {
   const param = idParamSchema.safeParse(req.params);
   if (!param.success) return res.status(400).json({ error: 'Invalid campaign id' });
   const parsed = campaignToggleSchema.safeParse(req.body);
@@ -975,6 +1155,11 @@ app.patch('/api/campaigns/:id', requireAdmin, (req, res) => {
   }
   const { id } = param.data;
   const { enabled } = parsed.data;
+  if (dbAdapter.driver === 'prisma') {
+    const out = await dbAdapter.prismaBackend.toggleCampaign(dbAdapter.prismaBackend.prisma, id, enabled);
+    if (!out) return res.status(404).json({ error: 'Campaign not found' });
+    return res.json(out);
+  }
   const existing = db.prepare('SELECT * FROM campaigns WHERE id = ?').get(id);
   if (!existing) return res.status(404).json({ error: 'Campaign not found' });
   const lastSent = enabled ? `WhatsApp blast queued · ${existing.target_count} clients` : null;
@@ -982,10 +1167,13 @@ app.patch('/api/campaigns/:id', requireAdmin, (req, res) => {
   res.json({ campaign: db.prepare('SELECT * FROM campaigns WHERE id = ?').get(id) });
 });
 
-app.post('/api/leads', writeLimiter, (req, res) => {
+app.post('/api/leads', writeLimiter, async (req, res) => {
   const parsed = leadSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid lead data' });
+  }
+  if (dbAdapter.driver === 'prisma') {
+    return res.status(201).json(await dbAdapter.prismaBackend.createLead(dbAdapter.prismaBackend.prisma, parsed.data));
   }
   const { name, phone, source, city, event_date, makeup_type, status, notes } = parsed.data;
   const info = db
@@ -994,7 +1182,10 @@ app.post('/api/leads', writeLimiter, (req, res) => {
   res.status(201).json({ ok: true, id: info.lastInsertRowid });
 });
 
-app.get('/api/admin/overview', requireAdmin, (_req, res) => {
+app.get('/api/admin/overview', requireAdmin, async (_req, res) => {
+  if (dbAdapter.driver === 'prisma') {
+    return res.json(await dbAdapter.prismaBackend.getAdminOverview(dbAdapter.prismaBackend.prisma));
+  }
   releaseExpiredHolds();
   const bookings = db.prepare('SELECT * FROM bookings ORDER BY id DESC').all();
   const leads = db.prepare('SELECT * FROM leads ORDER BY id DESC').all();
@@ -1056,6 +1247,31 @@ app.use((err, _req, res, _next) => {
   return res.status(500).json({ error: 'An unexpected server error occurred.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Fusion Salon Server running at http://localhost:${PORT} (${secConfig.isProd ? 'production' : 'development'})`);
-});
+function setupGracefulShutdown(server) {
+  const shutdown = async (signal) => {
+    try {
+      await new Promise((resolve) => server.close(resolve));
+      await dbAdapter.disconnect();
+    } catch {
+      // Ignore shutdown cleanup errors
+    }
+    if (require.main === module) {
+      process.exit(0);
+    }
+    return signal;
+  };
+  if (require.main === module) {
+    process.on('SIGINT', () => shutdown('SIGINT'));
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+  }
+  return shutdown;
+}
+
+if (require.main === module) {
+  const server = app.listen(PORT, () => {
+    console.log(`Fusion Salon Server running at http://localhost:${PORT} (${secConfig.isProd ? 'production' : 'development'}, driver=${dbAdapter.driver})`);
+  });
+  setupGracefulShutdown(server);
+}
+
+module.exports = { app, dbAdapter, setupGracefulShutdown };
