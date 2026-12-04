@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { CssCheck, CssSparkle } from './CssIcons';
+import { CssCheck, CssSparkle, getPortraitFocusClass } from './CssIcons';
 import { Ambient3DLuxeCanvas, Tilt3DCard } from './ThreeDShowcase';
 
 const LIP_SHADES = [
@@ -170,7 +170,11 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                       <img
                         src={lipShade.name === 'Bridal Red' ? '/images/bride-red.jpg' : '/images/bride-pastel.jpg'}
                         alt="Studio model shade preview"
-                        className="w-full h-full object-cover object-top transition-all duration-500"
+                        className={`w-full h-full object-cover ${
+                          lipShade.name === 'Bridal Red'
+                            ? getPortraitFocusClass('/images/bride-red.jpg')
+                            : getPortraitFocusClass('/images/bride-pastel.jpg')
+                        } transition-all duration-500`}
                       />
                     )}
 

@@ -11,7 +11,7 @@ import ReviewsReferral from '../components/ReviewsReferral';
 import FaqSection from '../components/FaqSection';
 import { useLang } from '../context/LangContext';
 import { PRO_BRANDS } from '../data/salonData';
-import { CssCheck, CssClock, CssSparkle } from '../components/CssIcons';
+import { CssCheck, CssClock, CssSparkle, getPortraitFocusClass } from '../components/CssIcons';
 import { Reveal3DSection, Tilt3DCard } from '../components/ThreeDShowcase';
 
 function formatTimer(ms) {
@@ -184,11 +184,11 @@ export default function HomePage({
       <Reveal3DSection className="py-14 px-4 bg-white">
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="rounded-3xl overflow-hidden border border-[#111111]/10 shadow-[0_20px_56px_-22px_rgba(17,17,17,0.09)] grid md:grid-cols-12 items-center bg-[#F5F5F7]">
-            <div className="md:col-span-6 h-64 sm:h-72 overflow-hidden relative">
+            <div className="md:col-span-6 h-64 sm:h-80 overflow-hidden relative">
               <img
                 src="/images/salon-interior.jpg"
                 alt="Zovi Luxury White Bridal Studio Interior in Ajmer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-center"
               />
               <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full glass-white text-[10px] font-semibold uppercase tracking-widest text-[#111111]">
                 Naka Madar · Ajmer Atelier
@@ -232,8 +232,12 @@ export default function HomePage({
                 <Tilt3DCard key={tier.name} maxTilt={7} scale={1.015} className="rounded-3xl">
                   <div className="h-full bg-white rounded-3xl overflow-hidden border border-[#111111]/10 shadow-xs flex flex-col justify-between">
                     <div>
-                      <div className="relative h-48 overflow-hidden">
-                        <img src={tier.image} alt={tier.title} className="w-full h-full object-cover object-top" />
+                      <div className="relative h-60 sm:h-64 overflow-hidden">
+                        <img
+                          src={tier.image}
+                          alt={tier.title}
+                          className={`w-full h-full object-cover ${getPortraitFocusClass(tier.image)}`}
+                        />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                         <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[#111111] text-[10px] font-bold">
                           {tier.badge}

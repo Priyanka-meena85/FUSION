@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { getPortraitFocusClass } from './CssIcons';
 
 /**
  * Spring-interpolated 3D Perspective Tilt Container.
@@ -240,7 +241,7 @@ export function Carousel3DMirror({ items, activeIndex, onSelect }) {
     <div
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      className="relative w-full h-[360px] sm:h-[400px] flex items-center justify-center select-none touch-pan-y"
+      className="relative w-full h-[360px] sm:h-[400px] overflow-hidden flex items-center justify-center select-none touch-pan-y"
       style={{ perspective: '1300px' }}
     >
       <div
@@ -283,7 +284,7 @@ export function Carousel3DMirror({ items, activeIndex, onSelect }) {
               <img
                 src={item.image}
                 alt={item.label}
-                className="w-full h-full object-cover"
+                className={`w-full h-full object-cover ${getPortraitFocusClass(item.image)}`}
                 loading="eager"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />

@@ -52,19 +52,33 @@ export function CssCopy({ className = '' }) {
   return <span aria-hidden="true" className={`css-copy ${className}`} />;
 }
 
+export function getPortraitFocusClass(src = '') {
+  if (src.includes('bride-pastel')) return 'object-[50%_38%]';
+  if (src.includes('artist-mini')) return 'object-[50%_36%]';
+  if (src.includes('artist-riya')) return 'object-center';
+  if (src.includes('engagement')) return 'object-[50%_28%]';
+  if (src.includes('artist-arjun')) return 'object-[50%_15%]';
+  if (src.includes('groom')) return 'object-[50%_18%]';
+  if (src.includes('bride-red')) return 'object-[50%_20%]';
+  if (src.includes('artist-neha')) return 'object-[50%_20%]';
+  return 'object-[50%_25%]';
+}
+
 /**
- * Zovi Official Bridal & Unisex Atelier Circular Crest
+ * Zovi Official Bridal & Unisex Atelier Emblem Badge (Uncropped 3:2 Lockup)
  */
-export function ZoviLogoMark({ size = 44 }) {
+export function ZoviLogoMark({ size = 40 }) {
+  const height = size;
+  const width = Math.round(size * 1.52);
   return (
     <div
-      className="relative rounded-full bg-[#050507] border border-[#C59B38]/75 p-0.5 flex items-center justify-center shadow-[0_4px_14px_rgba(17,17,17,0.16)] shrink-0 overflow-hidden"
-      style={{ width: size, height: size }}
+      className="relative rounded-xl bg-[#050507] border border-[#C59B38]/65 p-0.5 flex items-center justify-center shadow-[0_6px_16px_rgba(17,17,17,0.16)] shrink-0 overflow-hidden"
+      style={{ width, height }}
     >
       <img
         src="/images/zovi-logo.jpg"
         alt="Zovi — Bridal & Unisex Atelier"
-        className="w-full h-full object-cover scale-125 rounded-full select-none"
+        className="w-full h-full object-contain rounded-[10px] select-none"
       />
     </div>
   );
@@ -121,7 +135,7 @@ export function MirrorLookVisual({
         src={imgSrc}
         alt={`${p.tag} ${makeup}`}
         style={{ filter: finishFilter }}
-        className="w-full h-full object-cover object-top transition-all duration-700"
+        className={`w-full h-full object-cover ${getPortraitFocusClass(imgSrc)} transition-all duration-700`}
       />
 
       {/* Jewellery & Finish Studio Lighting Grade */}

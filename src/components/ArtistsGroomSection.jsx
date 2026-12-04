@@ -6,7 +6,7 @@ import {
   FALLBACK_ARTISTS,
   HYGIENE_STANDARDS,
 } from '../data/salonData';
-import { CssCheck, CssCrown, CssSparkle, CssStar, ZoviLogoMark } from './CssIcons';
+import { CssCheck, CssCrown, CssSparkle, CssStar, ZoviLogoMark, getPortraitFocusClass } from './CssIcons';
 import { Tilt3DCard } from './ThreeDShowcase';
 
 const GROOM_PACKS = [
@@ -57,11 +57,11 @@ export default function ArtistsGroomSection({
         <div className="rounded-3xl bg-[#F5F5F7] border border-[#111111]/10 p-6 sm:p-8 shadow-[0_20px_50px_-20px_rgba(17,17,17,0.07)] grid md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-4">
             <Tilt3DCard maxTilt={7} scale={1.02} className="rounded-2xl">
-              <div className="relative h-64 rounded-2xl overflow-hidden border border-[#C59B38]/45">
+              <div className="relative h-72 rounded-2xl overflow-hidden border border-[#C59B38]/45">
                 <img
                   src="/images/artist-mini.jpg"
                   alt="Mini Jain — Founder & Master Bridal Educator"
-                  className="w-full h-full object-cover object-top"
+                  className={`w-full h-full object-cover ${getPortraitFocusClass('/images/artist-mini.jpg')}`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                 <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#111111]/90 text-[#C59B38] text-[10px] font-semibold border border-[#C59B38]/50">
@@ -154,11 +154,11 @@ export default function ArtistsGroomSection({
                     }`}
                   >
                     <div>
-                      <div className="relative h-52 overflow-hidden group">
+                      <div className="relative h-64 overflow-hidden group">
                         <img
                           src={portrait}
                           alt={a.name}
-                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                          className={`w-full h-full object-cover ${getPortraitFocusClass(portrait)} transition-transform duration-500 group-hover:scale-105`}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                         <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-[11px] font-bold text-[#111111] inline-flex items-center gap-1 shadow-xs">
@@ -280,7 +280,7 @@ export default function ArtistsGroomSection({
                   <img
                     src={sp.image}
                     alt={sp.name}
-                    className="w-full sm:w-32 h-40 sm:h-36 rounded-2xl object-cover object-top border border-[#C59B38]/40 shrink-0"
+                    className={`w-full sm:w-32 h-44 sm:h-40 rounded-2xl object-cover ${getPortraitFocusClass(sp.image)} border border-[#C59B38]/40 shrink-0`}
                   />
                   <div className="flex-1 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
@@ -350,7 +350,7 @@ export default function ArtistsGroomSection({
                 <img
                   src="/images/groom.jpg"
                   alt="Royal Dulha Grooming Studio"
-                  className="w-full h-full object-cover object-top"
+                  className={`w-full h-full object-cover ${getPortraitFocusClass('/images/groom.jpg')}`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 inset-x-3">
@@ -425,8 +425,8 @@ export default function ArtistsGroomSection({
             className="bg-white rounded-3xl max-w-sm w-full overflow-hidden border border-[#C59B38]/50 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-80 overflow-hidden relative">
-              <img src={previewLook.img} alt={previewLook.name} className="w-full h-full object-cover object-top" />
+            <div className="h-80 sm:h-96 overflow-hidden relative">
+              <img src={previewLook.img} alt={previewLook.name} className={`w-full h-full object-cover ${getPortraitFocusClass(previewLook.img)}`} />
               <button
                 type="button"
                 onClick={() => setPreviewLook(null)}

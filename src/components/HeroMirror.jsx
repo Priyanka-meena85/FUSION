@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { HERO_LOOKS } from '../data/salonData';
 import { useLang } from '../context/LangContext';
-import { CssCrown, CssSparkle, CssStar, MirrorLookVisual } from './CssIcons';
+import { CssCrown, CssSparkle, CssStar, MirrorLookVisual, getPortraitFocusClass } from './CssIcons';
 import { Ambient3DLuxeCanvas, Carousel3DMirror, Tilt3DCard } from './ThreeDShowcase';
 
 export default function HeroMirror({ onTryLook, onCheckDate }) {
@@ -10,8 +10,8 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
   const [activeLookIdx, setActiveLookIdx] = useState(0);
   const [viewMode, setViewMode] = useState('mirror'); // 'mirror' | 'orbit3d'
   const [motionLoop, setMotionLoop] = useState(true);
-  const [bridesCount, setBridesCount] = useState(0);
-  const [ratingCount, setRatingCount] = useState(0);
+  const [bridesCount, setBridesCount] = useState(500);
+  const [ratingCount, setRatingCount] = useState(4.4);
   const mirrorContentRef = useRef(null);
   const headlineRef = useRef(null);
 
@@ -23,17 +23,17 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
       const words = headlineRef.current.querySelectorAll('.hero-word');
       gsap.fromTo(
         words,
-        { y: 22, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65, stagger: 0.07, delay: 0.45, ease: 'power3.out' }
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, delay: 0.15, ease: 'power3.out' }
       );
     }
 
-    const counter = { brides: 0, rating: 0 };
+    const counter = { brides: 440, rating: 4.0 };
     gsap.to(counter, {
       brides: 500,
       rating: 4.4,
-      duration: 1.6,
-      delay: 0.6,
+      duration: 0.9,
+      delay: 0.2,
       ease: 'power2.out',
       onUpdate: () => {
         setBridesCount(Math.round(counter.brides));
@@ -66,7 +66,7 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-b from-white to-[#F5F5F7] text-[#111111] pt-8 pb-20 sm:pt-12 sm:pb-24 border-b border-[#111111]/8"
+      className="relative overflow-hidden bg-gradient-to-b from-white to-[#F5F5F7] text-[#111111] pt-8 pb-24 sm:pt-12 sm:pb-28 border-b border-[#111111]/8"
     >
       {/* Subtle architectural salon interior backdrop + 3D projected champagne facets */}
       <img
@@ -78,22 +78,22 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
       <Ambient3DLuxeCanvas variant="light" />
       <div className="pointer-events-none absolute top-0 right-0 w-[520px] h-[520px] rounded-full bg-[#C59B38]/8 blur-3xl" />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Editorial Column */}
-        <div className="lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#C59B38]/40 bg-white shadow-xs text-[#111111] text-[11px] font-semibold tracking-[0.18em] uppercase mb-5">
-            <CssSparkle size={10} className="text-[#C59B38]" />
-            <span>{t('heroTag')}</span>
+        <div className="lg:col-span-6 min-w-0 w-full text-center lg:text-left flex flex-col items-center lg:items-start">
+          <div className="max-w-full inline-flex items-center justify-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full border border-[#C59B38]/40 bg-white shadow-xs text-[#111111] text-[10px] sm:text-[11px] font-semibold tracking-[0.1em] sm:tracking-[0.16em] uppercase mb-5 text-center">
+            <CssSparkle size={10} className="text-[#C59B38] shrink-0" />
+            <span className="truncate">{t('heroTag')}</span>
           </div>
 
           <h1
             ref={headlineRef}
-            className="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.12] tracking-tight text-[#111111] mb-4"
+            className="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.12] tracking-tight text-[#111111] mb-4 max-w-full"
           >
             {headlineWords.map((word, idx) => (
               <span
                 key={idx}
-                className={`hero-word inline-block mr-2.5 ${
+                className={`hero-word inline-block mr-2 sm:mr-2.5 ${
                   word.toLowerCase().includes('bridal') || word.toLowerCase().includes('glow')
                     ? 'text-[#C59B38] italic font-semibold pr-1'
                     : ''
@@ -108,8 +108,8 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
             {t('heroSub')}
           </p>
 
-          {/* 4 Minimal Look Selector Pills */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full max-w-xl mb-7">
+          {/* 4 Minimal Look Selector Pills (2x2 Balanced Grid — zero label clipping) */}
+          <div className="grid grid-cols-2 gap-2.5 w-full max-w-lg mb-7">
             {HERO_LOOKS.map((look, idx) => {
               const selected = idx === activeLookIdx;
               return (
@@ -117,7 +117,7 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
                   key={look.id}
                   type="button"
                   onClick={() => handleSelectLook(idx)}
-                  className={`press-bounce px-3 py-2.5 rounded-2xl text-xs font-semibold border text-left transition cursor-pointer flex items-center gap-2 ${
+                  className={`press-bounce min-w-0 px-3 py-2.5 rounded-2xl text-xs font-semibold border text-left transition cursor-pointer flex items-center gap-2.5 ${
                     selected
                       ? 'bg-[#111111] text-white border-[#C59B38] shadow-md'
                       : 'bg-white text-[#111111]/75 border-[#111111]/10 hover:border-[#C59B38]'
@@ -126,9 +126,9 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
                   <img
                     src={look.image}
                     alt=""
-                    className="w-7 h-7 rounded-full object-cover object-top shrink-0 border border-[#C59B38]/50"
+                    className={`w-7 h-7 rounded-full object-cover ${getPortraitFocusClass(look.image)} shrink-0 border border-[#C59B38]/50`}
                   />
-                  <span className="leading-tight line-clamp-2 text-[11px]">{look.label}</span>
+                  <span className="leading-tight truncate text-[11px] sm:text-xs">{look.label}</span>
                 </button>
               );
             })}
@@ -139,41 +139,41 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
             <button
               type="button"
               onClick={onTryLook}
-              className="btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#111111] border border-[#C59B38]/50 text-white font-semibold text-sm tracking-wide shadow-md cursor-pointer"
+              className="btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#111111] border border-[#C59B38]/50 text-white font-semibold text-sm tracking-wide shadow-md cursor-pointer whitespace-nowrap"
             >
               {t('heroCta1')}
             </button>
             <button
               type="button"
               onClick={onCheckDate}
-              className="press-bounce w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border border-[#111111]/15 hover:border-[#111111] text-[#111111] font-semibold text-sm tracking-wide shadow-xs cursor-pointer"
+              className="press-bounce w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border border-[#111111]/15 hover:border-[#111111] text-[#111111] font-semibold text-sm tracking-wide shadow-xs cursor-pointer whitespace-nowrap"
             >
               {t('heroCta2')}
             </button>
           </div>
 
           {/* Architectural Trust Metrics */}
-          <div className="mt-9 grid grid-cols-3 gap-6 sm:gap-10 w-full max-w-lg border-t border-[#111111]/10 pt-6">
+          <div className="mt-9 grid grid-cols-3 gap-3 sm:gap-10 w-full max-w-lg border-t border-[#111111]/10 pt-6">
             <div>
-              <div className="font-display text-2xl sm:text-3xl font-bold text-[#111111]">{bridesCount}+</div>
-              <div className="text-[11px] text-[#111111]/55 uppercase tracking-wider mt-0.5">Brides Styled</div>
+              <div className="font-display text-xl sm:text-3xl font-bold text-[#111111]">{bridesCount}+</div>
+              <div className="text-[10px] sm:text-[11px] text-[#111111]/55 uppercase tracking-wider mt-0.5">Brides Styled</div>
             </div>
-            <div className="border-x border-[#111111]/10 px-3">
-              <div className="font-display text-2xl sm:text-3xl font-bold text-[#111111] inline-flex items-center gap-1.5">
+            <div className="border-x border-[#111111]/10 px-2 sm:px-3">
+              <div className="font-display text-xl sm:text-3xl font-bold text-[#111111] inline-flex items-center gap-1">
                 <span>{ratingCount}</span>
                 <CssStar size={14} className="text-[#C59B38]" />
               </div>
-              <div className="text-[11px] text-[#111111]/55 uppercase tracking-wider mt-0.5">Google &amp; JD</div>
+              <div className="text-[10px] sm:text-[11px] text-[#111111]/55 uppercase tracking-wider mt-0.5">Google &amp; JD</div>
             </div>
             <div>
-              <div className="font-display text-2xl sm:text-3xl font-bold text-[#C59B38]">48-Hr</div>
-              <div className="text-[11px] text-[#111111]/55 uppercase tracking-wider mt-0.5">Auto Date Lock</div>
+              <div className="font-display text-xl sm:text-3xl font-bold text-[#C59B38]">48-Hr</div>
+              <div className="text-[10px] sm:text-[11px] text-[#111111]/55 uppercase tracking-wider mt-0.5">Auto Date Lock</div>
             </div>
           </div>
         </div>
 
         {/* Right 3D Interactive Mirror Column */}
-        <div className="lg:col-span-6 flex flex-col items-center">
+        <div className="lg:col-span-6 min-w-0 w-full flex flex-col items-center">
           {/* 3D Mode Switcher + Motion Lookbook Toggle */}
           <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
             <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-[#111111]/10 shadow-xs">

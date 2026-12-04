@@ -56,15 +56,15 @@ export default function PwaInstallBanner() {
       )}
 
       {!isStandalone && !dismissed && deferredPrompt && (
-        <div className="fixed left-4 bottom-20 sm:bottom-6 z-40">
-          <div className="glass-dark rounded-full pl-3 pr-2 py-1.5 flex items-center gap-2.5 shadow-[0_12px_32px_rgba(17,17,17,0.28)]">
-            <span className="w-6 h-6 rounded-full bg-[#C59B38] text-[#111111] flex items-center justify-center">
+        <div className="fixed left-3 bottom-[72px] sm:left-auto sm:right-4 sm:bottom-[76px] z-40">
+          <div className="glass-dark rounded-full pl-2.5 pr-2 py-1.5 flex items-center gap-2 shadow-[0_12px_32px_rgba(17,17,17,0.28)]">
+            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#C59B38] text-[#111111] flex items-center justify-center shrink-0">
               <CssCrown />
             </span>
             <button
               type="button"
               onClick={handleInstall}
-              className="text-xs font-semibold text-[#C59B38] hover:text-white cursor-pointer"
+              className="text-[11px] sm:text-xs font-semibold text-[#C59B38] hover:text-white cursor-pointer whitespace-nowrap"
             >
               Install Zovi App
             </button>

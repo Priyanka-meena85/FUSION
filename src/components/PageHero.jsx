@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CssSparkle } from './CssIcons';
+import { CssSparkle, getPortraitFocusClass } from './CssIcons';
 import { Ambient3DLuxeCanvas, Tilt3DCard } from './ThreeDShowcase';
 
 export default function PageHero({
@@ -77,11 +77,11 @@ export default function PageHero({
 
         <div className="lg:col-span-5">
           <Tilt3DCard maxTilt={8} scale={1.02} className="rounded-3xl">
-            <div className="relative h-56 sm:h-64 rounded-3xl overflow-hidden border border-[#111111]/10 shadow-[0_24px_56px_-20px_rgba(17,17,17,0.16)] bg-white">
+            <div className="relative h-72 sm:h-80 lg:h-[360px] rounded-3xl overflow-hidden border border-[#111111]/10 shadow-[0_24px_56px_-20px_rgba(17,17,17,0.16)] bg-white">
               <img
                 src={image}
                 alt={imageCaption}
-                className="w-full h-full object-cover object-top"
+                className={`w-full h-full object-cover ${getPortraitFocusClass(image)}`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
               <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full glass-white text-[10px] font-semibold uppercase tracking-wider text-[#111111]">

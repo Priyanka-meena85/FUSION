@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { GALLERY_SLIDERS, REAL_BRIDES } from '../data/salonData';
-import { CssSparkle } from './CssIcons';
+import { CssSparkle, getPortraitFocusClass } from './CssIcons';
 import { Tilt3DCard } from './ThreeDShowcase';
 
 const LIGHTING_MODES = [
@@ -26,14 +26,14 @@ function BeforeAfterCard({ item, lightingFilter }) {
   return (
     <Tilt3DCard maxTilt={6} scale={1.015} className="rounded-3xl">
       <div className="bg-white rounded-3xl p-4 border border-[#111111]/10 shadow-[0_16px_40px_-18px_rgba(17,17,17,0.08)]">
-        <div className="relative h-72 rounded-2xl overflow-hidden select-none bg-[#F5F5F7]">
+        <div className="relative h-72 sm:h-80 rounded-2xl overflow-hidden select-none bg-[#F5F5F7]">
           {/* After Layer (Full Radiant Glam) */}
           <div className="absolute inset-0">
             <img
               src={item.afterImage}
               alt={`${item.title} After`}
               style={{ filter: lightingFilter }}
-              className="w-full h-full object-cover object-top transition-all duration-500"
+              className={`w-full h-full object-cover ${getPortraitFocusClass(item.afterImage)} transition-all duration-500`}
             />
             <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#111111]/90 text-[#C59B38] text-[10px] font-semibold tracking-wider z-10">
               AFTER: {item.afterLabel}
@@ -48,7 +48,7 @@ function BeforeAfterCard({ item, lightingFilter }) {
             <img
               src={item.beforeImage}
               alt={`${item.title} Before`}
-              className="w-full h-full object-cover object-top grayscale-[80%] contrast-[0.9] brightness-[1.03]"
+              className={`w-full h-full object-cover ${getPortraitFocusClass(item.beforeImage)} grayscale-[80%] contrast-[0.9] brightness-[1.03]`}
             />
             <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[#111111] text-[10px] font-semibold tracking-wider z-10">
               BEFORE: {item.beforeLabel}
@@ -147,11 +147,11 @@ export default function GallerySection() {
           </div>
           <div className="md:col-span-6">
             <Tilt3DCard maxTilt={8} scale={1.02} className="rounded-2xl">
-              <div className="relative h-56 rounded-2xl overflow-hidden border border-[#C59B38]/40 shadow-md">
+              <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden border border-[#C59B38]/40 shadow-md">
                 <img
                   src="/images/nails.jpg"
                   alt="Zovi Signature French Manicure Bridal Nail Art Studio"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full glass-dark text-[10px] font-semibold text-[#C59B38]">
                   Gel Extensions · Bridal French
@@ -170,11 +170,11 @@ export default function GallerySection() {
             {REAL_BRIDES.map((b) => (
               <Tilt3DCard key={b.name} maxTilt={8} scale={1.02} className="rounded-2xl">
                 <div className="group bg-white rounded-2xl overflow-hidden border border-[#111111]/10 shadow-xs hover:shadow-xl transition">
-                  <div className="h-44 overflow-hidden">
+                  <div className="h-56 sm:h-64 overflow-hidden">
                     <img
                       src={b.image}
                       alt={b.name}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      className={`w-full h-full object-cover ${getPortraitFocusClass(b.image)} transition-transform duration-500 group-hover:scale-105`}
                     />
                   </div>
                   <div className="p-3.5">
