@@ -1,4 +1,5 @@
 const crypto = require('node:crypto');
+const { assertSafeOutboundUrl } = require('../security/ssrf');
 
 const ALLOWED_SLOTS = new Map([
   ['logo.jpg', 'logo'],
@@ -73,7 +74,10 @@ async function uploadToCloudinary({ slot, dataUrl }) {
   form.set('overwrite', 'true');
   form.set('invalidate', 'true');
 
-  const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+  const uploadUrl = assertSafeOutboundUrl(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+    allowedHosts: ['api.cloudinary.com'],
+  });
+  const res = await fetch(uploadUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: form.toString(),

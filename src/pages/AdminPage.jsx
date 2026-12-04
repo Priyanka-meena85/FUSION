@@ -9,7 +9,9 @@ export default function AdminPage({ refreshTrigger }) {
   const [demoMode, setDemoMode] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [apiAvailable, setApiAvailable] = useState(true);
+  const [mfaEnabled, setMfaEnabled] = useState(false);
   const [pin, setPin] = useState('');
+  const [mfaCode, setMfaCode] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -17,6 +19,7 @@ export default function AdminPage({ refreshTrigger }) {
     safeJsonFetch('/api/admin/session')
       .then(({ res, data }) => {
         setApiAvailable(true);
+        if (data?.mfaEnabled) setMfaEnabled(true);
         if (res.ok && data?.authenticated) {
           setIsAuthenticated(true);
           setDemoMode(false);
@@ -34,17 +37,21 @@ export default function AdminPage({ refreshTrigger }) {
     setLoading(true);
     setError('');
     try {
+      const payload = { pin };
+      if (mfaCode.trim()) payload.mfaCode = mfaCode.trim();
       const { res, data } = await safeJsonFetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pin }),
+        body: JSON.stringify(payload),
       });
       if (!res.ok) {
+        if (data?.mfaRequired) setMfaEnabled(true);
         setError(data.error || 'Invalid PIN');
       } else {
         setDemoMode(false);
         setIsAuthenticated(true);
         setPin('');
+        setMfaCode('');
       }
     } catch {
       // Static Vercel / offline fallback: allow demo PIN 2026 seamlessly
@@ -113,13 +120,26 @@ export default function AdminPage({ refreshTrigger }) {
             <input
               type="password"
               inputMode="numeric"
-              maxLength={6}
+              maxLength={32}
               required
               value={pin}
               onChange={(e) => setPin(e.target.value)}
               placeholder="Enter Owner PIN (2026)"
               className="w-full text-center tracking-[0.35em] font-mono text-base px-4 py-3 rounded-2xl bg-black/50 border border-[#C9A227]/50 text-[#F3DF98] focus:outline-none focus:border-[#F3DF98]"
             />
+
+            {mfaEnabled && (
+              <input
+                type="text"
+                inputMode="numeric"
+                maxLength={6}
+                required
+                value={mfaCode}
+                onChange={(e) => setMfaCode(e.target.value)}
+                placeholder="6-Digit Authenticator MFA"
+                className="w-full text-center tracking-[0.35em] font-mono text-sm px-4 py-2.5 rounded-2xl bg-black/50 border border-[#C9A227]/40 text-white focus:outline-none focus:border-[#F3DF98]"
+              />
+            )}
 
             {error && <p className="text-xs text-red-400">{error}</p>}
 

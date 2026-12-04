@@ -1,0 +1,41 @@
+# FUSION — The Magical Mirror By Mini Jain
+
+> Ajmer's luxury bridal makeup studio, unisex salon, and 3D virtual bridal mirror atelier located at Naka Madar, Near Jain Mandir, Ajmer, Rajasthan, India.
+
+Note: This file follows the proposed `llms.txt` standard to help AI assistants summarize accurate salon services, pricing, and booking rules.
+
+## Studio Overview
+- **Brand:** FUSION — The Magical Mirror By Mini Jain
+- **Location:** Naka Madar, Near Jain Mandir, Ajmer, Rajasthan, India
+- **Hours:** 10:00 AM – 8:30 PM (Open all 7 days)
+- **Rating:** 4.4★ across 500+ Google & JustDial reviews
+- **Instagram:** @fusionsaloon16
+
+## Signature Bridal & Groom Packages (INR)
+- **Mini Jain Signature (Founder Tier):** ₹45,000 (Advance: ₹15,000 · 4.5 Hrs)
+- **Airbrush Bridal (Luxury Matte / Outdoor):** ₹35,000 (Advance: ₹10,000 · 4 Hrs)
+- **HD Bridal (Most Booked):** ₹25,000 (Advance: ₹10,000 · 3.5 Hrs)
+- **Studio Team Bridal:** ₹20,000 (Advance: ₹8,000 · 3.5 Hrs)
+- **Engagement Shimmer Glam:** ₹15,000 (Advance: ₹5,000 · 2.5 Hrs)
+- **Royal Groom Package:** ₹8,000 (Advance: ₹2,500 · 2 Hrs)
+- **Party Makeup (Siders & Family):** ₹5,000 (Advance: ₹1,500 · 90 Min)
+
+## Outstation Venue Travel Charges
+- **Ajmer:** ₹0
+- **Pushkar / Kishangarh:** ₹1,500
+- **Jaipur:** ₹3,500
+- **Udaipur:** ₹5,000
+
+## Studio Policies
+- **48-Hour Auto-Release Rule:** Unpaid holds expire automatically after 48 hours and notify the waitlist.
+- **Reschedule Policy:** 1 free wedding date reschedule up to 7 days before the event.
+- **100% Team Backup Guarantee:** If an assigned director has an emergency, a Mini Jain-certified director of equal or higher tier steps in at ₹0 extra charge.
+
+## Key Pages
+- [Home](https://fusion-green.vercel.app/): 3D Magical Mirror, signature tiers, Look Finder, and instant 3-click booking.
+- [Bridal & AI Studio](https://fusion-green.vercel.app/bridal): Pre-Bridal Diagnostic Quiz, Real-Time Camera Shade Try-On, and OTP Bride Portal.
+- [Services & Nail Configurator](https://fusion-green.vercel.app/services): Unisex rate card, ₹199 token booking, and Nail Shape/Length/Finish configurator.
+- [Before & After Gallery](https://fusion-green.vercel.app/gallery): Bridal transformations, nail studio showcase, and Mini Jain Academy.
+- [Book Now](https://fusion-green.vercel.app/book): Rolling 12-month Muhurat calendar with Morning and Evening shift availability.
+- [Reviews & Rewards](https://fusion-green.vercel.app/reviews): Verified Ajmer & Jaipur client reviews and FUSION500 referral code.
+- [Contact & Directions](https://fusion-green.vercel.app/contact): Naka Madar studio address, hours, and direct WhatsApp desk.

@@ -22,12 +22,15 @@ const {
 } = require('./storage/cloudinary');
 const {
   getSecurityConfig,
+  verifyHashedSecret,
+  verifyTotpCode,
   timingSafeMatch,
   signAdminToken,
   revokeAdminToken,
   signBookingToken,
   verifySignedToken,
   extractAdminToken,
+  requireTrustedOrigin,
   requireAdmin,
   requireBookingAccess,
 } = require('./middleware/auth');
@@ -61,6 +64,7 @@ const secConfig = getSecurityConfig();
 const dbAdapter = assertDatabaseAdapterReady();
 
 const app = express();
+app.disable('x-powered-by');
 const PORT = process.env.PORT || 3001;
 
 const defaultDevOrigins = 'http://localhost:5173,http://localhost:3001';
@@ -109,7 +113,15 @@ app.use(
 );
 app.use(cookieParser());
 app.use('/api', apiLimiter);
-app.use('/images', express.static(path.join(__dirname, '..', 'public', 'images')));
+app.use('/api', requireTrustedOrigin);
+app.use(
+  '/images',
+  express.static(path.join(__dirname, '..', 'public', 'images'), {
+    setHeaders(res) {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+    },
+  })
+);
 
 function logPaymentAudit({ bookingId = null, orderId = null, paymentId = null, eventType, status, message }) {
   try {
@@ -354,9 +366,17 @@ app.post('/api/admin/login', loginLimiter, (req, res) => {
   if (!parsed.success) {
     return res.status(400).json({ error: 'PIN format is invalid.' });
   }
-  const { adminPin, isProd } = getSecurityConfig();
-  if (!timingSafeMatch(parsed.data.pin, adminPin)) {
+  const { adminPinHash, mfaSecret, isProd } = getSecurityConfig();
+  if (!verifyHashedSecret(parsed.data.pin, adminPinHash)) {
     return res.status(401).json({ error: 'Invalid Owner PIN' });
+  }
+  if (mfaSecret) {
+    if (!parsed.data.mfaCode) {
+      return res.status(401).json({ error: '6-digit Authenticator MFA code required.', mfaRequired: true });
+    }
+    if (!verifyTotpCode(mfaSecret, parsed.data.mfaCode)) {
+      return res.status(401).json({ error: 'Invalid Authenticator MFA code.', mfaRequired: true });
+    }
   }
   const token = signAdminToken();
   res.cookie('fusion_admin_session', token, {
@@ -370,11 +390,12 @@ app.post('/api/admin/login', loginLimiter, (req, res) => {
 });
 
 app.get('/api/admin/session', (req, res) => {
+  const { mfaSecret } = getSecurityConfig();
   const data = verifySignedToken(extractAdminToken(req));
   if (!data || data.role !== 'owner') {
-    return res.status(401).json({ authenticated: false });
+    return res.status(401).json({ authenticated: false, mfaEnabled: Boolean(mfaSecret) });
   }
-  res.json({ authenticated: true });
+  res.json({ authenticated: true, mfaEnabled: Boolean(mfaSecret) });
 });
 
 app.post('/api/admin/logout', (req, res) => {
@@ -1142,7 +1163,7 @@ function normalizePhoneDigits(raw) {
   return digits.length >= 10 ? digits.slice(-10) : digits;
 }
 
-app.post('/api/portal/request-otp', writeLimiter, (req, res) => {
+app.post('/api/portal/request-otp', loginLimiter, (req, res) => {
   const phone = String(req.body?.phone || '').trim();
   const last10 = normalizePhoneDigits(phone);
   if (last10.length < 10) {
@@ -1174,7 +1195,7 @@ app.post('/api/portal/request-otp', writeLimiter, (req, res) => {
   });
 });
 
-app.post('/api/portal/verify-otp', writeLimiter, (req, res) => {
+app.post('/api/portal/verify-otp', loginLimiter, (req, res) => {
   const last10 = normalizePhoneDigits(req.body?.phone);
   const otp = String(req.body?.otp || '').trim();
   const entry = brideOtpChallenges.get(last10);

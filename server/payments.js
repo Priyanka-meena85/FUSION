@@ -1,5 +1,6 @@
 const crypto = require('node:crypto');
 const { timingSafeMatch } = require('./middleware/auth');
+const { assertSafeOutboundUrl } = require('./security/ssrf');
 
 /**
  * Production Integration Adapters (Razorpay + WhatsApp Business API)
@@ -27,7 +28,10 @@ async function createPaymentOrder({ amountInInr, receiptCode, customerName }) {
   }
 
   const auth = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
-  const res = await fetch('https://api.razorpay.com/v1/orders', {
+  const orderUrl = assertSafeOutboundUrl('https://api.razorpay.com/v1/orders', {
+    allowedHosts: ['api.razorpay.com'],
+  });
+  const res = await fetch(orderUrl, {
     method: 'POST',
     headers: {
       Authorization: `Basic ${auth}`,
@@ -89,7 +93,11 @@ async function fetchRazorpayPayment({ paymentId, orderId, expectedAmountPaise })
   }
 
   const auth = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
-  const res = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`, {
+  const payUrl = assertSafeOutboundUrl(
+    `https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`,
+    { allowedHosts: ['api.razorpay.com'] }
+  );
+  const res = await fetch(payUrl, {
     method: 'GET',
     headers: { Authorization: `Basic ${auth}` },
   });
@@ -125,7 +133,8 @@ async function sendWhatsAppTemplate({ phone, templateName, params = [] }) {
     };
   }
 
-  const res = await fetch(apiUrl, {
+  const safeWhatsappUrl = assertSafeOutboundUrl(apiUrl);
+  const res = await fetch(safeWhatsappUrl, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiToken}`,

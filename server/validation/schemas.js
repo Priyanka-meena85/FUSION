@@ -45,24 +45,34 @@ const idParamSchema = z.object({
   id: z.coerce.number().int().positive(),
 });
 
+function safeText(min, max, label = 'Field') {
+  return z
+    .string()
+    .trim()
+    .min(min)
+    .max(max)
+    .refine((val) => !/[<>]/.test(val), `${label} cannot contain HTML tags or < > characters.`);
+}
+
 const loginSchema = z
   .object({
-    pin: z.string().min(4).max(32),
+    pin: z.string().min(4).max(64),
+    mfaCode: z.string().trim().regex(/^\d{6}$/).optional(),
   })
   .strict();
 
 const createBookingSchema = z
   .object({
-    customer_name: z.string().trim().min(2).max(100),
+    customer_name: safeText(2, 100, 'Customer name'),
     phone: z.string().trim().min(7).max(24),
-    city: z.string().trim().min(2).max(60),
+    city: safeText(2, 60, 'City'),
     event_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Invalid event_date format (YYYY-MM-DD)'),
-    package_name: z.string().trim().min(2).max(100),
+    package_name: safeText(2, 100, 'Package name'),
     service_ids: z.array(z.string().trim().min(1).max(40)).min(1).max(20).optional(),
-    makeup_type: z.string().trim().max(300).optional().default('HD'),
-    lehenga_colour: z.string().trim().max(60).optional().default('Red'),
-    jewellery: z.string().trim().max(60).optional().default('Kundan'),
-    artist_name: z.string().trim().min(2).max(80).optional().default('Riya Sen'),
+    makeup_type: safeText(1, 300, 'Makeup type').optional().default('HD'),
+    lehenga_colour: safeText(1, 60, 'Lehenga colour').optional().default('Red'),
+    jewellery: safeText(1, 60, 'Jewellery').optional().default('Kundan'),
+    artist_name: safeText(2, 80, 'Artist name').optional().default('Riya Sen'),
     mode: z.enum(['pay', 'hold', 'token']).optional().default('pay'),
   })
   .strict();
@@ -90,34 +100,34 @@ const waitlistSchema = z
 
 const prepFormSchema = z
   .object({
-    lehenga_colour: z.string().trim().min(1).max(100),
-    blouse_note: z.string().trim().max(200).optional().default(''),
-    jewellery: z.string().trim().min(1).max(120),
-    lens_needed: z.string().trim().max(100).optional().default(''),
-    extension_needed: z.string().trim().max(100).optional().default(''),
+    lehenga_colour: safeText(1, 100, 'Lehenga colour'),
+    blouse_note: safeText(0, 200, 'Blouse note').optional().default(''),
+    jewellery: safeText(1, 120, 'Jewellery'),
+    lens_needed: safeText(0, 100, 'Lens preference').optional().default(''),
+    extension_needed: safeText(0, 100, 'Extension preference').optional().default(''),
   })
   .strict();
 
 const reviewSchema = z
   .object({
-    bride_name: z.string().trim().min(2).max(80),
-    city: z.string().trim().max(60).optional().default('Ajmer'),
-    look_type: z.string().trim().max(80).optional().default('Bridal Look'),
+    bride_name: safeText(2, 80, 'Name'),
+    city: safeText(1, 60, 'City').optional().default('Ajmer'),
+    look_type: safeText(1, 80, 'Look type').optional().default('Bridal Look'),
     rating: z.number().int().min(1).max(5),
-    comment: z.string().trim().min(4).max(500),
+    comment: safeText(4, 500, 'Review comment'),
   })
   .strict();
 
 const leadSchema = z
   .object({
-    name: z.string().trim().min(2).max(100),
+    name: safeText(2, 100, 'Name'),
     phone: z.string().trim().min(7).max(24),
-    source: z.string().trim().min(2).max(40).optional().default('Website'),
-    city: z.string().trim().max(60).optional().default('Ajmer'),
+    source: safeText(2, 40, 'Source').optional().default('Website'),
+    city: safeText(1, 60, 'City').optional().default('Ajmer'),
     event_date: z.string().trim().max(30).optional().default(''),
-    makeup_type: z.string().trim().max(80).optional().default('HD Bridal'),
-    status: z.string().trim().max(40).optional().default('New'),
-    notes: z.string().trim().max(400).optional().default(''),
+    makeup_type: safeText(1, 80, 'Makeup type').optional().default('HD Bridal'),
+    status: safeText(1, 40, 'Status').optional().default('New'),
+    notes: safeText(0, 400, 'Notes').optional().default(''),
   })
   .strict();
 

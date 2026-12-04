@@ -2,25 +2,94 @@ const crypto = require('node:crypto');
 
 const EPHEMERAL_DEV_SECRET = crypto.randomBytes(32).toString('hex');
 const revokedJtis = new Set();
+const WEAK_PROD_PINS = new Set(['1234', '12345', '123456', '0000', '2026', 'admin', 'password', 'root']);
+
+function hashSecret(plainText) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(String(plainText), salt, 64).toString('hex');
+  return `scrypt:${salt}:${derived}`;
+}
+
+function verifyHashedSecret(plainText, storedHash) {
+  if (typeof plainText !== 'string' || typeof storedHash !== 'string') return false;
+  const parts = storedHash.split(':');
+  if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
+  const [, salt, expectedHex] = parts;
+  const actualHex = crypto.scryptSync(plainText, salt, 64).toString('hex');
+  return timingSafeMatch(actualHex, expectedHex);
+}
+
+function decodeBase32(str) {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const clean = String(str || '').toUpperCase().replace(/[^A-Z2-7]/g, '');
+  let bits = '';
+  for (const ch of clean) {
+    const idx = alphabet.indexOf(ch);
+    if (idx === -1) continue;
+    bits += idx.toString(2).padStart(5, '0');
+  }
+  const bytes = [];
+  for (let i = 0; i + 8 <= bits.length; i += 8) {
+    bytes.push(parseInt(bits.slice(i, i + 8), 2));
+  }
+  return Buffer.from(bytes);
+}
+
+/**
+ * RFC 6238 6-digit TOTP verification (±1 30s time step tolerance)
+ */
+function verifyTotpCode(base32Secret, code) {
+  if (!base32Secret || typeof code !== 'string' || !/^\d{6}$/.test(code.trim())) {
+    return false;
+  }
+  const key = decodeBase32(base32Secret);
+  if (key.length === 0) return false;
+  const currentStep = Math.floor(Date.now() / 30000);
+  for (let delta = -1; delta <= 1; delta++) {
+    const step = currentStep + delta;
+    const buf = Buffer.alloc(8);
+    buf.writeBigUInt64BE(BigInt(step));
+    const hmac = crypto.createHmac('sha1', key).update(buf).digest();
+    const offset = hmac[hmac.length - 1] & 0x0f;
+    const bin =
+      ((hmac[offset] & 0x7f) << 24) |
+      ((hmac[offset + 1] & 0xff) << 16) |
+      ((hmac[offset + 2] & 0xff) << 8) |
+      (hmac[offset + 3] & 0xff);
+    const otp = String(bin % 1000000).padStart(6, '0');
+    if (timingSafeMatch(otp, code.trim())) {
+      return true;
+    }
+  }
+  return false;
+}
 
 function getSecurityConfig() {
   const isProd = process.env.NODE_ENV === 'production';
   const adminPin = process.env.ADMIN_PIN;
+  const adminPinHash = process.env.ADMIN_PIN_HASH;
   const sessionSecret = process.env.SESSION_SECRET;
+  const mfaSecret = (process.env.ADMIN_MFA_SECRET || '').trim();
 
   if (isProd) {
-    if (!adminPin || adminPin.length < 4) {
-      throw new Error('FATAL: ADMIN_PIN environment variable must be set (min 4 chars) in production.');
+    if (!adminPinHash && (!adminPin || adminPin.length < 4)) {
+      throw new Error('FATAL: ADMIN_PIN_HASH or ADMIN_PIN (min 4 chars) must be set in production.');
+    }
+    if (adminPin && WEAK_PROD_PINS.has(adminPin.toLowerCase())) {
+      throw new Error('FATAL: Weak/default ADMIN_PIN is not allowed in production.');
     }
     if (!sessionSecret || sessionSecret.length < 16) {
       throw new Error('FATAL: SESSION_SECRET environment variable must be set (min 16 chars) in production.');
     }
   }
 
+  const effectivePin = adminPin || '2026';
   return {
     isProd,
-    adminPin: adminPin || '2026',
+    adminPin: effectivePin,
+    adminPinHash: adminPinHash || hashSecret(effectivePin),
     sessionSecret: sessionSecret || EPHEMERAL_DEV_SECRET,
+    mfaSecret,
   };
 }
 
@@ -104,6 +173,16 @@ function isTrustedOrigin(req) {
   return true; // Non-browser clients without Origin/Referer
 }
 
+function requireTrustedOrigin(req, res, next) {
+  if (req.path.startsWith('/webhooks/')) {
+    return next();
+  }
+  if (!isTrustedOrigin(req)) {
+    return res.status(403).json({ error: 'Forbidden: Untrusted origin (CSRF protection).' });
+  }
+  next();
+}
+
 function requireAdmin(req, res, next) {
   const data = verifySignedToken(extractAdminToken(req));
   if (!data || data.role !== 'owner') {
@@ -137,12 +216,16 @@ function requireBookingAccess(req, res, next) {
 
 module.exports = {
   getSecurityConfig,
+  hashSecret,
+  verifyHashedSecret,
+  verifyTotpCode,
   timingSafeMatch,
   signAdminToken,
   revokeAdminToken,
   signBookingToken,
   verifySignedToken,
   extractAdminToken,
+  requireTrustedOrigin,
   requireAdmin,
   requireBookingAccess,
 };
