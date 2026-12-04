@@ -45,6 +45,15 @@ export default function App() {
     setPreselectedLook({ packageName: 'Groom Package', price: gp.price, _ts: Date.now() });
   };
 
+  const handleBookNail = (nail) => {
+    setPreselectedLook({
+      packageName: 'Party Makeup',
+      price: nail?.price || 1499,
+      customNote: nail?.name || 'Custom Bridal Gel Extensions',
+      _ts: Date.now(),
+    });
+  };
+
   const triggerAdminRefresh = () => setAdminRefresh((n) => n + 1);
 
   return (
@@ -108,6 +117,7 @@ export default function App() {
                       selectedArtist={selectedArtist}
                       onChooseArtist={setSelectedArtist}
                       onBookGroom={handleBookGroom}
+                      onBookNail={handleBookNail}
                       onTokenBooked={triggerAdminRefresh}
                     />
                   }

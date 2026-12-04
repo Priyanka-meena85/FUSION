@@ -10,8 +10,8 @@ import GallerySection from '../components/GallerySection';
 import ReviewsReferral from '../components/ReviewsReferral';
 import FaqSection from '../components/FaqSection';
 import { useLang } from '../context/LangContext';
-import { PRO_BRANDS } from '../data/salonData';
-import { CssCheck, CssClock, CssSparkle, getPortraitFocusClass } from '../components/CssIcons';
+import { PRO_BRANDS, getPortraitFocusClass } from '../data/salonData';
+import { CssCheck, CssClock, CssSparkle } from '../components/CssIcons';
 import { Reveal3DSection, Tilt3DCard } from '../components/ThreeDShowcase';
 
 function formatTimer(ms) {
@@ -97,7 +97,7 @@ export default function HomePage({
   }, []);
 
   useEffect(() => {
-    fetch('/api/calendar')
+    fetch('/api/calendar?month=2026-12')
       .then((r) => r.json())
       .then((d) => {
         if (!d.dates) return;

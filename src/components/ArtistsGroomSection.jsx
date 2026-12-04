@@ -5,8 +5,9 @@ import {
   DREAM_TEAM_SPECIALISTS,
   FALLBACK_ARTISTS,
   HYGIENE_STANDARDS,
+  getPortraitFocusClass,
 } from '../data/salonData';
-import { CssCheck, CssCrown, CssSparkle, CssStar, ZoviLogoMark, getPortraitFocusClass } from './CssIcons';
+import { CssCheck, CssCrown, CssSparkle, CssStar, ZoviLogoMark } from './CssIcons';
 import { Tilt3DCard } from './ThreeDShowcase';
 
 const GROOM_PACKS = [

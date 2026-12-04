@@ -10,6 +10,10 @@ export default function ServicesCalculator({ onTokenBooked }) {
   const [activeTab, setActiveTab] = useState('Hair');
   const [selectedIds, setSelectedIds] = useState(['haircut', 'facial']);
   const [displayTotal, setDisplayTotal] = useState(1998);
+  const defaultTokenDate = new Date(Date.now() + 86400 * 1000).toISOString().slice(0, 10);
+  const [clientName, setClientName] = useState('');
+  const [clientPhone, setClientPhone] = useState('');
+  const [visitDate, setVisitDate] = useState(defaultTokenDate);
   const [tokenReceipt, setTokenReceipt] = useState(null);
   const [tokenError, setTokenError] = useState('');
   const [isLocking, setIsLocking] = useState(false);
@@ -40,9 +44,17 @@ export default function ServicesCalculator({ onTokenBooked }) {
 
   const handleLockToken = async () => {
     if (selectedIds.length === 0 || isLocking) return;
+    if (clientName.trim().length < 2) {
+      setTokenError('Please enter your name before locking the ₹199 slot token.');
+      return;
+    }
+    if (clientPhone.replace(/\D/g, '').length < 10) {
+      setTokenError('Please enter a valid 10-digit WhatsApp phone number.');
+      return;
+    }
     setIsLocking(true);
     setTokenError('');
-    const attemptSig = [...selectedIds].sort().join(',');
+    const attemptSig = `${clientName.trim()}|${clientPhone.trim()}|${visitDate}|${[...selectedIds].sort().join(',')}`;
     if (!pendingAttemptRef.current || pendingAttemptRef.current.signatureKey !== attemptSig) {
       pendingAttemptRef.current = {
         signatureKey: attemptSig,
@@ -62,10 +74,10 @@ export default function ServicesCalculator({ onTokenBooked }) {
         },
         credentials: 'include',
         body: JSON.stringify({
-          customer_name: 'Salon Walk-in Client',
-          phone: '+91 98290 11223',
+          customer_name: clientName.trim(),
+          phone: clientPhone.trim(),
           city: 'Ajmer',
-          event_date: '2026-02-20',
+          event_date: visitDate || defaultTokenDate,
           package_name: `Daily Salon (${selectedIds.length} Services)`,
           service_ids: selectedIds,
           makeup_type: names,
@@ -81,7 +93,7 @@ export default function ServicesCalculator({ onTokenBooked }) {
       const rzpResponse = await openRazorpayCheckout({
         payment: data.payment,
         description: '₹199 Daily Salon Slot Token',
-        prefill: { name: 'Salon Walk-in Client', contact: '+91 98290 11223' },
+        prefill: { name: clientName.trim(), contact: clientPhone.trim() },
       });
 
       const verifyRes = await fetch('/api/payments/verify', {
@@ -208,13 +220,39 @@ export default function ServicesCalculator({ onTokenBooked }) {
               </span>
             </div>
 
+            <div className="mt-4 space-y-2 text-xs">
+              <input
+                type="text"
+                value={clientName}
+                onChange={(e) => setClientName(e.target.value)}
+                placeholder="Your Full Name"
+                className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-white/45 focus:outline-none focus:border-[#C59B38]"
+              />
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="tel"
+                  value={clientPhone}
+                  onChange={(e) => setClientPhone(e.target.value)}
+                  placeholder="WhatsApp (+91...)"
+                  className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-white/45 focus:outline-none focus:border-[#C59B38]"
+                />
+                <input
+                  type="date"
+                  value={visitDate}
+                  min={new Date().toISOString().slice(0, 10)}
+                  onChange={(e) => setVisitDate(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-white focus:outline-none focus:border-[#C59B38]"
+                />
+              </div>
+            </div>
+
             <button
               type="button"
-              disabled={selectedIds.length === 0}
+              disabled={selectedIds.length === 0 || isLocking}
               onClick={handleLockToken}
-              className="btn-shimmer mt-5 w-full py-3.5 rounded-full bg-[#C59B38] text-[#111111] font-bold text-xs tracking-wide cursor-pointer disabled:opacity-50"
+              className="btn-shimmer mt-4 w-full py-3.5 rounded-full bg-[#C59B38] text-[#111111] font-bold text-xs tracking-wide cursor-pointer disabled:opacity-50"
             >
-              {tokenReceipt ? 'Slot Locked!' : 'Lock Slot With ₹199 Token'}
+              {isLocking ? 'Locking Token...' : tokenReceipt ? 'Slot Locked!' : 'Lock Slot With ₹199 Token'}
             </button>
 
             {tokenError && (

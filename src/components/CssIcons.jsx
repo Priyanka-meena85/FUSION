@@ -1,4 +1,5 @@
 import React from 'react';
+import { getPortraitFocusClass } from '../data/salonData';
 
 export function CssStar({ className = '', filled = true, size = 14 }) {
   return (
@@ -50,18 +51,6 @@ export function CssCalendar({ className = '' }) {
 
 export function CssCopy({ className = '' }) {
   return <span aria-hidden="true" className={`css-copy ${className}`} />;
-}
-
-export function getPortraitFocusClass(src = '') {
-  if (src.includes('bride-pastel')) return 'object-[50%_38%]';
-  if (src.includes('artist-mini')) return 'object-[50%_36%]';
-  if (src.includes('artist-riya')) return 'object-center';
-  if (src.includes('engagement')) return 'object-[50%_28%]';
-  if (src.includes('artist-arjun')) return 'object-[50%_15%]';
-  if (src.includes('groom')) return 'object-[50%_18%]';
-  if (src.includes('bride-red')) return 'object-[50%_20%]';
-  if (src.includes('artist-neha')) return 'object-[50%_20%]';
-  return 'object-[50%_25%]';
 }
 
 /**

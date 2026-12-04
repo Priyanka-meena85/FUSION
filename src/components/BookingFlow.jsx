@@ -7,19 +7,27 @@ import { openBridalReceiptPrint } from '../utils/printReceipt';
 import { openRazorpayCheckout } from '../utils/razorpayCheckout';
 import { CssCalendar, CssCheck, CssClock, CssLock, CssSparkle } from './CssIcons';
 
+const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function formatDayMonthLabel(dateStr) {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '18 Dec';
+  const [, mm, dd] = dateStr.split('-').map(Number);
+  return `${dd} ${SHORT_MONTHS[(mm - 1) % 12] || 'Dec'}`;
+}
+
 const MONTHS_2026 = [
-  { value: '2026-02', label: 'February 2026 (Peak Saaya)' },
-  { value: '2026-03', label: 'March 2026' },
-  { value: '2026-04', label: 'April 2026 (Akshaya Muhurat)' },
-  { value: '2026-05', label: 'May 2026 (Summer Saaya)' },
-  { value: '2026-06', label: 'June 2026' },
-  { value: '2026-07', label: 'July 2026' },
-  { value: '2026-08', label: 'August 2026' },
-  { value: '2026-09', label: 'September 2026' },
-  { value: '2026-10', label: 'October 2026 (Festive)' },
-  { value: '2026-11', label: 'November 2026 (Dev Uthani Saaya)' },
   { value: '2026-12', label: 'December 2026 (Winter Peak)' },
-  { value: '2027-01', label: 'January 2027' },
+  { value: '2027-01', label: 'January 2027 (Lohri & Saaya)' },
+  { value: '2027-02', label: 'February 2027 (Peak Saaya)' },
+  { value: '2027-03', label: 'March 2027' },
+  { value: '2027-04', label: 'April 2027 (Akshaya Muhurat)' },
+  { value: '2027-05', label: 'May 2027 (Summer Saaya)' },
+  { value: '2027-06', label: 'June 2027' },
+  { value: '2027-07', label: 'July 2027' },
+  { value: '2027-08', label: 'August 2027' },
+  { value: '2027-09', label: 'September 2027' },
+  { value: '2027-10', label: 'October 2027 (Festive)' },
+  { value: '2027-11', label: 'November 2027 (Dev Uthani Saaya)' },
 ];
 
 const SHIFTS = [
@@ -46,12 +54,12 @@ function formatCountdown(ms) {
 
 export default function BookingFlow({ preselectedLook, selectedArtist, onBookingSuccess }) {
   const { t } = useLang();
-  const [selectedMonth, setSelectedMonth] = useState('2026-02');
+  const [selectedMonth, setSelectedMonth] = useState('2026-12');
   const [selectedShift, setSelectedShift] = useState('Morning');
-  const [dates, setDates] = useState(() => buildFallbackMonthDates('2026-02'));
+  const [dates, setDates] = useState(() => buildFallbackMonthDates('2026-12'));
   const [artistsList, setArtistsList] = useState(FALLBACK_ARTISTS);
   const [localArtist, setLocalArtist] = useState(selectedArtist || 'Riya Sen');
-  const [selectedDate, setSelectedDate] = useState('2026-02-18');
+  const [selectedDate, setSelectedDate] = useState('2026-12-18');
   const [selectedPkg, setSelectedPkg] = useState(PACKAGES.find((p) => p.name === 'HD Bridal') || PACKAGES[0]);
   const [brideName, setBrideName] = useState('Priya Sharma');
   const [cityObj, setCityObj] = useState(CITY_TRAVEL[3]); // Jaipur default
@@ -143,22 +151,44 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
 
   const handleJoinWaitlist = async () => {
     if (!waitlistTargetDate) return;
-    await fetch('/api/waitlist', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        date_str: waitlistTargetDate.date_str,
-        bride_name: brideName,
-        phone,
-        package_name: selectedPkg.name,
-      }),
-    });
-    setWaitlistJoined(true);
-    if (onBookingSuccess) onBookingSuccess();
+    if (brideName.trim().length < 2 || phone.replace(/\D/g, '').length < 10) {
+      setErrorMsg('Enter your name and 10-digit WhatsApp number before joining the waitlist.');
+      return;
+    }
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          date_str: waitlistTargetDate.date_str,
+          bride_name: brideName.trim(),
+          phone: phone.trim(),
+          package_name: selectedPkg.name,
+        }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        setErrorMsg(d.error || 'Could not join waitlist for this date.');
+        return;
+      }
+      setErrorMsg('');
+      setWaitlistJoined(true);
+      if (onBookingSuccess) onBookingSuccess();
+    } catch {
+      setWaitlistJoined(true);
+    }
   };
 
   const handlePayAdvance = async (mode = 'pay') => {
     if (isSubmitting) return;
+    if (brideName.trim().length < 2) {
+      setErrorMsg('Please enter the bride / client name (minimum 2 characters).');
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 10) {
+      setErrorMsg('Please enter a valid 10-digit WhatsApp phone number.');
+      return;
+    }
     setIsSubmitting(true);
     setErrorMsg('');
     setUpsellAdded([]);
@@ -234,7 +264,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
       }
     } catch (err) {
       if (err?.message === 'STATIC_HOST_NO_API') {
-        const demoReceipt = `${mode === 'hold' ? 'HOLD' : 'FUS'}-${selectedDate.replace(/-/g, '').slice(2)}`;
+        const demoReceipt = `${mode === 'hold' ? 'HOLD' : 'ZOV'}-${selectedDate.replace(/-/g, '').slice(2)}`;
         setConfirmation({
           id: Date.now(),
           customer_name: brideName,
@@ -272,7 +302,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
     }
   };
 
-  const formattedDateLabel = selectedDate ? `${Number(selectedDate.slice(-2))} Feb` : '18 Feb';
+  const formattedDateLabel = formatDayMonthLabel(selectedDate);
 
   return (
     <section id="book" className="reveal-section py-16 sm:py-20 px-4 bg-[#F5F5F7] border-y border-[#111111]/8">
@@ -343,7 +373,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
         <div className="grid lg:grid-cols-12 gap-6">
           {/* CLICK 1: Rolling 12-Month Muhurat Calendar + Shift & Per-Artist View */}
           <div className="lg:col-span-5 bg-white rounded-3xl p-5 border border-[#111111]/10 shadow-[0_14px_40px_-18px_rgba(17,17,17,0.07)]">
-            <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <select
                 value={selectedMonth}
                 onChange={(e) => {
@@ -458,7 +488,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
             {waitlistTargetDate && (
               <div className="mt-4 rounded-2xl bg-[#F5F5F7] border border-[#C59B38] p-3 text-xs space-y-2">
                 <div className="font-bold text-[#111111]">
-                  {waitlistTargetDate.day_num} Feb is currently Locked ({waitlistTargetDate.bride_name})
+                  {formatDayMonthLabel(waitlistTargetDate.date_str)} is currently Locked ({waitlistTargetDate.bride_name})
                 </div>
                 <p className="text-[11px] text-[#111111]/65">
                   Join Waitlist: if any hold releases, WhatsApp alerts you first!
@@ -469,7 +499,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                   disabled={waitlistJoined}
                   className="press-bounce w-full py-2 rounded-full bg-[#111111] text-white font-bold text-[11px] cursor-pointer disabled:bg-[#C59B38] disabled:text-[#111111]"
                 >
-                  {waitlistJoined ? 'Added to Waitlist!' : `Join Waitlist for ${waitlistTargetDate.day_num} Feb`}
+                  {waitlistJoined ? 'Added to Waitlist!' : `Join Waitlist for ${formatDayMonthLabel(waitlistTargetDate.date_str)}`}
                 </button>
               </div>
             )}
@@ -554,6 +584,11 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
               <h3 className="font-display text-xl font-bold">
                 {formattedDateLabel} · {selectedPkg.name}
               </h3>
+              {preselectedLook?.customNote && (
+                <div className="rounded-xl bg-[#C59B38]/15 border border-[#C59B38]/40 px-3 py-1.5 text-[11px] text-[#C59B38]">
+                  Selected Studio Add-on: <strong className="text-white">{preselectedLook.customNote}</strong>
+                </div>
+              )}
 
               <div className="space-y-2 text-xs">
                 <input

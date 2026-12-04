@@ -10,7 +10,7 @@ export default function BookPage({ preselectedLook, selectedArtist, onBookingSuc
         eyebrow="3-Click Reservation"
         title="Lock Your Wedding Date"
         accentWord="In Seconds"
-        subtitle="Check live February 2026 availability, view transparent outstation travel charges, and secure your date with an instant 48-hour hold or advance payment."
+        subtitle="Check live 12-month bridal availability, view transparent outstation travel charges, and secure your date with an instant 48-hour hold or advance payment."
         image="/images/mirror-bride.jpg"
         imageCaption="48-Hour Auto-Lock Guarantee"
         stats={[

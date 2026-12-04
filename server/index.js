@@ -481,10 +481,10 @@ app.get('/api/health', async (_req, res) => {
     try {
       await dbAdapter.prismaBackend.healthCheck(dbAdapter.prismaBackend.prisma);
     } catch {
-      return res.status(503).json({ ok: false, salon: 'FUSION - THE MAGICAL MIRROR', city: 'Ajmer', driver: dbAdapter.driver, error: 'Database unavailable' });
+      return res.status(503).json({ ok: false, salon: 'Zovi — Bridal & Unisex Atelier', city: 'Ajmer', driver: dbAdapter.driver, error: 'Database unavailable' });
     }
   }
-  res.json({ ok: true, salon: 'FUSION - THE MAGICAL MIRROR', city: 'Ajmer', driver: dbAdapter.driver });
+  res.json({ ok: true, salon: 'Zovi — Bridal & Unisex Atelier', city: 'Ajmer', driver: dbAdapter.driver });
 });
 
 // Public artist roster (omits private phone numbers)

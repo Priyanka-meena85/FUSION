@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CssSparkle, getPortraitFocusClass } from './CssIcons';
+import { getPortraitFocusClass } from '../data/salonData';
+import { CssSparkle } from './CssIcons';
 import { Ambient3DLuxeCanvas, Tilt3DCard } from './ThreeDShowcase';
 
 export default function PageHero({

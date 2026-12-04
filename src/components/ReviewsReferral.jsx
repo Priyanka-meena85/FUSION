@@ -21,6 +21,7 @@ export default function ReviewsReferral() {
   const [newCity, setNewCity] = useState('Ajmer');
   const [newArtist, setNewArtist] = useState('Riya Sen');
   const [newComment, setNewComment] = useState('');
+  const [reviewError, setReviewError] = useState('');
   const [copied, setCopied] = useState(false);
 
   const loadReviews = () => {
@@ -38,24 +39,51 @@ export default function ReviewsReferral() {
 
   const handleSubmitReview = async (e) => {
     e.preventDefault();
-    if (!newName.trim() || !newComment.trim()) return;
+    setReviewError('');
+    if (newName.trim().length < 2) {
+      setReviewError('Please enter your name (at least 2 characters).');
+      return;
+    }
+    if (newComment.trim().length < 5) {
+      setReviewError('Please write a short review (at least 5 characters).');
+      return;
+    }
     try {
-      await fetch('/api/reviews', {
+      const res = await fetch('/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          bride_name: newName,
-          city: newCity,
+          bride_name: newName.trim(),
+          city: newCity.trim() || 'Ajmer',
           look_type: `Styled by ${newArtist}`,
           rating: hoverRating,
-          comment: newComment,
+          comment: newComment.trim(),
         }),
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setReviewError(data.error || 'Could not submit review. Please check your details.');
+        return;
+      }
       setNewName('');
       setNewComment('');
+      setReviewError('');
       setShowModal(false);
       loadReviews();
     } catch {
+      setReviews((prev) => [
+        {
+          id: Date.now(),
+          bride_name: newName.trim(),
+          city: newCity.trim() || 'Ajmer',
+          look_type: `Styled by ${newArtist}`,
+          rating: hoverRating,
+          comment: newComment.trim(),
+        },
+        ...prev,
+      ]);
+      setNewName('');
+      setNewComment('');
       setShowModal(false);
     }
   };
@@ -280,6 +308,11 @@ export default function ReviewsReferral() {
               placeholder="How was your Zovi Mirror & artist experience?"
               className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-[#111111]/10 text-xs"
             />
+            {reviewError && (
+              <p className="text-xs text-[#C59B38] font-semibold bg-[#111111] px-3 py-2 rounded-xl">
+                {reviewError}
+              </p>
+            )}
             <button
               type="submit"
               className="btn-shimmer w-full py-3 rounded-full bg-[#111111] hover:bg-[#111111]/90 border border-[#C59B38]/40 text-white font-semibold text-xs cursor-pointer"

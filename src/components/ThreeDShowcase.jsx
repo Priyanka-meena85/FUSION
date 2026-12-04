@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { getPortraitFocusClass } from './CssIcons';
+import { getPortraitFocusClass } from '../data/salonData';
 
 /**
  * Spring-interpolated 3D Perspective Tilt Container.

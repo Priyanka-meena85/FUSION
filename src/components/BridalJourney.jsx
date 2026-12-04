@@ -14,7 +14,8 @@ export default function BridalJourney({ onJourneyUpdate }) {
     extension_needed: 'Yes — 24 inch Volume',
   });
   const [prepSaved, setPrepSaved] = useState(false);
-  const [rescheduleDate, setRescheduleDate] = useState('2026-02-26');
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const [rescheduleDate, setRescheduleDate] = useState('2026-12-26');
   const [rescheduleMsg, setRescheduleMsg] = useState('');
   const [celebrateDDay, setCelebrateDDay] = useState(false);
   const [otpPhone, setOtpPhone] = useState('+91 98290 44120');
@@ -250,8 +251,8 @@ export default function BridalJourney({ onJourneyUpdate }) {
                 <input
                   type="date"
                   value={rescheduleDate}
-                  min="2026-02-01"
-                  max="2026-02-28"
+                  min={todayIso}
+                  max="2027-12-31"
                   onChange={(e) => setRescheduleDate(e.target.value)}
                   className="flex-1 px-2.5 py-1.5 rounded-xl bg-black/40 border border-white/20 text-xs text-white"
                 />

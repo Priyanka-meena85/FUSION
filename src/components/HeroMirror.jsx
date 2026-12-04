@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { HERO_LOOKS } from '../data/salonData';
+import { HERO_LOOKS, getPortraitFocusClass } from '../data/salonData';
 import { useLang } from '../context/LangContext';
-import { CssCrown, CssSparkle, CssStar, MirrorLookVisual, getPortraitFocusClass } from './CssIcons';
+import { CssCrown, CssSparkle, CssStar, MirrorLookVisual } from './CssIcons';
 import { Ambient3DLuxeCanvas, Carousel3DMirror, Tilt3DCard } from './ThreeDShowcase';
 
 export default function HeroMirror({ onTryLook, onCheckDate }) {

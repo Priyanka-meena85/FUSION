@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { GALLERY_SLIDERS, REAL_BRIDES } from '../data/salonData';
-import { CssSparkle, getPortraitFocusClass } from './CssIcons';
+import { GALLERY_SLIDERS, REAL_BRIDES, getPortraitFocusClass } from '../data/salonData';
+import { CssSparkle } from './CssIcons';
 import { Tilt3DCard } from './ThreeDShowcase';
 
 const LIGHTING_MODES = [

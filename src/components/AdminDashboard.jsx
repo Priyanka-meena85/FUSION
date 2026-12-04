@@ -440,7 +440,7 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
           /* Monthly Reports + Artist Leave Calendar */
           <div className="grid md:grid-cols-2 gap-6">
             <div className="rounded-3xl bg-white/[0.04] border border-white/15 p-6 space-y-4">
-              <h3 className="font-display text-xl font-bold text-[#C59B38]">Feb 2026 Business Report</h3>
+              <h3 className="font-display text-xl font-bold text-[#C59B38]">Monthly Business Report</h3>
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between py-2 border-b border-white/10">
                   <span className="text-white/70">Projected Monthly Revenue</span>

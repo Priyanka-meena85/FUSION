@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { CssCheck, CssSparkle, getPortraitFocusClass } from './CssIcons';
+import { getPortraitFocusClass } from '../data/salonData';
+import { CssCheck, CssSparkle } from './CssIcons';
 import { Ambient3DLuxeCanvas, Tilt3DCard } from './ThreeDShowcase';
 
 const LIP_SHADES = [
