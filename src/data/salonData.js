@@ -260,7 +260,7 @@ export const HYGIENE_STANDARDS = [
   },
   {
     title: '100% Team Backup Guarantee',
-    detail: 'If your assigned director has an emergency, a Mini Jain-certified director of equal or higher tier steps in at ₹0 extra.',
+    detail: 'If your assigned director has an emergency, a Zovi-certified director of equal or higher tier steps in at ₹0 extra.',
   },
 ];
 
@@ -272,7 +272,7 @@ export const FALLBACK_ARTISTS = [
 ];
 
 export const FALLBACK_REVIEWS = [
-  { id: 1, bride_name: 'Ananya Rathore', city: 'Jaipur', look_type: 'HD Bridal · Red Lehenga', rating: 5, comment: 'Looked in the Magical Mirror during trial and knew instantly! Zero cakeyness even after 14 hours of pheras.' },
+  { id: 1, bride_name: 'Ananya Rathore', city: 'Jaipur', look_type: 'HD Bridal · Red Lehenga', rating: 5, comment: 'Looked in the 3D Mirror at Zovi Atelier during trial and knew instantly! Zero cakeyness even after 14 hours of pheras.' },
   { id: 2, bride_name: 'Meera Jain', city: 'Ajmer', look_type: 'Pastel Engagement Look', rating: 5, comment: 'Riya and team came right at 5:30 AM. The 48-hour date lock and D-30 reminders meant zero follow-up stress.' },
   { id: 3, bride_name: 'Sana Sheikh', city: 'Ajmer', look_type: 'Airbrush Bridal', rating: 5, comment: 'Best unisex salon near Naka Madar. My husband also got his Groom Package done here — natural, camera-ready finish.' },
   { id: 4, bride_name: 'Ritika Goyal', city: 'Pushkar', look_type: 'Red Bridal + Kundan', rating: 4, comment: 'Transparent pricing on the website saved us so much back and forth. Worth every rupee!' },
@@ -286,11 +286,11 @@ export const FALLBACK_CAMPAIGNS = [
 
 export const FALLBACK_JOURNEY_STEPS = [
   { id: 1, day_label: 'D-30', title: 'Skincare Start', subtitle: 'Hydration & Barrier Prep', detail: 'AM/PM gentle cleanser, hyaluronic serum & SPF 50. Avoid new actives.', completed: 1 },
-  { id: 2, day_label: 'D-15', title: 'Facial + Trial Reminder', subtitle: 'Glow Clean-up & Shade Match', detail: 'Visit Fusion Naka Madar for Hydra-Glow Facial and undertone patch test.', completed: 1 },
+  { id: 2, day_label: 'D-15', title: 'Facial + Trial Reminder', subtitle: 'Glow Clean-up & Shade Match', detail: 'Visit Zovi Naka Madar for Hydra-Glow Facial and undertone patch test.', completed: 1 },
   { id: 3, day_label: 'D-7', title: 'Final Trial — 25 Jan, 4 PM', subtitle: 'Lehenga & Jewellery Sync', detail: 'Full eye & lip look lock with Riya Sen. Bring blouse & dupatta.', completed: 0 },
   { id: 4, day_label: 'D-1', title: 'Venue: Hotel, Reporting 5:30 AM', subtitle: 'Artist Checklist & Bag Ready', detail: 'Riya Sen (+91 98290 44100) confirmed. Keep safety pins & lenses ready.', completed: 0 },
   { id: 5, day_label: 'D-Day', title: 'Dulhan Ready!', subtitle: 'Royal Bridal Transformation', detail: '3-hour calm glam session with setting mist lock for 16-hour wear.', completed: 0 },
-  { id: 6, day_label: 'D+1', title: 'Thank You + Review', subtitle: 'Share Your Glow & Earn ₹500', detail: 'Rate your Fusion experience on Google & unlock your FUSION500 referral.', completed: 0 },
+  { id: 6, day_label: 'D+1', title: 'Thank You + Review', subtitle: 'Share Your Glow & Earn ₹500', detail: 'Rate your Zovi experience on Google & unlock your ZOVI500 referral.', completed: 0 },
 ];
 
 const MUHURAT_DAYS = new Set([5, 8, 12, 14, 18, 21, 24, 27]);

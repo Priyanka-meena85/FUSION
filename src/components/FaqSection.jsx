@@ -32,16 +32,16 @@ export default function FaqSection() {
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <section id="faq" className="reveal-section py-16 sm:py-20 px-4 bg-[#F5F5F7]">
+    <section id="faq" className="reveal-section py-16 sm:py-20 px-4 bg-[#070709] border-t border-white/10">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-9">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111] bg-white px-4 py-1.5 rounded-full border border-[#C59B38]/40">
-            <CssSparkle size={10} className="text-[#C59B38]" /> Brides &amp; Clients FAQ
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5F3EE] bg-[#121215] px-4 py-1.5 rounded-full border border-[#D9B56F]/40">
+            <CssSparkle size={10} className="text-[#D9B56F]" /> Brides &amp; Clients FAQ
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#F5F3EE] mt-3">
             Frequently Asked Questions
           </h2>
-          <p className="text-sm text-[#111111]/60 mt-1.5">
+          <p className="text-sm text-[#F5F3EE]/60 mt-1.5">
             Clear answers on pricing, 48-hr holds, outstation travel &amp; trial sessions.
           </p>
         </div>
@@ -54,8 +54,8 @@ export default function FaqSection() {
                 key={item.q}
                 className={`rounded-2xl border transition ${
                   isOpen
-                    ? 'bg-white border-[#C59B38] shadow-[0_14px_34px_-16px_rgba(17,17,17,0.1)]'
-                    : 'bg-white border-[#111111]/10 hover:border-[#C59B38]/60'
+                    ? 'bg-[#121215] border-[#D9B56F] shadow-[0_14px_34px_-16px_rgba(0,0,0,0.65)]'
+                    : 'bg-[#121215] border-white/10 hover:border-[#D9B56F]/60'
                 }`}
               >
                 <button
@@ -64,21 +64,21 @@ export default function FaqSection() {
                   onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                   className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"
                 >
-                  <span className="font-display text-sm sm:text-base font-bold text-[#111111]">
+                  <span className="font-display text-sm sm:text-base font-bold text-[#F5F3EE]">
                     {item.q}
                   </span>
                   <span
                     className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-sm font-bold border transition ${
                       isOpen
-                        ? 'bg-[#111111] text-[#C59B38] border-[#111111]'
-                        : 'bg-[#F5F5F7] text-[#111111] border-[#111111]/15'
+                        ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]'
+                        : 'bg-[#070709] text-[#F5F3EE] border-white/15'
                     }`}
                   >
                     {isOpen ? '−' : '+'}
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 text-xs sm:text-sm text-[#111111]/65 leading-relaxed border-t border-[#111111]/8 pt-3">
+                  <div className="px-5 pb-4 text-xs sm:text-sm text-[#F5F3EE]/70 leading-relaxed border-t border-white/10 pt-3">
                     {item.a}
                   </div>
                 )}

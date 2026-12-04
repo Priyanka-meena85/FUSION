@@ -11,7 +11,7 @@ export default function ReviewsPage() {
         eyebrow="Verified Reviews & Rewards"
         title="Trusted Across"
         accentWord="Ajmer & Jaipur"
-        subtitle="Read verified reviews from brides and grooms, share your FUSION500 referral reward, and unlock seasonal wedding offers."
+        subtitle="Read verified reviews from brides and grooms, share your ZOVI500 referral reward, and unlock seasonal wedding offers."
         image="/images/engagement.jpg"
         imageCaption="4.4★ Google & JustDial Rated"
         ctaLabel="Claim ₹500 Off & Book"

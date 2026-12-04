@@ -1,15 +1,15 @@
-# FUSION — The Magical Mirror By Mini Jain
+# Zovi — Bridal & Unisex Atelier
 
 > Ajmer's luxury bridal makeup studio, unisex salon, and 3D virtual bridal mirror atelier located at Naka Madar, Near Jain Mandir, Ajmer, Rajasthan, India.
 
 Note: This file follows the proposed `llms.txt` standard to help AI assistants summarize accurate salon services, pricing, and booking rules.
 
 ## Studio Overview
-- **Brand:** FUSION — The Magical Mirror By Mini Jain
+- **Brand:** Zovi — Bridal & Unisex Atelier
 - **Location:** Naka Madar, Near Jain Mandir, Ajmer, Rajasthan, India
 - **Hours:** 10:00 AM – 8:30 PM (Open all 7 days)
 - **Rating:** 4.4★ across 500+ Google & JustDial reviews
-- **Instagram:** @fusionsaloon16
+- **Instagram:** @zovi.atelier
 
 ## Signature Bridal & Groom Packages (INR)
 - **Mini Jain Signature (Founder Tier):** ₹45,000 (Advance: ₹15,000 · 4.5 Hrs)
@@ -32,10 +32,10 @@ Note: This file follows the proposed `llms.txt` standard to help AI assistants s
 - **100% Team Backup Guarantee:** If an assigned director has an emergency, a Mini Jain-certified director of equal or higher tier steps in at ₹0 extra charge.
 
 ## Key Pages
-- [Home](https://fusion-green.vercel.app/): 3D Magical Mirror, signature tiers, Look Finder, and instant 3-click booking.
+- [Home](https://fusion-green.vercel.app/): Zovi 3D Mirror, signature tiers, Look Finder, and instant 3-click booking.
 - [Bridal & AI Studio](https://fusion-green.vercel.app/bridal): Pre-Bridal Diagnostic Quiz, Real-Time Camera Shade Try-On, and OTP Bride Portal.
 - [Services & Nail Configurator](https://fusion-green.vercel.app/services): Unisex rate card, ₹199 token booking, and Nail Shape/Length/Finish configurator.
-- [Before & After Gallery](https://fusion-green.vercel.app/gallery): Bridal transformations, nail studio showcase, and Mini Jain Academy.
+- [Before & After Gallery](https://fusion-green.vercel.app/gallery): Bridal transformations, nail studio showcase, and Zovi Makeup Academy.
 - [Book Now](https://fusion-green.vercel.app/book): Rolling 12-month Muhurat calendar with Morning and Evening shift availability.
-- [Reviews & Rewards](https://fusion-green.vercel.app/reviews): Verified Ajmer & Jaipur client reviews and FUSION500 referral code.
+- [Reviews & Rewards](https://fusion-green.vercel.app/reviews): Verified Ajmer & Jaipur client reviews and ZOVI500 referral code.
 - [Contact & Directions](https://fusion-green.vercel.app/contact): Naka Madar studio address, hours, and direct WhatsApp desk.

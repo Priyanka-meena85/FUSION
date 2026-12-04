@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #F5F5F7;
-  --color-surface: #FFFFFF;
-  --color-secondary: #111111;
-  --color-highlight: #C59B38;
+  --color-primary: #070709;
+  --color-surface: #121215;
+  --color-secondary: #F5F3EE;
+  --color-highlight: #D9B56F;
 }
 
 html {
@@ -25,31 +25,32 @@ html {
 }
 
 /* =========================================================
-   MAC-INSPIRED 3-COLOR MATTE LUXURY & 3D UTILITIES
-   Primary: #F5F5F7 / #FFFFFF | Secondary: #111111 | Highlight: #C59B38
+   ZOVI MAC-OBSIDIAN 3-COLOR MATTE LUXURY & 3D UTILITIES
+   Primary: #070709 / #121215 | Secondary: #F5F3EE | Highlight: #D9B56F
    ========================================================= */
 
 .surface-white,
 .mac-card {
-  background: #ffffff;
-  border: 1px solid rgba(17, 17, 17, 0.08);
-  box-shadow: 0 12px 36px -16px rgba(17, 17, 17, 0.07), 0 1px 2px rgba(17, 17, 17, 0.03);
+  background: #121215;
+  border: 1px solid rgba(245, 243, 238, 0.1);
+  box-shadow: 0 18px 46px -20px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
 }
 
 .glass-white,
 .mac-glass-light {
-  background: rgba(255, 255, 255, 0.80);
+  background: rgba(18, 18, 21, 0.84);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid rgba(17, 17, 17, 0.08);
+  border: 1px solid rgba(217, 181, 111, 0.25);
+  color: #F5F3EE;
 }
 
 .glass-dark,
 .mac-glass-dark {
-  background: rgba(17, 17, 17, 0.86);
+  background: rgba(7, 7, 9, 0.88);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(217, 181, 111, 0.28);
 }
 
 .perspective-1200 {
@@ -149,7 +150,7 @@ html {
   position: absolute;
   width: 6px;
   height: 6px;
-  background: radial-gradient(circle, #FFFFFF 0%, #C59B38 60%, transparent 75%);
+  background: radial-gradient(circle, #F5F3EE 0%, #D9B56F 60%, transparent 75%);
   border-radius: 9999px;
   pointer-events: none;
   animation: floatSparkle 4.5s ease-in-out infinite;
@@ -164,15 +165,15 @@ html {
 .mirror-sweep {
   position: absolute;
   inset: -40%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), rgba(197, 155, 56, 0.14), transparent);
+  background: linear-gradient(90deg, transparent, rgba(245, 243, 238, 0.3), rgba(217, 181, 111, 0.18), transparent);
   animation: mirrorGlassSweep 5.2s ease-in-out infinite;
   pointer-events: none;
 }
 
 @keyframes goldRingPulse {
-  0% { box-shadow: 0 0 0 0 rgba(197, 155, 56, 0.5); }
-  70% { box-shadow: 0 0 0 9px rgba(197, 155, 56, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(197, 155, 56, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(217, 181, 111, 0.5); }
+  70% { box-shadow: 0 0 0 9px rgba(217, 181, 111, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 181, 111, 0); }
 }
 .gold-ring-pulse {
   animation: goldRingPulse 1.8s infinite;

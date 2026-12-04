@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { HERO_LOOKS } from '../data/salonData';
 import { useLang } from '../context/LangContext';
-import { CssCrown, CssSparkle, CssStar, MirrorLookVisual } from './CssIcons';
+import { CssCrown, CssSparkle, CssStar, MirrorLookVisual, ZoviLogoBackdrop } from './CssIcons';
 import { Ambient3DLuxeCanvas, Carousel3DMirror, Tilt3DCard } from './ThreeDShowcase';
 
 export default function HeroMirror({ onTryLook, onCheckDate }) {
@@ -66,36 +66,30 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-b from-white to-[#F5F5F7] text-[#111111] pt-8 pb-20 sm:pt-12 sm:pb-24 border-b border-[#111111]/8"
+      className="relative overflow-hidden bg-[#070709] text-[#F5F3EE] pt-8 pb-20 sm:pt-12 sm:pb-24 border-b border-white/10"
     >
-      {/* Subtle architectural salon interior backdrop + 3D projected champagne facets */}
-      <img
-        src="/images/salon-interior.jpg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.04]"
-      />
-      <Ambient3DLuxeCanvas variant="light" />
-      <div className="pointer-events-none absolute top-0 right-0 w-[520px] h-[520px] rounded-full bg-[#C59B38]/8 blur-3xl" />
+      {/* Logo-only atmospheric background + 3D projected champagne facets */}
+      <ZoviLogoBackdrop opacityClass="opacity-[0.11]" />
+      <Ambient3DLuxeCanvas variant="dark" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         {/* Left Editorial Column */}
         <div className="lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#C59B38]/40 bg-white shadow-xs text-[#111111] text-[11px] font-semibold tracking-[0.18em] uppercase mb-5">
-            <CssSparkle size={10} className="text-[#C59B38]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#D9B56F]/40 bg-[#121215]/90 shadow-xs text-[#F5F3EE] text-[11px] font-semibold tracking-[0.18em] uppercase mb-5">
+            <CssSparkle size={10} className="text-[#D9B56F]" />
             <span>{t('heroTag')}</span>
           </div>
 
           <h1
             ref={headlineRef}
-            className="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.12] tracking-tight text-[#111111] mb-4"
+            className="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.12] tracking-tight text-[#F5F3EE] mb-4"
           >
             {headlineWords.map((word, idx) => (
               <span
                 key={idx}
                 className={`hero-word inline-block mr-2.5 ${
                   word.toLowerCase().includes('bridal') || word.toLowerCase().includes('glow')
-                    ? 'text-[#C59B38] italic font-semibold pr-1'
+                    ? 'text-[#D9B56F] italic font-semibold pr-1'
                     : ''
                 }`}
               >
@@ -104,7 +98,7 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
             ))}
           </h1>
 
-          <p className="text-sm sm:text-base text-[#111111]/65 max-w-xl leading-relaxed mb-6">
+          <p className="text-sm sm:text-base text-[#F5F3EE]/65 max-w-xl leading-relaxed mb-6">
             {t('heroSub')}
           </p>
 
@@ -119,14 +113,14 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
                   onClick={() => handleSelectLook(idx)}
                   className={`press-bounce px-3 py-2.5 rounded-2xl text-xs font-semibold border text-left transition cursor-pointer flex items-center gap-2 ${
                     selected
-                      ? 'bg-[#111111] text-white border-[#C59B38] shadow-md'
-                      : 'bg-white text-[#111111]/75 border-[#111111]/10 hover:border-[#C59B38]'
+                      ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F] shadow-md'
+                      : 'bg-[#121215]/90 text-[#F5F3EE]/80 border-white/10 hover:border-[#D9B56F]/60'
                   }`}
                 >
                   <img
                     src={look.image}
                     alt=""
-                    className="w-7 h-7 rounded-full object-cover object-top shrink-0 border border-[#C59B38]/50"
+                    className="w-7 h-7 rounded-full object-cover object-top shrink-0 border border-[#D9B56F]/50"
                   />
                   <span className="leading-tight line-clamp-2 text-[11px]">{look.label}</span>
                 </button>
@@ -139,35 +133,35 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
             <button
               type="button"
               onClick={onTryLook}
-              className="btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#111111] border border-[#C59B38]/50 text-white font-semibold text-sm tracking-wide shadow-md cursor-pointer"
+              className="btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#D9B56F] text-[#070709] font-bold text-sm tracking-wide shadow-md cursor-pointer"
             >
               {t('heroCta1')}
             </button>
             <button
               type="button"
               onClick={onCheckDate}
-              className="press-bounce w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border border-[#111111]/15 hover:border-[#111111] text-[#111111] font-semibold text-sm tracking-wide shadow-xs cursor-pointer"
+              className="press-bounce w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#121215] border border-white/20 hover:border-[#D9B56F] text-[#F5F3EE] font-semibold text-sm tracking-wide shadow-xs cursor-pointer"
             >
               {t('heroCta2')}
             </button>
           </div>
 
           {/* Architectural Trust Metrics */}
-          <div className="mt-9 grid grid-cols-3 gap-6 sm:gap-10 w-full max-w-lg border-t border-[#111111]/10 pt-6">
+          <div className="mt-9 grid grid-cols-3 gap-6 sm:gap-10 w-full max-w-lg border-t border-white/10 pt-6">
             <div>
-              <div className="font-display text-2xl sm:text-3xl font-bold text-[#111111]">{bridesCount}+</div>
-              <div className="text-[11px] text-[#111111]/55 uppercase tracking-wider mt-0.5">Brides Styled</div>
+              <div className="font-display text-2xl sm:text-3xl font-bold text-[#F5F3EE]">{bridesCount}+</div>
+              <div className="text-[11px] text-[#F5F3EE]/55 uppercase tracking-wider mt-0.5">Brides Styled</div>
             </div>
-            <div className="border-x border-[#111111]/10 px-3">
-              <div className="font-display text-2xl sm:text-3xl font-bold text-[#111111] inline-flex items-center gap-1.5">
+            <div className="border-x border-white/10 px-3">
+              <div className="font-display text-2xl sm:text-3xl font-bold text-[#F5F3EE] inline-flex items-center gap-1.5">
                 <span>{ratingCount}</span>
-                <CssStar size={14} className="text-[#C59B38]" />
+                <CssStar size={14} className="text-[#D9B56F]" />
               </div>
-              <div className="text-[11px] text-[#111111]/55 uppercase tracking-wider mt-0.5">Google &amp; JD</div>
+              <div className="text-[11px] text-[#F5F3EE]/55 uppercase tracking-wider mt-0.5">Google &amp; JD</div>
             </div>
             <div>
-              <div className="font-display text-2xl sm:text-3xl font-bold text-[#C59B38]">48-Hr</div>
-              <div className="text-[11px] text-[#111111]/55 uppercase tracking-wider mt-0.5">Auto Date Lock</div>
+              <div className="font-display text-2xl sm:text-3xl font-bold text-[#D9B56F]">48-Hr</div>
+              <div className="text-[11px] text-[#F5F3EE]/55 uppercase tracking-wider mt-0.5">Auto Date Lock</div>
             </div>
           </div>
         </div>
@@ -176,12 +170,12 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
         <div className="lg:col-span-6 flex flex-col items-center">
           {/* 3D Mode Switcher + Motion Lookbook Toggle */}
           <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-[#111111]/10 shadow-xs">
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#121215] border border-white/12 shadow-xs">
               <button
                 type="button"
                 onClick={() => setViewMode('mirror')}
                 className={`px-3.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${
-                  viewMode === 'mirror' ? 'bg-[#111111] text-white' : 'text-[#111111]/60 hover:text-[#111111]'
+                  viewMode === 'mirror' ? 'bg-[#D9B56F] text-[#070709]' : 'text-[#F5F3EE]/65 hover:text-[#F5F3EE]'
                 }`}
               >
                 3D Studio Mirror
@@ -190,7 +184,7 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
                 type="button"
                 onClick={() => setViewMode('orbit3d')}
                 className={`px-3.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${
-                  viewMode === 'orbit3d' ? 'bg-[#111111] text-white' : 'text-[#111111]/60 hover:text-[#111111]'
+                  viewMode === 'orbit3d' ? 'bg-[#D9B56F] text-[#070709]' : 'text-[#F5F3EE]/65 hover:text-[#F5F3EE]'
                 }`}
               >
                 3D Orbital Carousel
@@ -200,7 +194,7 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
               type="button"
               onClick={() => setMotionLoop((m) => !m)}
               className={`px-3 py-1.5 rounded-full text-[10px] font-semibold border cursor-pointer transition ${
-                motionLoop ? 'bg-white border-[#C59B38] text-[#111111]' : 'bg-white/60 border-[#111111]/10 text-[#111111]/55'
+                motionLoop ? 'bg-[#121215] border-[#D9B56F] text-[#D9B56F]' : 'bg-[#121215]/60 border-white/12 text-[#F5F3EE]/55'
               }`}
             >
               {motionLoop ? '● Reel Motion ON' : '○ Motion Paused'}
@@ -214,7 +208,7 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
                 activeIndex={activeLookIdx}
                 onSelect={handleSelectLook}
               />
-              <p className="text-center text-[11px] text-[#111111]/55 mt-1">
+              <p className="text-center text-[11px] text-[#F5F3EE]/55 mt-1">
                 Drag horizontally or tap any card to orbit in 3D space
               </p>
             </div>
@@ -223,28 +217,28 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
               {/* Subtle orbital champagne wireframe ring behind the 3D mirror */}
               <div
                 aria-hidden="true"
-                className="orbit-slow pointer-events-none absolute w-[340px] sm:w-[390px] h-[340px] sm:h-[390px] rounded-full border border-dashed border-[#C59B38]/35"
+                className="orbit-slow pointer-events-none absolute w-[340px] sm:w-[390px] h-[340px] sm:h-[390px] rounded-full border border-dashed border-[#D9B56F]/35"
               />
 
               <Tilt3DCard maxTilt={11} scale={1.02} className="rounded-t-[170px] rounded-b-3xl">
-                <div className="relative p-2 sm:p-2.5 rounded-t-[170px] rounded-b-3xl bg-[#111111] border border-[#C59B38]/65 shadow-[0_32px_70px_-18px_rgba(17,17,17,0.32)]">
+                <div className="relative p-2 sm:p-2.5 rounded-t-[170px] rounded-b-3xl bg-[#121215] border border-[#D9B56F]/65 shadow-[0_32px_70px_-18px_rgba(0,0,0,0.8)]">
                   {/* Minimal Crest Crown */}
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-10 h-7 rounded-t-full bg-white border border-[#C59B38] flex items-center justify-center shadow-sm depth-36">
-                    <CssCrown className="text-[#C59B38]" />
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-10 h-7 rounded-t-full bg-[#070709] border border-[#D9B56F] flex items-center justify-center shadow-sm depth-36">
+                    <CssCrown className="text-[#D9B56F]" />
                   </div>
 
                   {/* Floating 3D Specular Glass Chip */}
                   <div className="hidden sm:flex float-3d absolute -right-12 top-16 z-30 glass-white rounded-2xl px-3.5 py-2 shadow-lg items-center gap-2.5 depth-36">
-                    <span className="w-2 h-2 rounded-full bg-[#C59B38]" />
+                    <span className="w-2 h-2 rounded-full bg-[#D9B56F]" />
                     <div className="text-left">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#111111]">
-                        Real Studio Shot
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#F5F3EE]">
+                        Zovi Studio Look
                       </div>
-                      <div className="text-[10px] text-[#111111]/55">{activeLook.artist.split(' (')[0]}</div>
+                      <div className="text-[10px] text-[#F5F3EE]/60">{activeLook.artist.split(' (')[0]}</div>
                     </div>
                   </div>
 
-                  <div className="p-1 rounded-t-[160px] rounded-b-[22px] bg-white">
+                  <div className="p-1 rounded-t-[160px] rounded-b-[22px] bg-[#070709]">
                     <div className="relative w-[270px] sm:w-[320px] h-[360px] sm:h-[410px] rounded-t-[152px] rounded-b-[18px] overflow-hidden">
                       <div
                         ref={mirrorContentRef}
@@ -258,21 +252,21 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
                       <div className="absolute bottom-3 inset-x-3 rounded-2xl glass-dark px-4 py-3 text-left z-20 depth-20">
                         <div className="flex items-center justify-between gap-2">
                           <div>
-                            <p className="text-[10px] uppercase tracking-[0.18em] text-[#C59B38]">
+                            <p className="text-[10px] uppercase tracking-[0.18em] text-[#D9B56F]">
                               {activeLook.packageName}
                             </p>
-                            <p className="font-display text-sm sm:text-base font-semibold text-white">
+                            <p className="font-display text-sm sm:text-base font-semibold text-[#F5F3EE]">
                               {activeLook.label}
                             </p>
                           </div>
                           <div className="text-right">
-                            <span className="text-[10px] text-white/60 block">Starting</span>
-                            <span className="font-display text-base sm:text-lg font-bold text-[#C59B38]">
+                            <span className="text-[10px] text-[#F5F3EE]/60 block">Starting</span>
+                            <span className="font-display text-base sm:text-lg font-bold text-[#D9B56F]">
                               ₹{activeLook.price.toLocaleString('en-IN')}
                             </span>
                           </div>
                         </div>
-                        <p className="text-[11px] text-white/80 mt-1 line-clamp-1">{activeLook.tagline}</p>
+                        <p className="text-[11px] text-[#F5F3EE]/80 mt-1 line-clamp-1">{activeLook.tagline}</p>
                       </div>
                     </div>
                   </div>

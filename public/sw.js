@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'fusion-pwa-v1';
+const CACHE_VERSION = 'zovi-pwa-v1';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -6,8 +6,8 @@ const APP_SHELL = [
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon.png',
+  '/images/zovi-logo.jpg',
   '/images/bride-red.jpg',
-  '/images/salon-interior.jpg',
 ];
 
 self.addEventListener('install', (event) => {

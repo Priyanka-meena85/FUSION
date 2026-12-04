@@ -10,26 +10,26 @@ export function openBridalReceiptPrint(confirmation, shift = 'Morning') {
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>FUSION Receipt - ${safe(confirmation.receiptCode)}</title>
+  <title>ZOVI Receipt - ${safe(confirmation.receiptCode)}</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, Georgia, serif; background: #F5F5F7; color: #111111; margin: 0; padding: 32px; }
-    .card { max-width: 640px; margin: 0 auto; background: #ffffff; border: 1.5px solid #C59B38; border-radius: 20px; padding: 32px; }
-    .brand { text-align: center; border-bottom: 1px solid #E5E5EA; padding-bottom: 18px; margin-bottom: 20px; }
-    .brand h1 { margin: 0; letter-spacing: 6px; font-size: 26px; }
-    .brand p { margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #C59B38; font-weight: 700; }
+    body { font-family: -apple-system, BlinkMacSystemFont, Georgia, serif; background: #070709; color: #F5F3EE; margin: 0; padding: 32px; }
+    .card { max-width: 640px; margin: 0 auto; background: #121215; border: 1.5px solid #D9B56F; border-radius: 20px; padding: 32px; }
+    .brand { text-align: center; border-bottom: 1px solid rgba(245,243,238,0.12); padding-bottom: 18px; margin-bottom: 20px; }
+    .brand h1 { margin: 0; letter-spacing: 6px; font-size: 26px; color: #F5F3EE; }
+    .brand p { margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #D9B56F; font-weight: 700; }
     table { width: 100%; border-collapse: collapse; font-family: -apple-system, sans-serif; font-size: 13px; }
-    td { padding: 10px 4px; border-bottom: 1px solid #F5F5F7; }
-    td.label { color: #666; }
-    td.val { text-align: right; font-weight: 600; }
-    .total { font-size: 16px; color: #111111; font-weight: 700; }
-    .foot { margin-top: 20px; font-family: sans-serif; font-size: 11px; color: #555; line-height: 1.6; }
+    td { padding: 10px 4px; border-bottom: 1px solid rgba(245,243,238,0.08); }
+    td.label { color: rgba(245,243,238,0.62); }
+    td.val { text-align: right; font-weight: 600; color: #F5F3EE; }
+    .total { font-size: 16px; color: #D9B56F; font-weight: 700; }
+    .foot { margin-top: 20px; font-family: sans-serif; font-size: 11px; color: rgba(245,243,238,0.68); line-height: 1.6; }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="brand">
-      <h1>FUSION</h1>
-      <p>The Magical Mirror By Mini Jain · Official Booking Receipt</p>
+      <h1>ZOVI</h1>
+      <p>Bridal &amp; Unisex Atelier · Official Booking Receipt</p>
     </div>
     <table>
       <tr><td class="label">Receipt ID</td><td class="val">${safe(confirmation.receiptCode)}</td></tr>

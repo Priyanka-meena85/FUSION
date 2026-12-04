@@ -36,7 +36,7 @@ const INITIAL_ASSIGNMENTS = [
     bride: 'Meera Jain',
     date: '2026-02-05',
     shift: 'Evening (4:00 PM Reporting)',
-    city: 'Ajmer · Fusion White Atelier',
+    city: 'Ajmer · Zovi Obsidian Atelier',
     packageName: 'Pastel Engagement',
     prep: 'Blush Pastel Gown · Polki Drop · Dewy Glass Skin',
     patchSigned: true,
@@ -99,22 +99,22 @@ export default function StaffPage() {
 
   if (!unlocked) {
     return (
-      <div className="min-h-[80vh] bg-[#F5F5F7] flex items-center justify-center px-4 py-14">
+      <div className="min-h-[80vh] bg-[#070709] flex items-center justify-center px-4 py-14">
         <form
           onSubmit={handleStaffLogin}
-          className="w-full max-w-md rounded-3xl bg-white border border-[#111111]/10 p-7 text-center shadow-xl space-y-4"
+          className="w-full max-w-md rounded-3xl bg-[#121215] border border-[#D9B56F]/40 p-7 text-center shadow-2xl space-y-4"
         >
-          <div className="w-12 h-12 mx-auto rounded-full bg-[#111111] text-[#C59B38] flex items-center justify-center">
+          <div className="w-12 h-12 mx-auto rounded-full bg-[#070709] border border-[#D9B56F] text-[#D9B56F] flex items-center justify-center">
             <CssCrown />
           </div>
           <div>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-[#C59B38] font-bold">
-              Fusion Artist &amp; Squad Portal
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#D9B56F] font-bold">
+              Zovi Bridal &amp; Unisex Squad
             </span>
-            <h1 className="font-display text-2xl font-bold text-[#111111] mt-1">
+            <h1 className="font-display text-2xl font-bold text-[#F5F3EE] mt-1">
               Staff Morning Dispatch View
             </h1>
-            <p className="text-xs text-[#111111]/60 mt-1">
+            <p className="text-xs text-[#F5F3EE]/60 mt-1">
               View your assigned brides, saved outfit/jewellery prep notes &amp; update live arrival status.
             </p>
           </div>
@@ -124,24 +124,24 @@ export default function StaffPage() {
             value={pin}
             onChange={(e) => setPin(e.target.value)}
             placeholder="Staff PIN (1010)"
-            className="w-full text-center font-mono tracking-[0.3em] px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-[#111111]/15 text-sm"
+            className="w-full text-center font-mono tracking-[0.3em] px-4 py-3 rounded-2xl bg-[#070709] border border-white/15 text-[#D9B56F] text-sm focus:outline-none focus:border-[#D9B56F]"
           />
-          {err && <p className="text-xs text-[#C59B38] font-semibold">{err}</p>}
+          {err && <p className="text-xs text-[#D9B56F] font-semibold">{err}</p>}
           <button
             type="submit"
-            className="btn-shimmer w-full py-3 rounded-full bg-[#111111] text-white text-xs font-bold cursor-pointer"
+            className="btn-shimmer w-full py-3 rounded-full bg-[#D9B56F] text-[#070709] text-xs font-bold cursor-pointer"
           >
             Sign In to Staff Dispatch
           </button>
           <button
             type="button"
             onClick={() => setUnlocked(true)}
-            className="press-bounce w-full py-2.5 rounded-full bg-[#F5F5F7] border border-[#C59B38]/50 text-[#111111] text-xs font-semibold cursor-pointer"
+            className="press-bounce w-full py-2.5 rounded-full bg-[#070709] border border-[#D9B56F]/50 text-[#F5F3EE] text-xs font-semibold cursor-pointer"
           >
             Open Demo Staff View (PIN: 1010)
           </button>
-          <div className="text-[11px] text-[#111111]/55 pt-2">
-            <Link to="/admin" className="text-[#111111] font-semibold underline decoration-[#C59B38]">
+          <div className="text-[11px] text-[#F5F3EE]/55 pt-2">
+            <Link to="/admin" className="text-[#F5F3EE] font-semibold underline decoration-[#D9B56F]">
               Switch to Owner Admin CRM &rarr;
             </Link>
           </div>
@@ -153,10 +153,10 @@ export default function StaffPage() {
   const visible = assignments.filter((a) => a.artist === activeArtist);
 
   return (
-    <div className="bg-[#F5F5F7] min-h-[80vh]">
+    <div className="bg-[#070709] text-[#F5F3EE] min-h-[80vh]">
       <PageHero
         eyebrow="Staff Morning Dispatch"
-        title="Artist Schedule &"
+        title="Zovi Squad Schedule &"
         accentWord="Prep Notes"
         subtitle="Check your assigned wedding mornings, outfit & jewellery specs, and update live arrival ETA for your brides."
         image="/images/artist-riya.jpg"
@@ -173,8 +173,8 @@ export default function StaffPage() {
                 onClick={() => setActiveArtist(name)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold border cursor-pointer transition ${
                   activeArtist === name
-                    ? 'bg-[#111111] text-[#C59B38] border-[#111111]'
-                    : 'bg-white text-[#111111]/75 border-[#111111]/10 hover:border-[#C59B38]'
+                    ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]'
+                    : 'bg-[#121215] text-[#F5F3EE]/80 border-white/15 hover:border-[#D9B56F]'
                 }`}
               >
                 {name}
@@ -184,7 +184,7 @@ export default function StaffPage() {
           <button
             type="button"
             onClick={() => setUnlocked(false)}
-            className="text-xs font-semibold text-[#111111]/55 underline cursor-pointer"
+            className="text-xs font-semibold text-[#F5F3EE]/60 hover:text-[#F5F3EE] underline cursor-pointer"
           >
             Lock Staff View
           </button>
@@ -194,37 +194,37 @@ export default function StaffPage() {
           {visible.map((item) => (
             <div
               key={item.id}
-              className="rounded-3xl bg-white border border-[#111111]/10 p-6 shadow-xs flex flex-col justify-between gap-4"
+              className="rounded-3xl bg-[#121215] border border-white/10 p-6 shadow-xs flex flex-col justify-between gap-4"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[#111111] border border-[#C59B38]/40">
+                  <span className="text-[10px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-[#070709] text-[#D9B56F] border border-[#D9B56F]/40">
                     {item.packageName}
                   </span>
-                  <span className="text-xs font-mono font-bold text-[#111111]">{item.date}</span>
+                  <span className="text-xs font-mono font-bold text-[#F5F3EE]">{item.date}</span>
                 </div>
-                <h3 className="font-display text-xl font-bold text-[#111111]">{item.bride}</h3>
-                <div className="text-xs text-[#111111]/60 flex flex-wrap gap-3">
+                <h3 className="font-display text-xl font-bold text-[#F5F3EE]">{item.bride}</h3>
+                <div className="text-xs text-[#F5F3EE]/65 flex flex-wrap gap-3">
                   <span className="inline-flex items-center gap-1"><CssClock /> {item.shift}</span>
                   <span className="inline-flex items-center gap-1"><CssPin /> {item.city}</span>
                 </div>
-                <div className="rounded-2xl bg-[#F5F5F7] border border-[#111111]/10 p-3 text-xs text-[#111111]/75">
-                  <strong className="text-[#111111]">Prep Specs:</strong> {item.prep}
+                <div className="rounded-2xl bg-[#070709] border border-white/10 p-3 text-xs text-[#F5F3EE]/80">
+                  <strong className="text-[#F5F3EE]">Prep Specs:</strong> {item.prep}
                 </div>
-                <div className="text-[11px] text-[#C59B38] font-semibold inline-flex items-center gap-1.5">
+                <div className="text-[11px] text-[#D9B56F] font-semibold inline-flex items-center gap-1.5">
                   <CssCheck /> Digital Skin-Patch Consent Signed
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#111111]/8 flex items-center justify-between gap-3">
+              <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
                 <div className="text-xs">
-                  <span className="text-[#111111]/45 block text-[10px] uppercase">Live ETA Status</span>
-                  <strong className="text-[#C59B38]">{item.dispatchStatus}</strong>
+                  <span className="text-[#F5F3EE]/45 block text-[10px] uppercase">Live ETA Status</span>
+                  <strong className="text-[#D9B56F]">{item.dispatchStatus}</strong>
                 </div>
                 <button
                   type="button"
                   onClick={() => cycleDispatch(item.id)}
-                  className="btn-shimmer px-4 py-2 rounded-full bg-[#111111] hover:bg-[#111111]/90 border border-[#C59B38]/40 text-white text-xs font-semibold cursor-pointer transition-colors"
+                  className="btn-shimmer px-4 py-2 rounded-full bg-[#F5F3EE] hover:bg-[#D9B56F] border border-[#D9B56F]/40 text-[#070709] text-xs font-bold cursor-pointer transition-colors"
                 >
                   Update Dispatch Status
                 </button>

@@ -111,16 +111,16 @@ export default function ServicesCalculator({ onTokenBooked }) {
   };
 
   return (
-    <section id="services" className="reveal-section py-16 sm:py-20 px-4 bg-white">
+    <section id="services" className="reveal-section py-16 sm:py-20 px-4 bg-[#070709] text-[#F5F3EE]">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-9">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111] bg-[#F5F5F7] px-4 py-1.5 rounded-full border border-[#C59B38]/40">
-            <CssSparkle size={10} className="text-[#C59B38]" /> Transparent Ajmer Rate Card
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D9B56F] bg-[#121215] px-4 py-1.5 rounded-full border border-[#D9B56F]/40">
+            <CssSparkle size={10} className="text-[#D9B56F]" /> Transparent Zovi Rate Card
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#F5F3EE] mt-3">
             Services + Live Price Calculator
           </h2>
-          <p className="text-sm text-[#111111]/60 mt-1.5">
+          <p className="text-sm text-[#F5F3EE]/60 mt-1.5">
             Select your services for instant transparent pricing. Lock your salon slot with a ₹199 token.
           </p>
         </div>
@@ -134,8 +134,8 @@ export default function ServicesCalculator({ onTokenBooked }) {
               onClick={() => setActiveTab(tab)}
               className={`press-bounce px-5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer ${
                 activeTab === tab
-                  ? 'bg-[#111111] text-white border-[#C59B38] shadow-sm'
-                  : 'bg-[#F5F5F7] text-[#111111]/75 border-[#111111]/10 hover:border-[#C59B38]'
+                  ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F] shadow-sm'
+                  : 'bg-[#121215] text-[#F5F3EE]/75 border-white/10 hover:border-[#D9B56F]'
               }`}
             >
               {tab}
@@ -154,26 +154,26 @@ export default function ServicesCalculator({ onTokenBooked }) {
                   onClick={() => toggleService(service.id)}
                   className={`press-bounce cursor-pointer rounded-2xl p-4 border transition flex items-center justify-between ${
                     checked
-                      ? 'bg-[#F5F5F7] border-[#C59B38] shadow-[0_12px_28px_-14px_rgba(197,155,56,0.28)] -translate-y-0.5'
-                      : 'bg-white border-[#111111]/10 hover:border-[#C59B38]/60'
+                      ? 'bg-[#121215] border-[#D9B56F] shadow-[0_12px_28px_-14px_rgba(217,181,111,0.28)] -translate-y-0.5'
+                      : 'bg-[#121215] border-white/10 hover:border-[#D9B56F]/60'
                   }`}
                 >
                   <div className="flex items-center gap-3.5">
                     <div
                       className={`w-6 h-6 rounded-lg border flex items-center justify-center transition ${
                         checked
-                          ? 'bg-[#111111] border-[#111111] text-[#C59B38]'
-                          : 'border-[#111111]/25'
+                          ? 'bg-[#D9B56F] border-[#D9B56F] text-[#070709]'
+                          : 'border-white/25'
                       }`}
                     >
                       {checked && <CssCheck />}
                     </div>
                     <div>
-                      <div className="font-semibold text-sm text-[#111111]">{service.name}</div>
-                      <div className="text-[11px] text-[#111111]/55">Duration: {service.duration}</div>
+                      <div className="font-semibold text-sm text-[#F5F3EE]">{service.name}</div>
+                      <div className="text-[11px] text-[#F5F3EE]/55">Duration: {service.duration}</div>
                     </div>
                   </div>
-                  <div className="font-display text-lg font-bold text-[#111111]">
+                  <div className="font-display text-lg font-bold text-[#D9B56F]">
                     ₹{service.price.toLocaleString('en-IN')}
                   </div>
                 </div>
@@ -182,28 +182,28 @@ export default function ServicesCalculator({ onTokenBooked }) {
           </div>
 
           {/* Live Total Card */}
-          <div className="md:col-span-5 bg-[#111111] text-white rounded-3xl p-6 border border-[#C59B38]/40 shadow-xl">
-            <div className="text-[11px] uppercase tracking-widest text-[#C59B38]">
+          <div className="md:col-span-5 bg-[#121215] text-[#F5F3EE] rounded-3xl p-6 border border-[#D9B56F]/40 shadow-xl">
+            <div className="text-[11px] uppercase tracking-widest text-[#D9B56F]">
               Selected Services ({selectedIds.length})
             </div>
-            <div className="mt-3 max-h-36 overflow-y-auto space-y-1.5 text-xs text-white/80">
+            <div className="mt-3 max-h-36 overflow-y-auto space-y-1.5 text-xs text-[#F5F3EE]/80">
               {selectedIds.length === 0 ? (
-                <p className="text-white/50">Tap any service on the left to calculate.</p>
+                <p className="text-[#F5F3EE]/50">Tap any service on the left to calculate.</p>
               ) : (
                 allServices
                   .filter((s) => selectedIds.includes(s.id))
                   .map((s) => (
                     <div key={s.id} className="flex justify-between">
                       <span>{s.name}</span>
-                      <span className="text-[#C59B38]">₹{s.price}</span>
+                      <span className="text-[#D9B56F]">₹{s.price}</span>
                     </div>
                   ))
               )}
             </div>
 
             <div className="mt-5 pt-4 border-t border-white/15 flex items-baseline justify-between">
-              <span className="text-xs uppercase tracking-wider text-white/75">Estimated Total</span>
-              <span className="font-display text-3xl font-bold text-[#C59B38]">
+              <span className="text-xs uppercase tracking-wider text-[#F5F3EE]/75">Estimated Total</span>
+              <span className="font-display text-3xl font-bold text-[#D9B56F]">
                 ₹{displayTotal.toLocaleString('en-IN')}
               </span>
             </div>
@@ -212,21 +212,21 @@ export default function ServicesCalculator({ onTokenBooked }) {
               type="button"
               disabled={selectedIds.length === 0}
               onClick={handleLockToken}
-              className="btn-shimmer mt-5 w-full py-3.5 rounded-full bg-[#C59B38] text-[#111111] font-bold text-xs tracking-wide cursor-pointer disabled:opacity-50"
+              className="btn-shimmer mt-5 w-full py-3.5 rounded-full bg-[#D9B56F] text-[#070709] font-bold text-xs tracking-wide cursor-pointer disabled:opacity-50"
             >
               {tokenReceipt ? 'Slot Locked!' : 'Lock Slot With ₹199 Token'}
             </button>
 
             {tokenError && (
-              <p className="mt-3 text-xs text-[#C59B38] bg-white/10 border border-[#C59B38]/40 rounded-xl p-2.5">
+              <p className="mt-3 text-xs text-[#D9B56F] bg-[#070709] border border-[#D9B56F]/40 rounded-xl p-2.5">
                 {tokenError}
               </p>
             )}
 
             {tokenReceipt && (
-              <div className="mt-3 rounded-xl bg-white/10 border border-[#C59B38]/50 p-3 text-xs text-[#C59B38] flex items-center justify-between">
+              <div className="mt-3 rounded-xl bg-[#070709] border border-[#D9B56F]/50 p-3 text-xs text-[#D9B56F] flex items-center justify-between">
                 <span>Slot Locked! Token Receipt:</span>
-                <span className="font-mono font-bold text-white">{tokenReceipt}</span>
+                <span className="font-mono font-bold text-[#F5F3EE]">{tokenReceipt}</span>
               </div>
             )}
           </div>

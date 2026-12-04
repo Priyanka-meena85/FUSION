@@ -53,36 +53,50 @@ export function CssCopy({ className = '' }) {
 }
 
 /**
- * Luxury Metallic Champagne-Gold Circular Brand Crest
+ * Zovi Official Brand Logo (User-provided emblem on seamless obsidian ground)
  */
-export function FusionLogoMark({ size = 44 }) {
+export function ZoviLogoMark({ size = 44, variant = 'badge' }) {
+  if (variant === 'wide') {
+    return (
+      <div className="inline-flex items-center justify-center rounded-2xl bg-[#050507] border border-[#D9B56F]/35 px-2.5 py-1 shadow-[0_6px_20px_rgba(0,0,0,0.45)] overflow-hidden shrink-0">
+        <img
+          src="/images/zovi-logo.jpg"
+          alt="Zovi — Bridal & Unisex Atelier"
+          style={{ height: size, width: 'auto' }}
+          className="object-contain select-none"
+        />
+      </div>
+    );
+  }
+
   return (
     <div
-      className="relative rounded-full bg-[#111111] border border-[#C59B38]/75 p-0.5 flex items-center justify-center shadow-[0_4px_14px_rgba(17,17,17,0.16)] shrink-0 overflow-hidden"
+      className="relative rounded-full bg-[#050507] border border-[#D9B56F]/65 p-0.5 flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.45)] shrink-0 overflow-hidden"
       style={{ width: size, height: size }}
     >
-      <div className="w-full h-full rounded-full border border-[#C59B38]/30 bg-[#111111] flex items-center justify-center relative">
-        <svg
-          viewBox="0 0 40 40"
-          className="w-[74%] h-[74%]"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M11 32V16C11 10.477 15.029 6 20 6C24.971 6 29 10.477 29 16V32"
-            stroke="#C59B38"
-            strokeWidth="1.4"
-            strokeOpacity="0.55"
-          />
-          <path
-            d="M16 12H25.5M16 12V28M16 19.5H23.5"
-            stroke="#C59B38"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
+      <img
+        src="/images/zovi-logo.jpg"
+        alt="Zovi — Bridal & Unisex Atelier"
+        className="w-full h-full object-cover scale-125 rounded-full select-none"
+      />
+    </div>
+  );
+}
+
+export const FusionLogoMark = ZoviLogoMark;
+
+/**
+ * Logo-only atmospheric background motif (no unrelated venue photos).
+ */
+export function ZoviLogoBackdrop({ opacityClass = 'opacity-[0.09]' }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-[#070709]">
+      <img
+        src="/images/zovi-logo.jpg"
+        alt=""
+        className={`w-full h-full object-contain object-center mix-blend-lighten select-none ${opacityClass}`}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#070709]/60 via-transparent to-[#070709]/90" />
     </div>
   );
 }
@@ -110,10 +124,10 @@ export function MirrorLookVisual({
   const imgSrc = customImageSrc || VARIANT_IMAGES[variant] || '/images/bride-red.jpg';
 
   const paletteMap = {
-    'red-bride': { tag: 'CRIMSON BRIDAL', accent: 'rgba(197, 155, 56, 0.2)' },
-    'pastel-bride': { tag: 'PASTEL COUTURE', accent: 'rgba(197, 155, 56, 0.16)' },
-    engagement: { tag: 'SHIMMER GLAM', accent: 'rgba(197, 155, 56, 0.22)' },
-    groom: { tag: 'ROYAL GROOM', accent: 'rgba(17, 17, 17, 0.18)' },
+    'red-bride': { tag: 'CRIMSON BRIDAL', accent: 'rgba(217, 181, 111, 0.2)' },
+    'pastel-bride': { tag: 'PASTEL COUTURE', accent: 'rgba(217, 181, 111, 0.16)' },
+    engagement: { tag: 'SHIMMER GLAM', accent: 'rgba(217, 181, 111, 0.22)' },
+    groom: { tag: 'ROYAL GROOM', accent: 'rgba(7, 7, 9, 0.22)' },
   };
 
   const p = paletteMap[variant] || paletteMap['red-bride'];
@@ -125,13 +139,13 @@ export function MirrorLookVisual({
 
   const jewelleryTint =
     jewellery === 'Polki'
-      ? 'radial-gradient(circle at 50% 22%, rgba(255,255,255,0.2), transparent 65%)'
+      ? 'radial-gradient(circle at 50% 22%, rgba(245,243,238,0.2), transparent 65%)'
       : jewellery === 'Gold'
-      ? 'radial-gradient(circle at 50% 22%, rgba(197,155,56,0.22), transparent 65%)'
-      : 'radial-gradient(circle at 50% 22%, rgba(197,155,56,0.14), transparent 65%)';
+      ? 'radial-gradient(circle at 50% 22%, rgba(217,181,111,0.24), transparent 65%)'
+      : 'radial-gradient(circle at 50% 22%, rgba(217,181,111,0.14), transparent 65%)';
 
   return (
-    <div className={`relative w-full h-full overflow-hidden bg-[#111111] ${className}`}>
+    <div className={`relative w-full h-full overflow-hidden bg-[#070709] ${className}`}>
       <img
         src={imgSrc}
         alt={`${p.tag} ${makeup}`}
@@ -152,9 +166,9 @@ export function MirrorLookVisual({
 
       {showBadge && (
         <div className="absolute top-4 inset-x-3 flex justify-center z-20 pointer-events-none">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/88 backdrop-blur-md border border-[#C59B38]/40 text-[9px] tracking-[0.18em] uppercase text-[#111111] font-semibold shadow-sm">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#070709]/85 backdrop-blur-md border border-[#D9B56F]/45 text-[9px] tracking-[0.18em] uppercase text-[#F5F3EE] font-semibold shadow-sm">
             <span>{p.tag}</span>
-            <span className="text-[#C59B38]">·</span>
+            <span className="text-[#D9B56F]">·</span>
             <span>{makeup}</span>
           </div>
         </div>
@@ -163,10 +177,10 @@ export function MirrorLookVisual({
       {/* Sparkle burst on jewellery change */}
       {sparkleBurstKey > 0 && (
         <div key={sparkleBurstKey} className="absolute inset-0 pointer-events-none flex items-center justify-center z-20">
-          <span className="css-sparkle text-[#C59B38] sparkle-burst absolute top-16 left-12" style={{ width: 18, height: 18 }} />
-          <span className="css-sparkle text-white sparkle-burst absolute top-24 right-12" style={{ width: 14, height: 14 }} />
-          <span className="css-sparkle text-[#C59B38] sparkle-burst absolute bottom-28 left-14" style={{ width: 16, height: 16 }} />
-          <span className="css-sparkle text-white sparkle-burst absolute bottom-24 right-14" style={{ width: 20, height: 20 }} />
+          <span className="css-sparkle text-[#D9B56F] sparkle-burst absolute top-16 left-12" style={{ width: 18, height: 18 }} />
+          <span className="css-sparkle text-[#F5F3EE] sparkle-burst absolute top-24 right-12" style={{ width: 14, height: 14 }} />
+          <span className="css-sparkle text-[#D9B56F] sparkle-burst absolute bottom-28 left-14" style={{ width: 16, height: 16 }} />
+          <span className="css-sparkle text-[#F5F3EE] sparkle-burst absolute bottom-24 right-14" style={{ width: 20, height: 20 }} />
         </div>
       )}
 

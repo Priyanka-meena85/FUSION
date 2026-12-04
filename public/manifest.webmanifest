@@ -1,13 +1,13 @@
 {
-  "name": "FUSION — The Magical Mirror By Mini Jain",
-  "short_name": "FUSION Salon",
-  "description": "Ajmer's luxury 3D bridal mirror, live camera shade try-on, nail configurator & 3-click wedding booking web app.",
+  "name": "Zovi — Bridal & Unisex Atelier",
+  "short_name": "Zovi Atelier",
+  "description": "Ajmer's luxury Zovi 3D bridal mirror, live camera shade try-on, nail configurator & 3-click wedding booking web app.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#F5F5F7",
-  "theme_color": "#111111",
+  "background_color": "#070709",
+  "theme_color": "#070709",
   "categories": ["beauty", "lifestyle", "shopping"],
   "icons": [
     {

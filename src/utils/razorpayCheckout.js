@@ -51,14 +51,14 @@ export async function openRazorpayCheckout({ payment, description, prefill }) {
       key: payment.keyId,
       amount: payment.amount,
       currency: payment.currency || 'INR',
-      name: 'FUSION — The Magical Mirror',
+      name: 'Zovi — Bridal & Unisex Atelier',
       description,
       order_id: payment.orderId,
       prefill: {
         name: prefill?.name || '',
         contact: prefill?.contact || '',
       },
-      theme: { color: '#111111' },
+      theme: { color: '#070709' },
       handler(response) {
         resolve({
           razorpay_payment_id: response.razorpay_payment_id,

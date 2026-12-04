@@ -52,17 +52,17 @@ export default function App() {
       <BrowserRouter>
         <SeoManager />
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col bg-[#F5F5F7] text-[#111111] relative overflow-x-clip">
+        <div className="min-h-screen flex flex-col bg-[#070709] text-[#F5F3EE] relative overflow-x-clip">
           {curtainVisible && (
             <div className="fixed inset-0 z-50 pointer-events-none flex overflow-hidden">
-              <div className="curtain-left w-1/2 h-full bg-[#F5F5F7] border-r border-[#111111]/10 flex items-center justify-end pr-4 shadow-[12px_0_40px_rgba(17,17,17,0.06)]">
-                <span className="font-display text-xl sm:text-3xl font-bold text-[#111111] tracking-[0.28em]">
-                  FUSION
+              <div className="curtain-left w-1/2 h-full bg-[#070709] border-r border-[#D9B56F]/25 flex items-center justify-end pr-4 shadow-[12px_0_40px_rgba(0,0,0,0.65)]">
+                <span className="font-display text-2xl sm:text-4xl font-bold text-[#D9B56F] tracking-[0.28em]">
+                  ZOVI
                 </span>
               </div>
-              <div className="curtain-right w-1/2 h-full bg-[#F5F5F7] border-l border-[#111111]/10 flex items-center justify-start pl-4 shadow-[-12px_0_40px_rgba(17,17,17,0.06)]">
-                <span className="font-display text-xs sm:text-base text-[#111111] tracking-[0.3em] uppercase inline-flex items-center gap-2 font-semibold">
-                  <CssCrown className="text-[#C59B38]" /> ATELIER
+              <div className="curtain-right w-1/2 h-full bg-[#070709] border-l border-[#D9B56F]/25 flex items-center justify-start pl-4 shadow-[-12px_0_40px_rgba(0,0,0,0.65)]">
+                <span className="font-display text-xs sm:text-base text-[#F5F3EE] tracking-[0.3em] uppercase inline-flex items-center gap-2 font-semibold">
+                  <CssCrown className="text-[#D9B56F]" /> ATELIER
                 </span>
               </div>
             </div>
@@ -73,8 +73,8 @@ export default function App() {
           <main className="flex-1">
             <Suspense
               fallback={
-                <div className="min-h-[60vh] flex items-center justify-center text-xs uppercase tracking-[0.2em] text-[#111111]/55">
-                  Loading Fusion Atelier...
+                <div className="min-h-[60vh] flex items-center justify-center text-xs uppercase tracking-[0.2em] text-[#F5F3EE]/60">
+                  Loading Zovi Atelier...
                 </div>
               }
             >
