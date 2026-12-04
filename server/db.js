@@ -1,7 +1,16 @@
 const { DatabaseSync } = require('node:sqlite');
+const fs = require('node:fs');
 const path = require('node:path');
 
-const dbPath = path.join(__dirname, 'fusion_salon.sqlite');
+const bundledDbPath = path.join(__dirname, 'fusion_salon.sqlite');
+let dbPath = bundledDbPath;
+if (process.env.VERCEL && process.env.DB_DRIVER !== 'prisma') {
+  const tmpDbPath = path.join('/tmp', 'fusion_salon.sqlite');
+  if (!fs.existsSync(tmpDbPath) && fs.existsSync(bundledDbPath)) {
+    fs.copyFileSync(bundledDbPath, tmpDbPath);
+  }
+  dbPath = tmpDbPath;
+}
 const db = new DatabaseSync(dbPath);
 
 db.exec(`
@@ -145,6 +154,11 @@ db.exec(`
     message TEXT NOT NULL,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   );
+
+  CREATE TABLE IF NOT EXISTS revoked_tokens (
+    jti TEXT PRIMARY KEY,
+    expires_at INTEGER NOT NULL
+  );
 `);
 
 // Safe migrations for existing DB files
@@ -160,6 +174,9 @@ if (!bookingCols.includes('upsells')) {
 }
 if (!bookingCols.includes('idempotency_key')) {
   db.exec(`ALTER TABLE bookings ADD COLUMN idempotency_key TEXT`);
+}
+if (!bookingCols.includes('shift')) {
+  db.exec(`ALTER TABLE bookings ADD COLUMN shift TEXT NOT NULL DEFAULT 'Morning'`);
 }
 
 const paymentCols = db.prepare(`PRAGMA table_info(payments)`).all().map((c) => c.name);

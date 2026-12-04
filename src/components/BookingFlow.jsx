@@ -3,6 +3,7 @@ import { FALLBACK_ARTISTS, PACKAGES, buildFallbackMonthDates } from '../data/sal
 import { useLang } from '../context/LangContext';
 import { trackEvent } from '../utils/analytics';
 import { safeJsonFetch } from '../utils/api';
+import { openBridalReceiptPrint } from '../utils/printReceipt';
 import { openRazorpayCheckout } from '../utils/razorpayCheckout';
 import { CssCalendar, CssCheck, CssClock, CssLock, CssSparkle } from './CssIcons';
 
@@ -189,6 +190,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
           lehenga_colour: preselectedLook?.lehenga || 'Red',
           jewellery: preselectedLook?.jewellery || 'Kundan',
           artist_name: activeArtist,
+          shift: selectedShift,
           mode,
         }),
       });
@@ -698,7 +700,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
               <div className="flex gap-2 mt-4">
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => openBridalReceiptPrint(confirmation, selectedShift)}
                   className="press-bounce flex-1 py-2.5 rounded-full border border-[#B01E2E] text-[#B01E2E] font-bold text-xs cursor-pointer"
                 >
                   Download Receipt PDF

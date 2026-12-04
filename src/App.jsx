@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { LangProvider } from './context/LangContext';
 import Navbar from './components/Navbar';
 import FooterNav from './components/FooterNav';
+import SeoManager from './components/SeoManager';
 import HomePage from './pages/HomePage';
 import { CssCrown } from './components/CssIcons';
 
@@ -48,6 +49,7 @@ export default function App() {
   return (
     <LangProvider>
       <BrowserRouter>
+        <SeoManager />
         <ScrollToTop />
         <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#111111] relative overflow-x-clip">
           {curtainVisible && (

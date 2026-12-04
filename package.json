@@ -18,7 +18,8 @@
     "db:migrate:test": "node server/scripts/test_migration.js",
     "test:prisma": "node server/scripts/test_prisma_services.js",
     "test:contracts": "node server/scripts/test_api_contracts.js",
-    "test:phase1": "node server/scripts/test_phase1_suite.js"
+    "test:phase1": "node server/scripts/test_phase1_suite.js",
+    "check:launch": "node server/scripts/check_launch_readiness.js"
   },
   "keywords": [],
   "author": "",

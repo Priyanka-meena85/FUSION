@@ -73,6 +73,7 @@ const createBookingSchema = z
     lehenga_colour: safeText(1, 60, 'Lehenga colour').optional().default('Red'),
     jewellery: safeText(1, 60, 'Jewellery').optional().default('Kundan'),
     artist_name: safeText(2, 80, 'Artist name').optional().default('Riya Sen'),
+    shift: z.enum(['Morning', 'Evening']).optional().default('Morning'),
     mode: z.enum(['pay', 'hold', 'token']).optional().default('pay'),
   })
   .strict();

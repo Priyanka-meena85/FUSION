@@ -3,7 +3,13 @@ import { GALLERY_SLIDERS, REAL_BRIDES } from '../data/salonData';
 import { CssSparkle } from './CssIcons';
 import { Tilt3DCard } from './ThreeDShowcase';
 
-function BeforeAfterCard({ item }) {
+const LIGHTING_MODES = [
+  { id: 'daylight', label: 'Daylight CRI', filter: 'saturate(1.06) brightness(1.03) contrast(1.02)' },
+  { id: 'mandap', label: 'Golden Mandap', filter: 'sepia(0.18) saturate(1.16) brightness(1.02) contrast(1.05)' },
+  { id: 'flash', label: 'Camera Flash', filter: 'contrast(1.08) brightness(1.06) saturate(1.04)' },
+];
+
+function BeforeAfterCard({ item, lightingFilter }) {
   const [pos, setPos] = useState(52);
 
   useEffect(() => {
@@ -26,7 +32,8 @@ function BeforeAfterCard({ item }) {
             <img
               src={item.afterImage}
               alt={`${item.title} After`}
-              className="w-full h-full object-cover object-top saturate-[1.08] contrast-[1.04]"
+              style={{ filter: lightingFilter }}
+              className="w-full h-full object-cover object-top transition-all duration-500"
             />
             <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#111111]/85 text-[#F3DF98] text-[10px] font-semibold tracking-wider z-10">
               AFTER: {item.afterLabel}
@@ -80,10 +87,12 @@ function BeforeAfterCard({ item }) {
 }
 
 export default function GallerySection() {
+  const [lighting, setLighting] = useState(LIGHTING_MODES[0]);
+
   return (
     <section className="reveal-section py-16 sm:py-20 px-4 bg-[#F7F3EB] border-y border-stone-200/80">
       <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-10">
+        <div className="text-center mb-7">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-white px-4 py-1.5 rounded-full border border-[#C9A227]/35">
             <CssSparkle size={10} className="text-[#C9A227]" /> Real Transformations
           </span>
@@ -91,7 +100,7 @@ export default function GallerySection() {
             Before / After Mirror Gallery
           </h2>
           <p className="text-sm text-stone-600 mt-1.5">
-            Drag the gold slider to compare natural prep with final Fusion bridal glam.{' '}
+            Drag the gold slider &amp; test real ceremony lighting conditions.{' '}
             <a
               href="https://www.instagram.com/fusionsaloon16"
               target="_blank"
@@ -101,11 +110,25 @@ export default function GallerySection() {
               @fusionsaloon16
             </a>
           </p>
+          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-full bg-white border border-stone-200 shadow-xs">
+            {LIGHTING_MODES.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setLighting(m)}
+                className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer transition ${
+                  lighting.id === m.id ? 'bg-[#111111] text-[#F3DF98]' : 'text-stone-600 hover:text-[#111111]'
+                }`}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
           {GALLERY_SLIDERS.map((item) => (
-            <BeforeAfterCard key={item.id} item={item} />
+            <BeforeAfterCard key={item.id} item={item} lightingFilter={lighting.filter} />
           ))}
         </div>
 

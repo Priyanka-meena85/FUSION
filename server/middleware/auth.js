@@ -2,6 +2,20 @@ const crypto = require('node:crypto');
 
 const EPHEMERAL_DEV_SECRET = crypto.randomBytes(32).toString('hex');
 const revokedJtis = new Set();
+let revocationStore = null;
+
+function setRevocationStore(store) {
+  revocationStore = store;
+}
+
+function isJtiRevoked(jti) {
+  if (!jti) return false;
+  if (revokedJtis.has(jti)) return true;
+  if (revocationStore && typeof revocationStore.has === 'function') {
+    return revocationStore.has(jti);
+  }
+  return false;
+}
 const WEAK_PROD_PINS = new Set(['1234', '12345', '123456', '0000', '2026', 'admin', 'password', 'root']);
 
 function hashSecret(plainText) {
@@ -118,7 +132,7 @@ function verifySignedToken(token) {
   try {
     const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
     if (!data.exp || data.exp <= Date.now()) return null;
-    if (data.jti && revokedJtis.has(data.jti)) return null;
+    if (data.jti && isJtiRevoked(data.jti)) return null;
     return data;
   } catch {
     return null;
@@ -137,6 +151,9 @@ function revokeAdminToken(token) {
   const data = verifySignedToken(token);
   if (data?.jti) {
     revokedJtis.add(data.jti);
+    if (revocationStore && typeof revocationStore.add === 'function') {
+      revocationStore.add(data.jti, data.exp);
+    }
   }
 }
 
@@ -219,6 +236,7 @@ module.exports = {
   hashSecret,
   verifyHashedSecret,
   verifyTotpCode,
+  setRevocationStore,
   timingSafeMatch,
   signAdminToken,
   revokeAdminToken,

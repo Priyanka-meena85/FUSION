@@ -13,6 +13,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
       "source": "/((?!api/|images/|assets/|sitemap\\.xml|robots\\.txt|llms\\.txt).*)",
       "destination": "/index.html"
     }

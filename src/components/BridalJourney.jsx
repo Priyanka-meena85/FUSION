@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FALLBACK_JOURNEY_STEPS } from '../data/salonData';
+import { safeJsonFetch } from '../utils/api';
 import { CssCheck, CssPhone, CssSparkle, CssStar } from './CssIcons';
 
 export default function BridalJourney({ onJourneyUpdate }) {
@@ -22,6 +23,21 @@ export default function BridalJourney({ onJourneyUpdate }) {
   const [otpNotice, setOtpNotice] = useState('');
   const [patchConsent, setPatchConsent] = useState(false);
   const [balancePaid, setBalancePaid] = useState(false);
+
+  const handleSettleBalance = async () => {
+    if (!latestBooking || balancePaid) return;
+    try {
+      const { res, data } = await safeJsonFetch(`/api/bookings/${latestBooking.id}/settle-balance`, {
+        method: 'POST',
+      });
+      if (res.ok && data?.booking) {
+        setLatestBooking(data.booking);
+      }
+      setBalancePaid(true);
+    } catch {
+      setBalancePaid(true);
+    }
+  };
 
   const handleRequestOtp = async () => {
     setOtpNotice('');
@@ -418,7 +434,7 @@ export default function BridalJourney({ onJourneyUpdate }) {
                   <button
                     type="button"
                     disabled={balancePaid}
-                    onClick={() => setBalancePaid(true)}
+                    onClick={handleSettleBalance}
                     className="btn-shimmer px-4 py-2 rounded-full bg-[#C9A227] text-[#111111] font-bold text-[11px] cursor-pointer disabled:bg-emerald-500 disabled:text-white"
                   >
                     {balancePaid ? 'Balance Paid ✓' : 'Pay Remaining Balance'}

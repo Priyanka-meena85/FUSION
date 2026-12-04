@@ -24,6 +24,7 @@ const {
   getSecurityConfig,
   verifyHashedSecret,
   verifyTotpCode,
+  setRevocationStore,
   timingSafeMatch,
   signAdminToken,
   revokeAdminToken,
@@ -62,6 +63,26 @@ const {
 const secConfig = getSecurityConfig();
 // Safe DB adapter: defaults to SQLite; fails closed if DB_DRIVER=prisma without valid DATABASE_URL
 const dbAdapter = assertDatabaseAdapterReady();
+
+if (secConfig.isProd || process.env.PERSIST_REVOKED_TOKENS === 'true') {
+  setRevocationStore({
+    has(jti) {
+      try {
+        const row = db.prepare('SELECT expires_at FROM revoked_tokens WHERE jti = ?').get(jti);
+        return Boolean(row && row.expires_at > Date.now());
+      } catch {
+        return false;
+      }
+    },
+    add(jti, exp) {
+      try {
+        db.prepare('INSERT OR REPLACE INTO revoked_tokens (jti, expires_at) VALUES (?, ?)').run(jti, exp);
+      } catch {
+        // Non-fatal
+      }
+    },
+  });
+}
 
 const app = express();
 app.disable('x-powered-by');
@@ -599,6 +620,7 @@ app.post('/api/bookings', writeLimiter, async (req, res) => {
     lehenga_colour,
     jewellery,
     artist_name,
+    shift,
     mode,
   } = parsed.data;
 
@@ -722,11 +744,11 @@ app.post('/api/bookings', writeLimiter, async (req, res) => {
     }
 
     const artistConflict = db
-      .prepare(`SELECT id FROM bookings WHERE event_date = ? AND artist_name LIKE ? AND status IN ('confirmed', 'locked', 'hold', 'pending_payment')`)
-      .get(event_date, `${artistBase}%`);
+      .prepare(`SELECT id FROM bookings WHERE event_date = ? AND artist_name LIKE ? AND shift = ? AND status IN ('confirmed', 'locked', 'hold', 'pending_payment')`)
+      .get(event_date, `${artistBase}%`, shift);
     if (mode !== 'token' && artistConflict) {
       db.exec('ROLLBACK');
-      return res.status(409).json({ error: `${artistBase} already has a booking on ${event_date}. Double-booking blocked!` });
+      return res.status(409).json({ error: `${artistBase} already has a ${shift} Shift booking on ${event_date}. Double-booking blocked!` });
     }
 
     const existingDate = db.prepare('SELECT * FROM calendar_dates WHERE date_str = ?').get(event_date);
@@ -737,8 +759,8 @@ app.post('/api/bookings', writeLimiter, async (req, res) => {
 
     const info = db
       .prepare(`
-        INSERT INTO bookings (customer_name, phone, city, event_date, package_name, makeup_type, lehenga_colour, jewellery, artist_name, travel_charge, total_price, advance_amount, status, hold_expires_at, receipt_code, idempotency_key)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO bookings (customer_name, phone, city, event_date, package_name, makeup_type, lehenga_colour, jewellery, artist_name, shift, travel_charge, total_price, advance_amount, status, hold_expires_at, receipt_code, idempotency_key)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `)
       .run(
         customer_name,
@@ -750,6 +772,7 @@ app.post('/api/bookings', writeLimiter, async (req, res) => {
         lehenga_colour,
         jewellery,
         artistBase,
+        shift,
         travelCharge,
         totalPrice,
         advanceAmount,
@@ -1092,6 +1115,22 @@ app.post('/api/bookings/:id/upsell', requireBookingAccess, async (req, res) => {
   const nextTotal = Number(booking.total_price) + serverPrice;
   db.prepare('UPDATE bookings SET upsells = ?, total_price = ? WHERE id = ?').run(nextUpsells, nextTotal, id);
   res.json({ booking: sanitizeBookingPublic(db.prepare('SELECT * FROM bookings WHERE id = ?').get(id)) });
+});
+
+// Customer Remaining Balance Settlement (D-Day prep)
+app.post('/api/bookings/:id/settle-balance', writeLimiter, requireBookingAccess, (req, res) => {
+  const param = idParamSchema.safeParse(req.params);
+  if (!param.success) return res.status(400).json({ error: 'Invalid booking id' });
+  const { id } = param.data;
+  const booking = db.prepare('SELECT * FROM bookings WHERE id = ?').get(id);
+  if (!booking) return res.status(404).json({ error: 'Booking not found' });
+  const remaining = Math.max(0, Number(booking.total_price) - Number(booking.advance_amount));
+  if (remaining <= 0) {
+    return res.json({ booking: sanitizeBookingPublic(booking), settledAmount: 0 });
+  }
+  db.prepare(`UPDATE bookings SET advance_amount = total_price, status = 'confirmed', hold_expires_at = NULL WHERE id = ?`).run(id);
+  const updated = db.prepare('SELECT * FROM bookings WHERE id = ?').get(id);
+  res.json({ booking: sanitizeBookingPublic(updated), settledAmount: remaining });
 });
 
 app.post('/api/waitlist', writeLimiter, async (req, res) => {
