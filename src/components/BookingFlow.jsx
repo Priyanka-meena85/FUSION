@@ -1,7 +1,28 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { PACKAGES } from '../data/salonData';
+import { FALLBACK_ARTISTS, PACKAGES, buildFallbackMonthDates } from '../data/salonData';
+import { useLang } from '../context/LangContext';
 import { openRazorpayCheckout } from '../utils/razorpayCheckout';
 import { CssCalendar, CssCheck, CssClock, CssLock, CssSparkle } from './CssIcons';
+
+const MONTHS_2026 = [
+  { value: '2026-02', label: 'February 2026 (Peak Saaya)' },
+  { value: '2026-03', label: 'March 2026' },
+  { value: '2026-04', label: 'April 2026 (Akshaya Muhurat)' },
+  { value: '2026-05', label: 'May 2026 (Summer Saaya)' },
+  { value: '2026-06', label: 'June 2026' },
+  { value: '2026-07', label: 'July 2026' },
+  { value: '2026-08', label: 'August 2026' },
+  { value: '2026-09', label: 'September 2026' },
+  { value: '2026-10', label: 'October 2026 (Festive)' },
+  { value: '2026-11', label: 'November 2026 (Dev Uthani Saaya)' },
+  { value: '2026-12', label: 'December 2026 (Winter Peak)' },
+  { value: '2027-01', label: 'January 2027' },
+];
+
+const SHIFTS = [
+  { id: 'Morning', label: 'Morning Phera (5 AM – 1 PM)' },
+  { id: 'Evening', label: 'Evening Reception (2 PM – 9 PM)' },
+];
 
 const CITY_TRAVEL = [
   { city: 'Ajmer', charge: 0 },
@@ -21,8 +42,11 @@ function formatCountdown(ms) {
 }
 
 export default function BookingFlow({ preselectedLook, selectedArtist, onBookingSuccess }) {
-  const [dates, setDates] = useState([]);
-  const [artistsList, setArtistsList] = useState([]);
+  const { t } = useLang();
+  const [selectedMonth, setSelectedMonth] = useState('2026-02');
+  const [selectedShift, setSelectedShift] = useState('Morning');
+  const [dates, setDates] = useState(() => buildFallbackMonthDates('2026-02'));
+  const [artistsList, setArtistsList] = useState(FALLBACK_ARTISTS);
   const [localArtist, setLocalArtist] = useState(selectedArtist || 'Riya Sen');
   const [selectedDate, setSelectedDate] = useState('2026-02-18');
   const [selectedPkg, setSelectedPkg] = useState(PACKAGES.find((p) => p.name === 'HD Bridal') || PACKAGES[0]);
@@ -42,21 +66,31 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
 
   const activeArtist = localArtist || selectedArtist || preselectedLook?.artist?.split(' (')[0] || 'Riya Sen';
 
-  const fetchCalendar = async () => {
+  const fetchCalendar = async (monthVal = selectedMonth, artistVal = activeArtist) => {
     try {
-      const [calRes, artRes] = await Promise.all([fetch('/api/calendar'), fetch('/api/artists')]);
-      const calData = await calRes.json();
-      const artData = await artRes.json();
-      if (calData.dates) setDates(calData.dates);
-      if (artData.artists) setArtistsList(artData.artists);
+      const [calRes, artRes] = await Promise.all([
+        fetch(`/api/calendar?month=${encodeURIComponent(monthVal)}&artist=${encodeURIComponent(artistVal)}`),
+        fetch('/api/artists'),
+      ]);
+      if (calRes.ok) {
+        const calData = await calRes.json();
+        if (calData?.dates?.length) setDates(calData.dates);
+        else setDates(buildFallbackMonthDates(monthVal));
+      } else {
+        setDates(buildFallbackMonthDates(monthVal));
+      }
+      if (artRes.ok) {
+        const artData = await artRes.json();
+        if (artData?.artists?.length) setArtistsList(artData.artists);
+      }
     } catch {
-      // ignore
+      setDates(buildFallbackMonthDates(monthVal));
     }
   };
 
   useEffect(() => {
-    fetchCalendar();
-  }, []);
+    fetchCalendar(selectedMonth, activeArtist);
+  }, [selectedMonth, activeArtist]);
 
   useEffect(() => {
     if (selectedArtist) setLocalArtist(selectedArtist);
@@ -148,7 +182,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
           city: cityObj.city,
           event_date: selectedDate,
           package_name: selectedPkg.name,
-          makeup_type: selectedPkg.name.includes('Airbrush') ? 'Airbrush' : 'HD',
+          makeup_type: `${selectedPkg.name.includes('Airbrush') ? 'Airbrush' : 'HD'} (${selectedShift} Shift)`,
           lehenga_colour: preselectedLook?.lehenga || 'Red',
           jewellery: preselectedLook?.jewellery || 'Kundan',
           artist_name: activeArtist,
@@ -267,9 +301,9 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
         {/* 3-Step Indicator */}
         <div className="grid grid-cols-3 gap-2.5 mb-6">
           {[
-            { num: 1, label: '1. Feb 2026 Date' },
-            { num: 2, label: '2. Package + Travel' },
-            { num: 3, label: '3. Pay & Lock' },
+            { num: 1, label: t('bookStep1') },
+            { num: 2, label: t('bookStep2') },
+            { num: 3, label: t('bookStep3') },
           ].map((s) => (
             <button
               key={s.num}
@@ -287,11 +321,46 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
         </div>
 
         <div className="grid lg:grid-cols-12 gap-6">
-          {/* CLICK 1: Feb 2026 Calendar + Per-Artist Availability + Waitlist */}
+          {/* CLICK 1: Rolling 12-Month Muhurat Calendar + Shift & Per-Artist View */}
           <div className="lg:col-span-5 bg-white rounded-3xl p-5 border border-stone-200/90 shadow-[0_14px_40px_-18px_rgba(17,17,17,0.08)]">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="font-display text-lg font-bold text-[#111111]">February 2026</h3>
-              <span className="text-[11px] font-medium text-stone-500">Per-Artist Live View</span>
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <select
+                value={selectedMonth}
+                onChange={(e) => {
+                  const nextM = e.target.value;
+                  setSelectedMonth(nextM);
+                  setSelectedDate(`${nextM}-18`);
+                }}
+                aria-label="Select Wedding Month"
+                className="font-display text-sm sm:text-base font-bold text-[#111111] bg-[#FDFBF7] border border-stone-200 rounded-xl px-2.5 py-1.5 cursor-pointer"
+              >
+                {MONTHS_2026.map((m) => (
+                  <option key={m.value} value={m.value}>
+                    {m.label}
+                  </option>
+                ))}
+              </select>
+              <span className="text-[10px] font-semibold text-[#9E1B2B] bg-[#FDFBF7] px-2.5 py-1 rounded-full border border-[#C9A227]/40">
+                ★ = Muhurat Saaya
+              </span>
+            </div>
+
+            {/* Shift Selector (Morning vs Evening) */}
+            <div className="grid grid-cols-2 gap-1.5 mb-3">
+              {SHIFTS.map((sh) => (
+                <button
+                  key={sh.id}
+                  type="button"
+                  onClick={() => setSelectedShift(sh.id)}
+                  className={`py-1.5 px-2 rounded-xl text-[10px] font-semibold border cursor-pointer transition ${
+                    selectedShift === sh.id
+                      ? 'bg-[#9E1B2B] text-white border-[#C9A227]'
+                      : 'bg-[#FDFBF7] text-stone-600 border-stone-200'
+                  }`}
+                >
+                  {sh.label}
+                </button>
+              ))}
             </div>
 
             {/* Per-Artist Filter Selector */}
@@ -323,14 +392,15 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                 const isSelected = selectedDate === d.date_str;
                 const isLocked = d.status === 'locked';
                 const isHold = d.status === 'hold';
-                const isArtistLeave = activeArtistLeaves.includes(d.date_str);
+                const isArtistLeave = Boolean(d.artistLeave) || activeArtistLeaves.includes(d.date_str);
+                const isMuhurat = Boolean(d.isMuhurat);
                 return (
                   <button
                     key={d.date_str}
                     type="button"
                     onClick={() => {
                       if (isArtistLeave && !isLocked) {
-                        setErrorMsg(`${activeArtist} is on scheduled leave on ${d.day_num} Feb — choose another date or switch artist.`);
+                        setErrorMsg(`${activeArtist} is on scheduled leave on ${d.date_str} — choose another date or switch artist.`);
                         return;
                       }
                       handleDateClick(d);
@@ -342,7 +412,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                         ? `Booked: ${d.bride_name || 'Locked'} (Tap to join Waitlist)`
                         : isHold
                         ? `48-Hr Hold`
-                        : `${activeArtist} Available`
+                        : `${activeArtist} Available${isMuhurat ? ' · Auspicious Muhurat Saaya' : ''}`
                     }
                     className={`press-bounce relative h-10 rounded-xl text-xs font-bold flex flex-col items-center justify-center border transition cursor-pointer ${
                       isArtistLeave
@@ -355,7 +425,11 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                     } ${isSelected ? 'ring-2 ring-[#D4AF37] gold-ring-pulse -translate-y-0.5 shadow-md' : ''}`}
                   >
                     <span>{d.day_num}</span>
-                    {isLocked && <CssLock className="scale-[0.6] -mt-0.5 text-red-600" />}
+                    {isLocked ? (
+                      <CssLock className="scale-[0.6] -mt-0.5 text-red-600" />
+                    ) : (
+                      isMuhurat && <span className="text-[8px] leading-none text-[#9E1B2B]">★</span>
+                    )}
                   </button>
                 );
               })}

@@ -1,12 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { HERO_LOOKS } from '../data/salonData';
+import { useLang } from '../context/LangContext';
 import { CssCrown, CssSparkle, CssStar, MirrorLookVisual } from './CssIcons';
 import { Ambient3DLuxeCanvas, Carousel3DMirror, Tilt3DCard } from './ThreeDShowcase';
 
 export default function HeroMirror({ onTryLook, onCheckDate }) {
+  const { t } = useLang();
   const [activeLookIdx, setActiveLookIdx] = useState(0);
   const [viewMode, setViewMode] = useState('mirror'); // 'mirror' | 'orbit3d'
+  const [motionLoop, setMotionLoop] = useState(true);
   const [bridesCount, setBridesCount] = useState(0);
   const [ratingCount, setRatingCount] = useState(0);
   const mirrorContentRef = useRef(null);
@@ -38,6 +41,15 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
       },
     });
   }, []);
+
+  // Auto-cycle Motion Lookbook every 5.5s when motionLoop is enabled
+  useEffect(() => {
+    if (!motionLoop || viewMode !== 'orbit3d') return undefined;
+    const tmr = setInterval(() => {
+      setActiveLookIdx((prev) => (prev + 1) % HERO_LOOKS.length);
+    }, 4500);
+    return () => clearInterval(tmr);
+  }, [motionLoop, viewMode]);
 
   const handleSelectLook = (idx) => {
     if (idx === activeLookIdx) return;
@@ -71,7 +83,7 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
         <div className="lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#C9A227]/40 bg-white/90 shadow-xs text-[#9E1B2B] text-[11px] font-semibold tracking-[0.18em] uppercase mb-5">
             <CssSparkle size={10} className="text-[#C9A227]" />
-            <span>@fusionsaloon16 · Bridal &amp; Unisex Atelier, Ajmer</span>
+            <span>{t('heroTag')}</span>
           </div>
 
           <h1
@@ -93,7 +105,7 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
           </h1>
 
           <p className="text-sm sm:text-base text-stone-600 max-w-xl leading-relaxed mb-6">
-            Experience Ajmer&apos;s interactive 3D Magical Mirror before your wedding day. Preview real HD &amp; Airbrush bridal transformations, select your artist, and lock your date in 3 clicks.
+            {t('heroSub')}
           </p>
 
           {/* 4 Minimal Look Selector Pills */}
@@ -129,14 +141,14 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
               onClick={onTryLook}
               className="btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#9E1B2B] border border-[#C9A227]/60 text-white font-semibold text-sm tracking-wide shadow-md cursor-pointer"
             >
-              Customize Look in Mirror
+              {t('heroCta1')}
             </button>
             <button
               type="button"
               onClick={onCheckDate}
               className="press-bounce w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border border-stone-300 hover:border-[#111111] text-[#111111] font-semibold text-sm tracking-wide shadow-xs cursor-pointer"
             >
-              Check Bridal Dates
+              {t('heroCta2')}
             </button>
           </div>
 
@@ -162,25 +174,36 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
 
         {/* Right 3D Interactive Mirror Column */}
         <div className="lg:col-span-6 flex flex-col items-center">
-          {/* 3D Mode Switcher: 3D Tilt Arch vs 3D Orbital Carousel */}
-          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-stone-200 shadow-xs mb-5">
+          {/* 3D Mode Switcher + Motion Lookbook Toggle */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white border border-stone-200 shadow-xs">
+              <button
+                type="button"
+                onClick={() => setViewMode('mirror')}
+                className={`px-3.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${
+                  viewMode === 'mirror' ? 'bg-[#111111] text-white' : 'text-stone-600 hover:text-[#111111]'
+                }`}
+              >
+                3D Studio Mirror
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('orbit3d')}
+                className={`px-3.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${
+                  viewMode === 'orbit3d' ? 'bg-[#111111] text-white' : 'text-stone-600 hover:text-[#111111]'
+                }`}
+              >
+                3D Orbital Carousel
+              </button>
+            </div>
             <button
               type="button"
-              onClick={() => setViewMode('mirror')}
-              className={`px-3.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${
-                viewMode === 'mirror' ? 'bg-[#111111] text-white' : 'text-stone-600 hover:text-[#111111]'
+              onClick={() => setMotionLoop((m) => !m)}
+              className={`px-3 py-1.5 rounded-full text-[10px] font-semibold border cursor-pointer transition ${
+                motionLoop ? 'bg-white border-[#C9A227]/60 text-[#9E1B2B]' : 'bg-white/60 border-stone-200 text-stone-500'
               }`}
             >
-              3D Studio Mirror
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('orbit3d')}
-              className={`px-3.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${
-                viewMode === 'orbit3d' ? 'bg-[#111111] text-white' : 'text-stone-600 hover:text-[#111111]'
-              }`}
-            >
-              3D Orbital Carousel
+              {motionLoop ? '● Reel Motion ON' : '○ Motion Paused'}
             </button>
           </div>
 
@@ -223,7 +246,12 @@ export default function HeroMirror({ onTryLook, onCheckDate }) {
 
                   <div className="p-1 rounded-t-[160px] rounded-b-[22px] bg-white">
                     <div className="relative w-[270px] sm:w-[320px] h-[360px] sm:h-[410px] rounded-t-[152px] rounded-b-[18px] overflow-hidden">
-                      <div ref={mirrorContentRef} className="w-full h-full">
+                      <div
+                        ref={mirrorContentRef}
+                        className={`w-full h-full transition-transform duration-[4500ms] ease-in-out ${
+                          motionLoop ? 'scale-105' : 'scale-100'
+                        }`}
+                      >
                         <MirrorLookVisual variant={activeLook.id} jewellery="Kundan" makeup="HD" />
                       </div>
 

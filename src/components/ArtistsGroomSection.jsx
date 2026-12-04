@@ -3,6 +3,7 @@ import {
   ARTIST_META,
   ARTIST_PORTRAITS,
   DREAM_TEAM_SPECIALISTS,
+  FALLBACK_ARTISTS,
   HYGIENE_STANDARDS,
 } from '../data/salonData';
 import { CssCheck, CssCrown, CssSparkle, CssStar } from './CssIcons';
@@ -35,14 +36,14 @@ export default function ArtistsGroomSection({
   onBookGroom,
   onBookPackage,
 }) {
-  const [artists, setArtists] = useState([]);
+  const [artists, setArtists] = useState(FALLBACK_ARTISTS);
   const [previewLook, setPreviewLook] = useState(null);
 
   useEffect(() => {
     fetch('/api/artists')
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d) => {
-        if (d.artists) setArtists(d.artists);
+        if (d?.artists?.length) setArtists(d.artists);
       })
       .catch(() => {});
   }, []);

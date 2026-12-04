@@ -5,14 +5,11 @@ import LookFinder from '../components/LookFinder';
 import AiStudioMirror from '../components/AiStudioMirror';
 import ArtistsGroomSection from '../components/ArtistsGroomSection';
 import BookingFlow from '../components/BookingFlow';
-import ChatbotDemo from '../components/ChatbotDemo';
-import BridalJourney from '../components/BridalJourney';
 import ServicesCalculator from '../components/ServicesCalculator';
 import GallerySection from '../components/GallerySection';
 import ReviewsReferral from '../components/ReviewsReferral';
-import FestivalOffers from '../components/FestivalOffers';
-import LoyaltyMembership from '../components/LoyaltyMembership';
 import FaqSection from '../components/FaqSection';
+import { useLang } from '../context/LangContext';
 import { PRO_BRANDS } from '../data/salonData';
 import { CssCheck, CssClock, CssSparkle } from '../components/CssIcons';
 import { Reveal3DSection, Tilt3DCard } from '../components/ThreeDShowcase';
@@ -59,6 +56,27 @@ const SIGNATURE_TIERS = [
   },
 ];
 
+const SUITE_SHORTCUTS = [
+  {
+    title: 'Pre-Bridal Quiz & OTP Portal',
+    desc: 'Get your D-45 skin/heritage blueprint or log in cross-device via Phone + OTP.',
+    to: '/bridal',
+    cta: 'Open Bridal Suite →',
+  },
+  {
+    title: 'Custom Nail & Siders Configurator',
+    desc: 'Pick nail shape, extension length & 24K foil finishes or build a family group pack.',
+    to: '/services',
+    cta: 'Configure Nails & Services →',
+  },
+  {
+    title: '24×7 AI Chat & WhatsApp Bot',
+    desc: 'Test instant Hindi/English/Marwari availability replies and human artist handover.',
+    to: '/book',
+    cta: 'Try Booking Concierge →',
+  },
+];
+
 export default function HomePage({
   preselectedLook,
   selectedArtist,
@@ -68,13 +86,14 @@ export default function HomePage({
   onBookingSuccess,
 }) {
   const navigate = useNavigate();
+  const { t } = useLang();
   const [expiresAt] = useState(() => Date.now() + (47 * 3600 + 12 * 60) * 1000);
   const [now, setNow] = useState(Date.now());
   const [calendarStats, setCalendarStats] = useState({ available: 24, hold: 2, locked: 2 });
 
   useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
+    const tmr = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(tmr);
   }, []);
 
   useEffect(() => {
@@ -102,14 +121,14 @@ export default function HomePage({
 
   return (
     <>
-      {/* Screen 1: Minimal Luxury White & 3D Hero Magical Mirror */}
+      {/* 1. Minimal White & 3D Hero Magical Mirror */}
       <HeroMirror
         onTryLook={() => scrollTo('looks')}
         onCheckDate={() => scrollTo('book')}
         onOpenAdmin={() => navigate('/admin')}
       />
 
-      {/* Live 48-Hr Date Lock Minimal Floating Bar */}
+      {/* 2. Live 48-Hr Inventory & Date Lock Bar */}
       <section className="px-4 -mt-9 relative z-20">
         <div className="max-w-5xl mx-auto">
           <Tilt3DCard maxTilt={3} scale={1.005} className="rounded-2xl">
@@ -120,10 +139,10 @@ export default function HomePage({
                 </div>
                 <div>
                   <div className="text-[10px] uppercase tracking-[0.2em] text-[#9E1B2B] font-bold inline-flex items-center gap-1.5">
-                    <CssSparkle size={10} className="text-[#C9A227]" /> Live Feb 2026 Inventory · {calendarStats.available} Open · {calendarStats.hold} Holds · {calendarStats.locked} Locked
+                    <CssSparkle size={10} className="text-[#C9A227]" /> Live Inventory · {calendarStats.available} Open · {calendarStats.hold} Holds · {calendarStats.locked} Locked
                   </div>
                   <p className="text-xs text-stone-600 mt-0.5">
-                    Unpaid date holds auto-release after 48 hours. Reserve your wedding slot before timer expiry.
+                    12-month Muhurat calendar with Morning &amp; Evening shift locks. Unpaid holds auto-release in 48 hours.
                   </p>
                 </div>
               </div>
@@ -137,7 +156,7 @@ export default function HomePage({
                   onClick={() => scrollTo('book')}
                   className="btn-shimmer px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#9E1B2B] text-white text-xs font-semibold tracking-wide cursor-pointer transition-colors"
                 >
-                  Lock Date Now
+                  {t('lockNow')}
                 </button>
               </div>
             </div>
@@ -145,7 +164,7 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* Authentic Luxury Brands & Studio Hygiene Strip */}
+      {/* Authentic Pro Kits Strip */}
       <section className="py-6 px-4 bg-white border-b border-stone-100 mt-4">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <span className="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold shrink-0">
@@ -161,115 +180,112 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* Architectural White Atelier Showcase Strip */}
+      {/* 3. White Atelier + Signature Packages Comparison */}
       <Reveal3DSection className="py-14 px-4 bg-white">
-        <div className="max-w-5xl mx-auto rounded-3xl overflow-hidden border border-stone-200/80 shadow-[0_20px_60px_-20px_rgba(17,17,17,0.1)] grid md:grid-cols-12 items-center bg-[#FDFBF7]">
-          <div className="md:col-span-6 h-64 sm:h-80 overflow-hidden relative">
-            <img
-              src="/images/salon-interior.jpg"
-              alt="Fusion Luxury White Bridal Studio Interior in Ajmer"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full glass-white text-[10px] font-semibold uppercase tracking-widest text-[#111111]">
-              Naka Madar · Ajmer Atelier
+        <div className="max-w-5xl mx-auto space-y-12">
+          <div className="rounded-3xl overflow-hidden border border-stone-200/80 shadow-[0_20px_60px_-20px_rgba(17,17,17,0.1)] grid md:grid-cols-12 items-center bg-[#FDFBF7]">
+            <div className="md:col-span-6 h-64 sm:h-72 overflow-hidden relative">
+              <img
+                src="/images/salon-interior.jpg"
+                alt="Fusion Luxury White Bridal Studio Interior in Ajmer"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full glass-white text-[10px] font-semibold uppercase tracking-widest text-[#111111]">
+                Naka Madar · Ajmer Atelier
+              </div>
             </div>
-          </div>
-          <div className="md:col-span-6 p-6 sm:p-9 space-y-3.5">
-            <span className="text-[10px] uppercase tracking-[0.22em] text-[#9E1B2B] font-bold">
-              The White Atelier Experience
-            </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111111] leading-snug">
-              Serene White Suites &amp; Backlit Gold Mirrors
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Step into an ultra-hygienic, daylight-calibrated luxury studio designed for true-colour bridal trials, airbrush artistry, and private groom grooming.
-            </p>
-            <div className="pt-1 flex flex-wrap gap-2 text-[11px] font-medium text-stone-700">
-              <span className="px-3 py-1 rounded-full bg-white border border-stone-200">True Daylight CRI Mirrors</span>
-              <span className="px-3 py-1 rounded-full bg-white border border-stone-200">Private Bridal Suite</span>
-              <span className="px-3 py-1 rounded-full bg-white border border-stone-200">Unisex Groom Studio</span>
-            </div>
-          </div>
-        </div>
-      </Reveal3DSection>
-
-      {/* Signature Packages Quick Comparison */}
-      <Reveal3DSection className="py-14 px-4 bg-[#FDFBF7] border-t border-stone-200/70">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
-            <div>
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#9E1B2B] font-bold">
-                Signature Bridal &amp; Groom Tiers
+            <div className="md:col-span-6 p-6 sm:p-9 space-y-3">
+              <span className="text-[10px] uppercase tracking-[0.22em] text-[#9E1B2B] font-bold">
+                The White Atelier Experience
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111111] mt-1">
-                Compare &amp; Reserve in One Click
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111111] leading-snug">
+                Serene White Suites &amp; Backlit Gold Mirrors
               </h2>
+              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                Daylight-calibrated vanity mirrors, UV-C tool sterilization, private bridal suites, and a dedicated unisex groom studio.
+              </p>
+              <div className="pt-1 flex flex-wrap gap-2 text-[11px] font-medium text-stone-700">
+                <span className="px-3 py-1 rounded-full bg-white border border-stone-200">True Daylight CRI Mirrors</span>
+                <span className="px-3 py-1 rounded-full bg-white border border-stone-200">Private Bridal Suite</span>
+                <span className="px-3 py-1 rounded-full bg-white border border-stone-200">Unisex Groom Studio</span>
+              </div>
             </div>
-            <Link to="/services" className="text-xs font-semibold text-[#9E1B2B] underline">
-              Explore Full Rate Card &rarr;
-            </Link>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {SIGNATURE_TIERS.map((tier) => (
-              <Tilt3DCard key={tier.name} maxTilt={7} scale={1.015} className="rounded-3xl">
-                <div className="h-full bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-xs flex flex-col justify-between">
-                  <div>
-                    <div className="relative h-48 overflow-hidden">
-                      <img src={tier.image} alt={tier.title} className="w-full h-full object-cover object-top" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-                      <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/92 text-[#111111] text-[10px] font-bold">
-                        {tier.badge}
-                      </span>
-                      <div className="absolute bottom-3 left-3 right-3 flex items-baseline justify-between text-white">
-                        <span className="font-display text-lg font-bold">{tier.title}</span>
-                        <span className="font-display text-lg font-bold text-[#F3DF98]">
-                          ₹{tier.price.toLocaleString('en-IN')}
+          <div>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.2em] text-[#9E1B2B] font-bold">
+                  Signature Bridal &amp; Groom Tiers
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111111] mt-1">
+                  Compare &amp; Reserve in One Click
+                </h2>
+              </div>
+              <Link to="/services" className="text-xs font-semibold text-[#9E1B2B] underline">
+                Explore Full Rate Card &amp; Nail Studio &rarr;
+              </Link>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {SIGNATURE_TIERS.map((tier) => (
+                <Tilt3DCard key={tier.name} maxTilt={7} scale={1.015} className="rounded-3xl">
+                  <div className="h-full bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <div className="relative h-48 overflow-hidden">
+                        <img src={tier.image} alt={tier.title} className="w-full h-full object-cover object-top" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/92 text-[#111111] text-[10px] font-bold">
+                          {tier.badge}
                         </span>
+                        <div className="absolute bottom-3 left-3 right-3 flex items-baseline justify-between text-white">
+                          <span className="font-display text-lg font-bold">{tier.title}</span>
+                          <span className="font-display text-lg font-bold text-[#F3DF98]">
+                            ₹{tier.price.toLocaleString('en-IN')}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="p-5 space-y-2.5">
+                        <div className="flex items-center justify-between text-[11px] text-stone-500">
+                          <span>Session: {tier.duration}</span>
+                          <span>Advance: ₹{tier.advance.toLocaleString('en-IN')}</span>
+                        </div>
+                        <ul className="space-y-1.5 text-xs text-stone-700 pt-1">
+                          {tier.points.map((pt) => (
+                            <li key={pt} className="flex items-start gap-2">
+                              <span className="text-[#9E1B2B] mt-0.5"><CssCheck /></span>
+                              <span>{pt}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
-                    <div className="p-5 space-y-2.5">
-                      <div className="flex items-center justify-between text-[11px] text-stone-500">
-                        <span>Session: {tier.duration}</span>
-                        <span>Advance: ₹{tier.advance.toLocaleString('en-IN')}</span>
-                      </div>
-                      <ul className="space-y-1.5 text-xs text-stone-700 pt-1">
-                        {tier.points.map((pt) => (
-                          <li key={pt} className="flex items-start gap-2">
-                            <span className="text-[#9E1B2B] mt-0.5"><CssCheck /></span>
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
+                    <div className="px-5 pb-5">
+                      <button
+                        type="button"
+                        onClick={() => handleBookLook({ packageName: tier.name, price: tier.price })}
+                        className="btn-shimmer w-full py-2.5 rounded-full bg-[#111111] hover:bg-[#9E1B2B] text-white text-xs font-semibold cursor-pointer transition-colors"
+                      >
+                        Select &amp; Check Dates
+                      </button>
                     </div>
                   </div>
-                  <div className="px-5 pb-5">
-                    <button
-                      type="button"
-                      onClick={() => handleBookLook({ packageName: tier.name, price: tier.price })}
-                      className="btn-shimmer w-full py-2.5 rounded-full bg-[#111111] hover:bg-[#9E1B2B] text-white text-xs font-semibold cursor-pointer transition-colors"
-                    >
-                      Select &amp; Check Dates
-                    </button>
-                  </div>
-                </div>
-              </Tilt3DCard>
-            ))}
+                </Tilt3DCard>
+              ))}
+            </div>
           </div>
         </div>
       </Reveal3DSection>
 
-      {/* Screen 2: Look Finder — Mirror Me Try Karo */}
+      {/* 4. Look Finder + Real-Time Camera AR Mirror */}
       <Reveal3DSection>
         <LookFinder onBookLook={handleBookLook} />
       </Reveal3DSection>
-
-      {/* Next-Level AI & Live Camera AR Mirror Studio */}
       <Reveal3DSection>
         <AiStudioMirror onApplyRecommendation={handleBookLook} />
       </Reveal3DSection>
 
-      {/* Artist Profiles + Founder Spotlight + Dedicated Royal Groom Studio */}
+      {/* 5. Founder, Senior Directors, Parallel Squad & Hygiene Guarantee */}
       <Reveal3DSection>
         <ArtistsGroomSection
           selectedArtist={selectedArtist}
@@ -285,7 +301,7 @@ export default function HomePage({
         />
       </Reveal3DSection>
 
-      {/* Screen 3: 3-Click Booking Flow + Feb 2026 Calendar */}
+      {/* 6. 3-Click Rolling 12-Month Booking Flow */}
       <Reveal3DSection>
         <BookingFlow
           preselectedLook={preselectedLook}
@@ -294,47 +310,42 @@ export default function HomePage({
         />
       </Reveal3DSection>
 
-      {/* Screen 4: Interactive Multi-Language Chatbot Demo */}
-      <Reveal3DSection>
-        <ChatbotDemo onJumpToBook={() => scrollTo('book')} onLeadSaved={onBookingSuccess} />
-      </Reveal3DSection>
-
-      {/* Screen 5: My Bridal Journey Timeline + Personal Portal */}
-      <Reveal3DSection>
-        <BridalJourney onJourneyUpdate={onBookingSuccess} />
-      </Reveal3DSection>
-
-      {/* Screen 6: Services + Live Price Calculator + ₹199 Token */}
+      {/* 7. Quick Salon Rate Card & Studio Suites Hub */}
       <Reveal3DSection>
         <ServicesCalculator onTokenBooked={onBookingSuccess} />
       </Reveal3DSection>
 
-      {/* Screen 7: Before / After Gallery Sliders + Nail Art Studio + Real Brides */}
+      <Reveal3DSection className="py-10 px-4 bg-[#FDFBF7] border-t border-stone-200/70">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-4">
+          {SUITE_SHORTCUTS.map((sc) => (
+            <Link
+              key={sc.to}
+              to={sc.to}
+              className="press-bounce rounded-2xl bg-white p-5 border border-stone-200 hover:border-[#C9A227] shadow-xs flex flex-col justify-between gap-3"
+            >
+              <div>
+                <h3 className="font-display text-base font-bold text-[#111111]">{sc.title}</h3>
+                <p className="text-xs text-stone-600 mt-1 leading-relaxed">{sc.desc}</p>
+              </div>
+              <span className="text-xs font-bold text-[#9E1B2B]">{sc.cta}</span>
+            </Link>
+          ))}
+        </div>
+      </Reveal3DSection>
+
+      {/* 8. Before/After Gallery & Artist-Filtered Reviews */}
       <Reveal3DSection>
         <GallerySection />
       </Reveal3DSection>
-
-      {/* Screen 8: Google Reviews Wall + FUSION500 Referral */}
       <Reveal3DSection>
         <ReviewsReferral />
       </Reveal3DSection>
 
-      {/* Screen 9: Festival Auto-Campaigns */}
-      <Reveal3DSection>
-        <FestivalOffers />
-      </Reveal3DSection>
-
-      {/* Loyalty Packs, Birthday Offer & Clear Policy */}
-      <Reveal3DSection>
-        <LoyaltyMembership />
-      </Reveal3DSection>
-
-      {/* Interactive Bridal & Salon FAQ */}
+      {/* 9. Concise FAQ & Admin Link */}
       <Reveal3DSection>
         <FaqSection />
       </Reveal3DSection>
 
-      {/* Minimal Owner Admin Bar */}
       <section className="py-8 px-4 bg-[#111111] text-center border-t border-[#C9A227]/25">
         <Link
           to="/admin"

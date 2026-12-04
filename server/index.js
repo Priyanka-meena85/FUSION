@@ -479,17 +479,85 @@ app.patch('/api/artists/:id/leave', requireAdmin, async (req, res) => {
   res.json({ artist: db.prepare('SELECT * FROM artists WHERE id = ?').get(id) });
 });
 
-// Public calendar (strips customer PII)
-app.get('/api/calendar', async (_req, res) => {
+// Public calendar (strips customer PII; supports optional ?month=YYYY-MM & ?artist=Name)
+const MUHURAT_DAYS = new Set([5, 8, 12, 14, 18, 21, 24, 27]);
+
+app.get('/api/calendar', async (req, res) => {
   if (dbAdapter.driver === 'prisma') {
     const cal = await dbAdapter.prismaBackend.getPublicCalendar(dbAdapter.prismaBackend.prisma);
     return res.json(cal);
   }
   releaseExpiredHolds();
-  const dates = db
-    .prepare('SELECT date_str, day_num, status, hold_expires_at FROM calendar_dates ORDER BY day_num ASC')
-    .all();
-  res.json({ dates, serverTime: Date.now() });
+
+  const monthParam = typeof req.query.month === 'string' && /^\d{4}-\d{2}$/.test(req.query.month)
+    ? req.query.month
+    : null;
+  const artistParam = typeof req.query.artist === 'string' ? req.query.artist.trim() : '';
+
+  if (!monthParam) {
+    const dates = db
+      .prepare('SELECT date_str, day_num, status, hold_expires_at FROM calendar_dates ORDER BY day_num ASC')
+      .all();
+    return res.json({ dates, serverTime: Date.now() });
+  }
+
+  const [yearStr, monStr] = monthParam.split('-');
+  const year = Number(yearStr);
+  const mon = Number(monStr);
+  const daysInMonth = new Date(year, mon, 0).getDate();
+
+  const calRows = db
+    .prepare('SELECT date_str, day_num, status, hold_expires_at FROM calendar_dates WHERE date_str LIKE ?')
+    .all(`${monthParam}-%`);
+  const calMap = new Map(calRows.map((r) => [r.date_str, r]));
+
+  const bookingRows = db
+    .prepare(
+      `SELECT event_date, status, artist_name, makeup_type, hold_expires_at FROM bookings WHERE event_date LIKE ? AND status IN ('confirmed', 'locked', 'hold', 'pending_payment')`
+    )
+    .all(`${monthParam}-%`);
+
+  let artistLeaves = new Set();
+  if (artistParam) {
+    const artistRow = db.prepare('SELECT leave_dates FROM artists WHERE name = ?').get(artistParam);
+    if (artistRow?.leave_dates) {
+      artistLeaves = new Set(artistRow.leave_dates.split(',').map((s) => s.trim()).filter(Boolean));
+    }
+  }
+
+  const dates = [];
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dd = String(day).padStart(2, '0');
+    const date_str = `${monthParam}-${dd}`;
+    const calRow = calMap.get(date_str);
+    const dayBookings = bookingRows.filter((b) => b.event_date === date_str);
+
+    let status = calRow?.status || 'available';
+    let hold_expires_at = calRow?.hold_expires_at || null;
+
+    if (!calRow && dayBookings.length > 0) {
+      const hasLocked = dayBookings.some((b) => b.status === 'confirmed' || b.status === 'locked');
+      status = hasLocked ? 'locked' : 'hold';
+      hold_expires_at = dayBookings.find((b) => b.hold_expires_at)?.hold_expires_at || null;
+    }
+
+    const artistConflict = artistParam
+      ? dayBookings.some((b) => (b.artist_name || '').toLowerCase().startsWith(artistParam.toLowerCase()))
+      : false;
+    const artistLeave = artistLeaves.has(date_str);
+
+    dates.push({
+      date_str,
+      day_num: day,
+      status,
+      hold_expires_at,
+      isMuhurat: MUHURAT_DAYS.has(day),
+      artistLeave,
+      artistBooked: artistConflict,
+    });
+  }
+
+  res.json({ dates, month: monthParam, serverTime: Date.now() });
 });
 
 app.post('/api/bookings', writeLimiter, async (req, res) => {
@@ -1064,6 +1132,90 @@ app.get('/api/journey', async (req, res) => {
   }
 
   res.json({ steps, prepForm, latestBooking: activeBooking });
+});
+
+// OTP-Authenticated Bride Portal Access (Cross-Device Login)
+const brideOtpChallenges = new Map();
+
+function normalizePhoneDigits(raw) {
+  const digits = String(raw || '').replace(/\D/g, '');
+  return digits.length >= 10 ? digits.slice(-10) : digits;
+}
+
+app.post('/api/portal/request-otp', writeLimiter, (req, res) => {
+  const phone = String(req.body?.phone || '').trim();
+  const last10 = normalizePhoneDigits(phone);
+  if (last10.length < 10) {
+    return res.status(400).json({ error: 'Enter a valid 10-digit WhatsApp phone number.' });
+  }
+  const allBookings = db
+    .prepare(`SELECT id, phone, customer_name, event_date, package_name, receipt_code FROM bookings ORDER BY id DESC`)
+    .all();
+  const match = allBookings.find((b) => normalizePhoneDigits(b.phone) === last10);
+  if (!match) {
+    return res.status(404).json({ error: 'No bridal booking found for this phone number.' });
+  }
+  const otp = String(Math.floor(1000 + Math.random() * 9000));
+  brideOtpChallenges.set(last10, {
+    otp,
+    bookingId: match.id,
+    expiresAt: Date.now() + 5 * 60 * 1000,
+    attempts: 0,
+  });
+  sendWhatsAppTemplate({
+    phone: match.phone,
+    templateName: 'bride_portal_otp',
+    params: [match.customer_name, otp],
+  }).catch(() => {});
+  return res.json({
+    ok: true,
+    message: '4-digit OTP sent to your WhatsApp number.',
+    ...(!secConfig.isProd ? { devOtp: otp } : {}),
+  });
+});
+
+app.post('/api/portal/verify-otp', writeLimiter, (req, res) => {
+  const last10 = normalizePhoneDigits(req.body?.phone);
+  const otp = String(req.body?.otp || '').trim();
+  const entry = brideOtpChallenges.get(last10);
+  if (!entry || entry.expiresAt < Date.now()) {
+    return res.status(400).json({ error: 'OTP expired or not requested. Request a new code.' });
+  }
+  entry.attempts += 1;
+  if (entry.attempts > 5) {
+    brideOtpChallenges.delete(last10);
+    return res.status(429).json({ error: 'Too many invalid OTP attempts. Request a new code.' });
+  }
+  if (!timingSafeMatch(entry.otp, otp)) {
+    return res.status(401).json({ error: 'Incorrect 4-digit OTP.' });
+  }
+  brideOtpChallenges.delete(last10);
+  const bookingToken = signBookingToken(entry.bookingId);
+  res.cookie('fusion_booking_token', bookingToken, {
+    httpOnly: true,
+    secure: secConfig.isProd,
+    sameSite: 'strict',
+    path: '/',
+    maxAge: 90 * 24 * 3600 * 1000,
+  });
+  const booking = db.prepare('SELECT id, customer_name, city, event_date, package_name, artist_name, advance_amount, total_price, status, reschedule_count, receipt_code FROM bookings WHERE id = ?').get(entry.bookingId);
+  return res.json({ ok: true, booking });
+});
+
+app.post('/api/admin/run-reminders', requireAdmin, (_req, res) => {
+  releaseExpiredHolds();
+  const now = Date.now();
+  const expiringSoon = db
+    .prepare(`SELECT id, customer_name, event_date, hold_expires_at FROM bookings WHERE status = 'hold' AND hold_expires_at IS NOT NULL AND hold_expires_at <= ?`)
+    .all(now + 12 * 3600 * 1000);
+  const waitlistCount = db.prepare(`SELECT COUNT(*) AS cnt FROM waitlist WHERE notified = 0`).get().cnt;
+  res.json({
+    ok: true,
+    checkedAt: new Date(now).toISOString(),
+    holdWarningsQueued: expiringSoon.length,
+    pendingWaitlistCount: waitlistCount,
+    summary: `Checked holds (${expiringSoon.length} expiring within 12h) and ${waitlistCount} waiting brides.`,
+  });
 });
 
 app.patch('/api/journey/:id', requireBookingAccess, async (req, res) => {

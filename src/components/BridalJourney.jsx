@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import { FALLBACK_JOURNEY_STEPS } from '../data/salonData';
 import { CssCheck, CssPhone, CssSparkle, CssStar } from './CssIcons';
 
 export default function BridalJourney({ onJourneyUpdate }) {
-  const [steps, setSteps] = useState([]);
+  const [steps, setSteps] = useState(FALLBACK_JOURNEY_STEPS);
   const [latestBooking, setLatestBooking] = useState(null);
   const [prepForm, setPrepForm] = useState({
     lehenga_colour: 'Deep Red Velvet',
@@ -15,6 +16,55 @@ export default function BridalJourney({ onJourneyUpdate }) {
   const [rescheduleDate, setRescheduleDate] = useState('2026-02-26');
   const [rescheduleMsg, setRescheduleMsg] = useState('');
   const [celebrateDDay, setCelebrateDDay] = useState(false);
+  const [otpPhone, setOtpPhone] = useState('+91 98290 44120');
+  const [otpCode, setOtpCode] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpNotice, setOtpNotice] = useState('');
+
+  const handleRequestOtp = async () => {
+    setOtpNotice('');
+    try {
+      const res = await fetch('/api/portal/request-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ phone: otpPhone }),
+      });
+      const d = await res.json();
+      if (!res.ok) {
+        setOtpNotice(d.error || 'Could not send OTP.');
+        return;
+      }
+      setOtpSent(true);
+      setOtpNotice(d.devOtp ? `OTP sent! (Dev code: ${d.devOtp})` : d.message);
+    } catch {
+      setOtpNotice('Unable to reach server.');
+    }
+  };
+
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    setOtpNotice('');
+    try {
+      const res = await fetch('/api/portal/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ phone: otpPhone, otp: otpCode }),
+      });
+      const d = await res.json();
+      if (!res.ok) {
+        setOtpNotice(d.error || 'OTP verification failed.');
+        return;
+      }
+      setOtpSent(false);
+      setOtpCode('');
+      setOtpNotice('Portal unlocked!');
+      loadJourney();
+    } catch {
+      setOtpNotice('Verification error.');
+    }
+  };
 
   const getBookingHeaders = () => ({
     'Content-Type': 'application/json',
@@ -22,11 +72,11 @@ export default function BridalJourney({ onJourneyUpdate }) {
 
   const loadJourney = () => {
     fetch('/api/journey', { headers: getBookingHeaders(), credentials: 'include' })
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((data) => {
-        if (data.steps) setSteps(data.steps);
-        if (data.prepForm) setPrepForm(data.prepForm);
-        if (data.latestBooking) setLatestBooking(data.latestBooking);
+        if (data?.steps?.length) setSteps(data.steps);
+        if (data?.prepForm) setPrepForm(data.prepForm);
+        if (data?.latestBooking) setLatestBooking(data.latestBooking);
       })
       .catch(() => {});
   };
@@ -103,6 +153,57 @@ export default function BridalJourney({ onJourneyUpdate }) {
             Track your D-30 to D+1 reminders, submit your Outfit &amp; Jewellery form, or reschedule 1-time without calling.
           </p>
         </div>
+
+        {/* Cross-Device OTP Bride Portal Access */}
+        {!latestBooking && (
+          <div className="mb-8 rounded-3xl bg-white/5 border border-[#C9A227]/40 p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+              <div className="text-[10px] uppercase tracking-[0.2em] text-[#F3DF98] font-bold">
+                Cross-Device Bride Portal Login
+              </div>
+              <p className="text-xs text-white/75 mt-1">
+                Already booked? Unlock your personal D-30 timeline, prep form &amp; reschedule portal using your WhatsApp phone + OTP.
+              </p>
+              {otpNotice && <p className="text-[11px] text-emerald-300 mt-1">{otpNotice}</p>}
+            </div>
+
+            <form onSubmit={handleVerifyOtp} className="flex flex-wrap items-center gap-2 shrink-0">
+              <input
+                type="text"
+                value={otpPhone}
+                onChange={(e) => setOtpPhone(e.target.value)}
+                placeholder="WhatsApp Phone"
+                className="px-3 py-2 rounded-xl bg-black/50 border border-white/20 text-xs text-white w-36"
+              />
+              {!otpSent ? (
+                <button
+                  type="button"
+                  onClick={handleRequestOtp}
+                  className="press-bounce px-4 py-2 rounded-xl bg-[#C9A227] text-[#111111] text-xs font-bold cursor-pointer"
+                >
+                  Send OTP
+                </button>
+              ) : (
+                <>
+                  <input
+                    type="text"
+                    maxLength={4}
+                    value={otpCode}
+                    onChange={(e) => setOtpCode(e.target.value)}
+                    placeholder="4-digit OTP"
+                    className="px-3 py-2 rounded-xl bg-black/50 border border-[#C9A227] text-xs text-white w-24 text-center font-mono"
+                  />
+                  <button
+                    type="submit"
+                    className="press-bounce px-4 py-2 rounded-xl bg-[#C9A227] text-[#111111] text-xs font-bold cursor-pointer"
+                  >
+                    Unlock Portal
+                  </button>
+                </>
+              )}
+            </form>
+          </div>
+        )}
 
         {/* #18 Bride Personal Dashboard + #12 Reschedule */}
         {latestBooking && (

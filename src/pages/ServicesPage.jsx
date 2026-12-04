@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import ServicesCalculator from '../components/ServicesCalculator';
+import NailConfigurator from '../components/NailConfigurator';
 import ArtistsGroomSection from '../components/ArtistsGroomSection';
 import LoyaltyMembership from '../components/LoyaltyMembership';
 
@@ -25,6 +26,11 @@ export default function ServicesPage({ selectedArtist, onChooseArtist, onBookGro
         ]}
       />
       <ServicesCalculator onTokenBooked={onTokenBooked} />
+      <section className="py-12 px-4 bg-[#F7F3EB] border-y border-stone-200/80">
+        <div className="max-w-5xl mx-auto">
+          <NailConfigurator onBookNail={() => navigate('/book')} />
+        </div>
+      </section>
       <ArtistsGroomSection
         selectedArtist={selectedArtist}
         onChooseArtist={(name) => {

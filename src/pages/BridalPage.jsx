@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import LookFinder from '../components/LookFinder';
+import PreBridalQuiz from '../components/PreBridalQuiz';
 import AiStudioMirror from '../components/AiStudioMirror';
 import BridalJourney from '../components/BridalJourney';
 import BrideSuiteExtra from '../components/BrideSuiteExtra';
@@ -31,6 +32,7 @@ export default function BridalPage({ onSelectLookForBooking, onJourneyUpdate }) 
         ]}
       />
       <LookFinder onBookLook={handleBookFromBridal} />
+      <PreBridalQuiz onApplyQuiz={handleBookFromBridal} />
       <AiStudioMirror onApplyRecommendation={handleBookFromBridal} />
       <BridalJourney onJourneyUpdate={onJourneyUpdate} />
       <BrideSuiteExtra

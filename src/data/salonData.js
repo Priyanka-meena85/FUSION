@@ -200,13 +200,25 @@ export const ARTIST_META = {
 
 export const DREAM_TEAM_SPECIALISTS = [
   {
+    id: 'party-siders',
+    name: 'Ananya Sharma',
+    role: 'Party & Siders Makeup Squad Lead',
+    experience: '6+ Yrs · 45-60 Min Turnaround',
+    detail: 'Dedicated fast-turnaround HD glam for mothers, sisters & bridesmaids so bridal directors stay 100% focused on the bride.',
+    image: '/images/bride-glam-2.jpg',
+    badge: 'Siders & Family Squad',
+    priceLabel: '₹3,500 – ₹5,000 / Guest',
+    packageName: 'Party Makeup',
+    price: 5000,
+  },
+  {
     id: 'hair-draping',
     name: 'Kavita Joshi',
-    role: 'Bridal Hair Couture & Double-Dupatta Draping Lead',
-    experience: '8+ Yrs · 500+ Bridal Buns & Safas',
-    detail: 'Executes floral jadau buns, hair extensions & crisp Marwari double-dupatta pinning in parallel with your makeup artist.',
+    role: 'Rajputi Poshak, Double-Dupatta & Hair Couture',
+    experience: '8+ Yrs · 500+ Buns & Safas',
+    detail: 'Executes floral jadau buns, hair extensions & crisp Marwari/Rajputi odhni pinning in parallel with your makeup artist.',
     image: '/images/mirror-bride.jpg',
-    badge: 'Parallel Morning Team',
+    badge: 'Draping & Safa Master',
     priceLabel: 'Included in Bridal / ₹1,200 Add-on',
     packageName: 'Party Makeup',
     price: 5000,
@@ -214,14 +226,26 @@ export const DREAM_TEAM_SPECIALISTS = [
   {
     id: 'nail-artist',
     name: 'Meenakshi Verma',
-    role: 'Senior Gel Extensions & 24K Bridal Nail Artist',
+    role: 'Senior Gel Extensions & Nail Art Educator',
     experience: '6+ Yrs · 400+ Bridal Gel Sets',
-    detail: 'Soft nail-pink French tips, Kundan stone inlays, and chip-resistant builder gel sculpted 24 hours before Mehendi.',
+    detail: 'Almond/Coffin builder gel, French tips, cat-eye chrome & Kundan nail inlays cured for 3+ weeks.',
     image: '/images/nails.jpg',
     badge: 'Nail Atelier Specialist',
     priceLabel: '₹1,299 – ₹1,999',
     packageName: 'Party Makeup',
     price: 1499,
+  },
+  {
+    id: 'color-skin',
+    name: 'Zoya Khan & Priyanka Pareek',
+    role: 'Hair Nanoplastia, Lash Lift & Hydra Estheticians',
+    experience: '7+ Yrs · Clinical Skin & Color',
+    detail: 'Balayage, Moroccan Keratin, Korean Glass-Skin Hydra Facials, Brow Lamination & Mink Lash extensions.',
+    image: '/images/artist-neha.jpg',
+    badge: 'Color, Lash & Skin Lab',
+    priceLabel: '₹999 – ₹4,999',
+    packageName: 'Party Makeup',
+    price: 2499,
   },
 ];
 
@@ -239,6 +263,47 @@ export const HYGIENE_STANDARDS = [
     detail: 'If your assigned director has an emergency, a Mini Jain-certified director of equal or higher tier steps in at ₹0 extra.',
   },
 ];
+
+export const FALLBACK_ARTISTS = [
+  { id: 1, name: 'Riya Sen', specialty: 'Bridal & Airbrush Director', experience: '8+ Yrs · 320+ Brides', rating: 4.9, leave_dates: '2026-02-25' },
+  { id: 2, name: 'Neha Kapoor', specialty: 'Pastel, Dewy & Engagement', experience: '6+ Yrs · 180+ Looks', rating: 4.8, leave_dates: '2026-02-16' },
+  { id: 3, name: 'Arjun Mehta', specialty: 'Groom Grooming & Hair Styling', experience: '7+ Yrs · Unisex Lead', rating: 4.7, leave_dates: '2026-02-22' },
+  { id: 4, name: 'Simran Verma', specialty: 'Pre-Bridal Skin & Hydra Facial', experience: '5+ Yrs · Skin Specialist', rating: 4.8, leave_dates: '' },
+];
+
+export const FALLBACK_REVIEWS = [
+  { id: 1, bride_name: 'Ananya Rathore', city: 'Jaipur', look_type: 'HD Bridal · Red Lehenga', rating: 5, comment: 'Looked in the Magical Mirror during trial and knew instantly! Zero cakeyness even after 14 hours of pheras.' },
+  { id: 2, bride_name: 'Meera Jain', city: 'Ajmer', look_type: 'Pastel Engagement Look', rating: 5, comment: 'Riya and team came right at 5:30 AM. The 48-hour date lock and D-30 reminders meant zero follow-up stress.' },
+  { id: 3, bride_name: 'Sana Sheikh', city: 'Ajmer', look_type: 'Airbrush Bridal', rating: 5, comment: 'Best unisex salon near Naka Madar. My husband also got his Groom Package done here — natural, camera-ready finish.' },
+  { id: 4, bride_name: 'Ritika Goyal', city: 'Pushkar', look_type: 'Red Bridal + Kundan', rating: 4, comment: 'Transparent pricing on the website saved us so much back and forth. Worth every rupee!' },
+];
+
+export const FALLBACK_CAMPAIGNS = [
+  { id: 1, key: 'karwa', title: 'Karwa Chauth Offer', subtitle: 'Past Brides & Married Clients', offer_text: 'Flat 25% OFF on Festive Saree Draping + Glow Makeup + Hair Styling', target_count: 184, enabled: 1, last_sent_at: 'Auto-scheduled · 184 clients' },
+  { id: 2, key: 'diwali', title: 'Diwali Party Makeup Offer', subtitle: 'All Ajmer Salon Clients', offer_text: 'Party Glam + Hair Spa Combo at ₹3,999 (Save ₹1,500) + Priority Slot', target_count: 312, enabled: 0, last_sent_at: null },
+  { id: 3, key: 'eid', title: 'Eid Offer', subtitle: 'Festive Glow & Grooming', offer_text: 'Hydra Facial + Party Makeup / Groom Styling Flat 20% OFF', target_count: 146, enabled: 0, last_sent_at: null },
+];
+
+export const FALLBACK_JOURNEY_STEPS = [
+  { id: 1, day_label: 'D-30', title: 'Skincare Start', subtitle: 'Hydration & Barrier Prep', detail: 'AM/PM gentle cleanser, hyaluronic serum & SPF 50. Avoid new actives.', completed: 1 },
+  { id: 2, day_label: 'D-15', title: 'Facial + Trial Reminder', subtitle: 'Glow Clean-up & Shade Match', detail: 'Visit Fusion Naka Madar for Hydra-Glow Facial and undertone patch test.', completed: 1 },
+  { id: 3, day_label: 'D-7', title: 'Final Trial — 25 Jan, 4 PM', subtitle: 'Lehenga & Jewellery Sync', detail: 'Full eye & lip look lock with Riya Sen. Bring blouse & dupatta.', completed: 0 },
+  { id: 4, day_label: 'D-1', title: 'Venue: Hotel, Reporting 5:30 AM', subtitle: 'Artist Checklist & Bag Ready', detail: 'Riya Sen (+91 98290 44100) confirmed. Keep safety pins & lenses ready.', completed: 0 },
+  { id: 5, day_label: 'D-Day', title: 'Dulhan Ready!', subtitle: 'Royal Bridal Transformation', detail: '3-hour calm glam session with setting mist lock for 16-hour wear.', completed: 0 },
+  { id: 6, day_label: 'D+1', title: 'Thank You + Review', subtitle: 'Share Your Glow & Earn ₹500', detail: 'Rate your Fusion experience on Google & unlock your FUSION500 referral.', completed: 0 },
+];
+
+const MUHURAT_DAYS = new Set([5, 8, 12, 14, 18, 21, 24, 27]);
+export function buildFallbackMonthDates(monthStr = '2026-02') {
+  const [y, m] = monthStr.split('-').map(Number);
+  const days = new Date(y, m, 0).getDate();
+  return Array.from({ length: days }, (_, idx) => {
+    const day = idx + 1;
+    const dd = String(day).padStart(2, '0');
+    const status = day === 5 || day === 12 ? 'locked' : day === 14 || day === 21 ? 'hold' : 'available';
+    return { date_str: `${monthStr}-${dd}`, day_num: day, status, isMuhurat: MUHURAT_DAYS.has(day) };
+  });
+}
 
 export const PRO_BRANDS = [
   'MAC Cosmetics',

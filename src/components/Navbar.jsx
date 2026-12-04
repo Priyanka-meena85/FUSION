@@ -1,24 +1,25 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { useLang } from '../context/LangContext';
 import { CssClock, CssPhone, CssStar, FusionLogoMark } from './CssIcons';
-
-const NAV_LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/bridal', label: 'Bridal & AI' },
-  { to: '/services', label: 'Services' },
-  { to: '/gallery', label: 'Gallery' },
-  { to: '/book', label: 'Book Now' },
-  { to: '/reviews', label: 'Reviews' },
-  { to: '/contact', label: 'Contact' },
-];
 
 export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const { lang, setLang, t } = useLang();
+
+  const NAV_LINKS = [
+    { to: '/', label: t('navHome') },
+    { to: '/bridal', label: t('navBridal') },
+    { to: '/services', label: t('navServices') },
+    { to: '/gallery', label: t('navGallery') },
+    { to: '/book', label: t('navBook') },
+    { to: '/reviews', label: t('navReviews') },
+    { to: '/contact', label: t('navContact') },
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-white/88 backdrop-blur-xl text-[#111111]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-        {/* Left: Circular Brand Crest + Minimal Wordmark */}
         <NavLink to="/" onClick={() => setDrawerOpen(false)} className="flex items-center gap-3 group">
           <FusionLogoMark size={40} />
           <div>
@@ -64,8 +65,29 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right: Admin + WhatsApp + Mobile Drawer Toggle */}
+        {/* Right: EN/HI Language Toggle + Admin + WhatsApp */}
         <div className="flex items-center gap-2">
+          <div className="inline-flex items-center rounded-full border border-stone-200 bg-[#FDFBF7] p-0.5 text-[10px] font-bold">
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              className={`px-2 py-1 rounded-full cursor-pointer transition ${
+                lang === 'en' ? 'bg-[#111111] text-white' : 'text-stone-500'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('hi')}
+              className={`px-2 py-1 rounded-full cursor-pointer transition ${
+                lang === 'hi' ? 'bg-[#9E1B2B] text-white' : 'text-stone-500'
+              }`}
+            >
+              हिं
+            </button>
+          </div>
+
           <NavLink
             to="/admin"
             onClick={() => setDrawerOpen(false)}

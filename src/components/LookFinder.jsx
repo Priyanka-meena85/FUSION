@@ -10,11 +10,18 @@ const LEHENGA_OPTIONS = [
   { id: 'Pink', label: 'Pink', swatch: '#C94A7C', variant: 'engagement' },
 ];
 
+const HERITAGE_STYLES = [
+  { id: 'Rajputi Royal', note: 'Borla-framed brow arch, warm bronze lid & velvet crimson lip' },
+  { id: 'Marwari Heritage', note: 'Kohl-rimmed royal eye, sculpted gold glow & double-dupatta sync' },
+  { id: 'Pastel Phera', note: 'Featherlight dewy airbrush with rosewater blush & glass highlight' },
+  { id: 'Cocktail Shimmer', note: 'Champagne metallic lid, soft smokey wing & glossy nude-rose lip' },
+];
 const JEWELLERY_OPTIONS = ['Kundan', 'Polki', 'Gold'];
 const MAKEUP_OPTIONS = ['HD', 'Airbrush'];
 
 export default function LookFinder({ onBookLook }) {
   const [lehenga, setLehenga] = useState(LEHENGA_OPTIONS[0]);
+  const [heritage, setHeritage] = useState(HERITAGE_STYLES[0]);
   const [jewellery, setJewellery] = useState('Kundan');
   const [makeup, setMakeup] = useState('HD');
   const [sparkleKey, setSparkleKey] = useState(0);
@@ -31,11 +38,11 @@ export default function LookFinder({ onBookLook }) {
       ? 'Neha Kapoor (Pastel & Dewy Specialist)'
       : 'Riya Sen (Lead Bridal Artist)';
 
-  const aiLookName = `${lehenga.id} Lehenga · ${jewellery} Glow · ${makeup} Finish`;
+  const aiLookName = `${heritage.id} · ${lehenga.id} Lehenga · ${jewellery}`;
   const aiSummary =
     makeup === 'Airbrush'
-      ? 'Featherlight silicone-free airbrush base with sculpted soft-bronze eyes and 16-hr sweat-proof seal.'
-      : 'Luminous HD satin-matte skin, kohl-rimmed royal eyes, and custom undertone lip blend.';
+      ? `${heritage.note}. Featherlight silicone-free airbrush base with 16-hr sweat-proof seal.`
+      : `${heritage.note}. Luminous HD satin-matte skin & custom undertone lip blend.`;
 
   useEffect(() => {
     const obj = { val: prevPriceRef.current };
@@ -131,8 +138,33 @@ export default function LookFinder({ onBookLook }) {
             </div>
 
             <div>
+              <label className="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-2">
+                2. Regional Heritage Preset
+              </label>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {HERITAGE_STYLES.map((hs) => {
+                  const active = heritage.id === hs.id;
+                  return (
+                    <button
+                      key={hs.id}
+                      type="button"
+                      onClick={() => setHeritage(hs)}
+                      className={`press-bounce py-2 px-2.5 rounded-xl border text-[11px] font-semibold cursor-pointer transition ${
+                        active
+                          ? 'border-[#111111] bg-[#111111] text-[#F3DF98]'
+                          : 'border-stone-200 bg-[#FDFBF7] text-stone-700 hover:border-[#C9A227]'
+                      }`}
+                    >
+                      {hs.id}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
               <label className="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-2.5">
-                2. Jewellery Style
+                3. Jewellery Style
               </label>
               <div className="grid grid-cols-3 gap-2.5">
                 {JEWELLERY_OPTIONS.map((j) => {
@@ -157,7 +189,7 @@ export default function LookFinder({ onBookLook }) {
 
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-2.5">
-                3. Makeup Finish
+                4. Makeup Finish
               </label>
               <div className="grid grid-cols-2 gap-3">
                 {MAKEUP_OPTIONS.map((m) => {

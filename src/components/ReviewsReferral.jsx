@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { FALLBACK_REVIEWS } from '../data/salonData';
 import { CssCheck, CssCopy, CssSparkle, CssStar } from './CssIcons';
 
 function resolveAttributedArtist(rev) {
@@ -12,7 +13,7 @@ function resolveAttributedArtist(rev) {
 const ARTIST_FILTERS = ['All', 'Riya Sen', 'Neha Kapoor', 'Arjun Mehta', 'Mini Jain'];
 
 export default function ReviewsReferral() {
-  const [reviews, setReviews] = useState([]);
+  const [reviews, setReviews] = useState(FALLBACK_REVIEWS);
   const [artistFilter, setArtistFilter] = useState('All');
   const [hoverRating, setHoverRating] = useState(5);
   const [showModal, setShowModal] = useState(false);
@@ -24,9 +25,9 @@ export default function ReviewsReferral() {
 
   const loadReviews = () => {
     fetch('/api/reviews')
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((data) => {
-        if (data.reviews) setReviews(data.reviews);
+        if (data?.reviews?.length) setReviews(data.reviews);
       })
       .catch(() => {});
   };

@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react';
+import { FALLBACK_CAMPAIGNS } from '../data/salonData';
 import { CssSparkle } from './CssIcons';
 
 export default function FestivalOffers() {
-  const [campaigns, setCampaigns] = useState([]);
+  const [campaigns, setCampaigns] = useState(FALLBACK_CAMPAIGNS);
   const [authNotice, setAuthNotice] = useState('');
 
   useEffect(() => {
     fetch('/api/campaigns')
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((data) => {
-        if (data.campaigns) setCampaigns(data.campaigns);
+        if (data?.campaigns?.length) setCampaigns(data.campaigns);
       })
       .catch(() => {});
   }, []);

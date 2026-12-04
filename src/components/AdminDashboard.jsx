@@ -16,6 +16,7 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, onUnau
   const [activeTab, setActiveTab] = useState('operations'); // 'operations' | 'reports' | 'pro' | 'media'
   const [peakPricingOn, setPeakPricingOn] = useState(true);
   const [flashSent, setFlashSent] = useState(false);
+  const [reminderStatus, setReminderStatus] = useState('');
   const [uploadStatus, setUploadStatus] = useState('');
   const [now, setNow] = useState(Date.now());
 
@@ -93,6 +94,18 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, onUnau
       body: JSON.stringify({ date_str: '2026-02-18' }),
     });
     loadOverview();
+  };
+
+  const handleRunReminders = async () => {
+    setReminderStatus('Checking...');
+    try {
+      const res = await fetch('/api/admin/run-reminders', { method: 'POST', credentials: 'include' });
+      const d = await res.json();
+      setReminderStatus(res.ok ? d.summary : d.error || 'Failed');
+      loadOverview();
+    } catch {
+      setReminderStatus('Unable to reach server.');
+    }
   };
 
   return (
@@ -308,6 +321,23 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, onUnau
               <div className="bg-red-950/60 border border-red-400/40 p-3 rounded-xl flex justify-between items-center">
                 <span><strong>24. Inventory Alert:</strong> Setting Spray low (2 days left)</span>
                 <span className="px-2 py-0.5 rounded-full bg-[#B01E2E] text-white text-[10px] font-bold">Reorder</span>
+              </div>
+
+              <div className="bg-black/35 border border-[#D4AF37]/30 p-3 rounded-xl space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <div className="font-bold text-[#F5E08E]">25. Hold Watchdog &amp; WhatsApp Reminders</div>
+                    <div className="text-[11px] text-white/65">Expire overdue holds &amp; notify waitlisted brides</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleRunReminders}
+                    className="px-3 py-1.5 rounded-full bg-[#D4AF37] text-[#121212] font-bold cursor-pointer shrink-0"
+                  >
+                    Run Watchdog
+                  </button>
+                </div>
+                {reminderStatus && <div className="text-[11px] text-emerald-300">{reminderStatus}</div>}
               </div>
             </div>
           </div>
