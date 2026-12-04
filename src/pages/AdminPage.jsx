@@ -84,25 +84,25 @@ export default function AdminPage({ refreshTrigger }) {
 
   if (checkingSession) {
     return (
-      <div className="min-h-[75vh] bg-[#111111] text-[#FDFBF7] flex items-center justify-center px-4 py-16">
-        <p className="text-xs uppercase tracking-widest text-[#F3DF98]">Verifying Owner Session...</p>
+      <div className="min-h-[75vh] bg-[#111111] text-white flex items-center justify-center px-4 py-16">
+        <p className="text-xs uppercase tracking-widest text-[#C59B38]">Verifying Owner Session...</p>
       </div>
     );
   }
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-[80vh] bg-[#111111] text-[#FDFBF7] flex items-center justify-center px-4 py-14">
+      <div className="min-h-[80vh] bg-[#111111] text-white flex items-center justify-center px-4 py-14">
         <div className="w-full max-w-md space-y-4">
           <form
             onSubmit={handleLogin}
-            className="rounded-3xl bg-[#1A1614] border border-[#C9A227]/50 p-7 text-center shadow-[0_24px_70px_rgba(0,0,0,0.6)] space-y-4"
+            className="rounded-3xl bg-white/[0.04] backdrop-blur-xl border border-[#C59B38]/40 p-7 text-center shadow-[0_24px_70px_rgba(0,0,0,0.6)] space-y-4"
           >
-            <div className="w-12 h-12 mx-auto rounded-full bg-[#9E1B2B] border border-[#C9A227] flex items-center justify-center text-[#F3DF98]">
+            <div className="w-12 h-12 mx-auto rounded-full bg-white/10 border border-[#C59B38] flex items-center justify-center text-[#C59B38]">
               <CssLock />
             </div>
             <div>
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[#F3DF98] font-bold">
+              <span className="text-[10px] uppercase tracking-[0.22em] text-[#C59B38] font-bold">
                 Protected Area · By Mini Jain
               </span>
               <h1 className="font-display text-2xl font-bold mt-1 text-white">Owner Admin Sign-In</h1>
@@ -112,7 +112,7 @@ export default function AdminPage({ refreshTrigger }) {
             </div>
 
             {!apiAvailable && (
-              <div className="rounded-xl bg-amber-950/60 border border-amber-400/40 px-3 py-2 text-[11px] text-amber-200">
+              <div className="rounded-xl bg-white/5 border border-[#C59B38]/40 px-3 py-2 text-[11px] text-[#C59B38]">
                 Running in Static Hosting Preview — Demo CRM mode is enabled with PIN <strong>2026</strong>.
               </div>
             )}
@@ -125,7 +125,7 @@ export default function AdminPage({ refreshTrigger }) {
               value={pin}
               onChange={(e) => setPin(e.target.value)}
               placeholder="Enter Owner PIN (2026)"
-              className="w-full text-center tracking-[0.35em] font-mono text-base px-4 py-3 rounded-2xl bg-black/50 border border-[#C9A227]/50 text-[#F3DF98] focus:outline-none focus:border-[#F3DF98]"
+              className="w-full text-center tracking-[0.35em] font-mono text-base px-4 py-3 rounded-2xl bg-black/50 border border-white/20 text-[#C59B38] focus:outline-none focus:border-[#C59B38]"
             />
 
             {mfaEnabled && (
@@ -137,17 +137,17 @@ export default function AdminPage({ refreshTrigger }) {
                 value={mfaCode}
                 onChange={(e) => setMfaCode(e.target.value)}
                 placeholder="6-Digit Authenticator MFA"
-                className="w-full text-center tracking-[0.35em] font-mono text-sm px-4 py-2.5 rounded-2xl bg-black/50 border border-[#C9A227]/40 text-white focus:outline-none focus:border-[#F3DF98]"
+                className="w-full text-center tracking-[0.35em] font-mono text-sm px-4 py-2.5 rounded-2xl bg-black/50 border border-white/20 text-white focus:outline-none focus:border-[#C59B38]"
               />
             )}
 
-            {error && <p className="text-xs text-red-400">{error}</p>}
+            {error && <p className="text-xs text-[#C59B38]">{error}</p>}
 
             <div className="space-y-2.5">
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-shimmer w-full py-3 rounded-full bg-[#9E1B2B] border border-[#C9A227]/70 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+                className="btn-shimmer w-full py-3 rounded-full bg-white text-[#111111] border border-[#C59B38]/60 text-xs font-bold cursor-pointer disabled:opacity-60"
               >
                 {loading ? 'Verifying...' : 'Sign In With Owner PIN'}
               </button>
@@ -155,15 +155,15 @@ export default function AdminPage({ refreshTrigger }) {
               <button
                 type="button"
                 onClick={handleEnterDemo}
-                className="press-bounce w-full py-2.5 rounded-full bg-[#C9A227] text-[#111111] text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className="press-bounce w-full py-2.5 rounded-full bg-[#C59B38] text-[#111111] text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
                 <CssSparkle size={12} /> 1-Click Demo Admin CRM (Instant Access)
               </button>
             </div>
 
             <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-white/65">
-              <span>Dev PIN: <strong className="text-[#F3DF98] font-mono">2026</strong></span>
-              <Link to="/staff" className="inline-flex items-center gap-1 text-[#F3DF98] hover:underline font-semibold">
+              <span>Dev PIN: <strong className="text-[#C59B38] font-mono">2026</strong></span>
+              <Link to="/staff" className="inline-flex items-center gap-1 text-[#C59B38] hover:underline font-semibold">
                 <CssCrown /> Open Staff Morning View &rarr;
               </Link>
             </div>

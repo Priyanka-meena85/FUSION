@@ -31,11 +31,11 @@ export default function NailConfigurator({ onBookNail }) {
   const totalPrice = finish.base + shape.extra + length.extra + (addPedicure ? 999 : 0);
 
   return (
-    <div className="rounded-3xl bg-[#111111] text-[#FDFBF7] p-6 sm:p-8 border border-[#C9A227]/40 shadow-2xl">
+    <div className="rounded-3xl bg-[#111111] text-white p-6 sm:p-8 border border-[#C59B38]/40 shadow-2xl">
       <div className="grid lg:grid-cols-12 gap-7 items-center">
         <div className="lg:col-span-7 space-y-5">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#F3DF98] font-bold">
+            <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#C59B38] font-bold">
               <CssSparkle size={10} /> Nail Shape, Length &amp; Finish Configurator
             </span>
             <h3 className="font-display text-2xl sm:text-3xl font-bold mt-1">
@@ -48,7 +48,7 @@ export default function NailConfigurator({ onBookNail }) {
 
           {/* 1. Shape */}
           <div>
-            <label className="block text-[10px] uppercase tracking-widest text-[#F3DF98] font-bold mb-2">
+            <label className="block text-[10px] uppercase tracking-widest text-[#C59B38] font-bold mb-2">
               1. Nail Shape
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -59,8 +59,8 @@ export default function NailConfigurator({ onBookNail }) {
                   onClick={() => setShape(s)}
                   className={`py-2 px-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition ${
                     shape.id === s.id
-                      ? 'bg-[#C9A227] text-[#111111] border-[#F3DF98]'
-                      : 'bg-white/5 text-white/80 border-white/15 hover:border-[#C9A227]/60'
+                      ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]'
+                      : 'bg-white/5 text-white/80 border-white/15 hover:border-[#C59B38]/60'
                   }`}
                 >
                   {s.label}
@@ -71,7 +71,7 @@ export default function NailConfigurator({ onBookNail }) {
 
           {/* 2. Length */}
           <div>
-            <label className="block text-[10px] uppercase tracking-widest text-[#F3DF98] font-bold mb-2">
+            <label className="block text-[10px] uppercase tracking-widest text-[#C59B38] font-bold mb-2">
               2. Extension Length
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -82,8 +82,8 @@ export default function NailConfigurator({ onBookNail }) {
                   onClick={() => setLength(l)}
                   className={`py-2 px-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition ${
                     length.id === l.id
-                      ? 'bg-[#9E1B2B] text-white border-[#C9A227]'
-                      : 'bg-white/5 text-white/80 border-white/15 hover:border-[#C9A227]/60'
+                      ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]'
+                      : 'bg-white/5 text-white/80 border-white/15 hover:border-[#C59B38]/60'
                   }`}
                 >
                   {l.label}
@@ -94,7 +94,7 @@ export default function NailConfigurator({ onBookNail }) {
 
           {/* 3. Finish */}
           <div>
-            <label className="block text-[10px] uppercase tracking-widest text-[#F3DF98] font-bold mb-2">
+            <label className="block text-[10px] uppercase tracking-widest text-[#C59B38] font-bold mb-2">
               3. Artistry Finish
             </label>
             <div className="grid sm:grid-cols-2 gap-2">
@@ -105,7 +105,7 @@ export default function NailConfigurator({ onBookNail }) {
                   onClick={() => setFinish(f)}
                   className={`p-2.5 rounded-xl border text-left text-xs font-semibold flex items-center justify-between gap-2 cursor-pointer transition ${
                     finish.id === f.id
-                      ? 'bg-white/15 border-[#C9A227] text-white'
+                      ? 'bg-white/15 border-[#C59B38] text-white'
                       : 'bg-white/5 border-white/15 text-white/75 hover:border-white/40'
                   }`}
                 >
@@ -113,7 +113,7 @@ export default function NailConfigurator({ onBookNail }) {
                     <span className="w-3.5 h-3.5 rounded-full border border-white/70 shrink-0" style={{ backgroundColor: f.swatch }} />
                     <span>{f.name}</span>
                   </span>
-                  <span className="text-[#F3DF98]">₹{f.base}</span>
+                  <span className="text-[#C59B38]">₹{f.base}</span>
                 </button>
               ))}
             </div>
@@ -124,7 +124,7 @@ export default function NailConfigurator({ onBookNail }) {
             type="button"
             onClick={() => setAddPedicure((v) => !v)}
             className={`w-full p-3 rounded-xl border text-xs flex items-center justify-between cursor-pointer transition ${
-              addPedicure ? 'bg-emerald-950/60 border-emerald-400/50 text-emerald-200' : 'bg-white/5 border-white/15 text-white/80'
+              addPedicure ? 'bg-[#C59B38]/15 border-[#C59B38] text-white' : 'bg-white/5 border-white/15 text-white/80'
             }`}
           >
             <span className="inline-flex items-center gap-2">
@@ -133,14 +133,14 @@ export default function NailConfigurator({ onBookNail }) {
               </span>
               <span>Add Bridal Rose Spa Pedicure + Toe Gel Polish</span>
             </span>
-            <strong className="text-[#F3DF98]">+₹999</strong>
+            <strong className="text-[#C59B38]">+₹999</strong>
           </button>
         </div>
 
         {/* Visual Preview + Booking Summary */}
         <div className="lg:col-span-5 space-y-4">
           <Tilt3DCard maxTilt={8} scale={1.02} className="rounded-2xl">
-            <div className="relative rounded-2xl overflow-hidden border border-[#C9A227]/45 h-56 bg-black">
+            <div className="relative rounded-2xl overflow-hidden border border-[#C59B38]/45 h-56 bg-black">
               <img src="/images/nails.jpg" alt={finish.name} className="w-full h-full object-cover" />
               <div
                 aria-hidden="true"
@@ -149,10 +149,10 @@ export default function NailConfigurator({ onBookNail }) {
               />
               <div className="absolute bottom-3 inset-x-3 glass-dark rounded-xl px-3.5 py-2 text-[11px] flex items-center justify-between">
                 <div>
-                  <div className="text-[#F3DF98] font-bold">{shape.label} · {length.label}</div>
+                  <div className="text-[#C59B38] font-bold">{shape.label} · {length.label}</div>
                   <div className="text-white/75 text-[10px]">{finish.name}</div>
                 </div>
-                <div className="text-right font-display text-lg font-bold text-[#F3DF98]">
+                <div className="text-right font-display text-lg font-bold text-[#C59B38]">
                   ₹{totalPrice.toLocaleString('en-IN')}
                 </div>
               </div>
@@ -166,13 +166,13 @@ export default function NailConfigurator({ onBookNail }) {
             </div>
             <div className="flex justify-between text-white/75">
               <span>Configured Total</span>
-              <strong className="font-display text-xl text-[#F3DF98]">₹{totalPrice.toLocaleString('en-IN')}</strong>
+              <strong className="font-display text-xl text-[#C59B38]">₹{totalPrice.toLocaleString('en-IN')}</strong>
             </div>
             {onBookNail && (
               <button
                 type="button"
                 onClick={() => onBookNail({ name: `${shape.label} ${length.label} · ${finish.name}`, price: totalPrice })}
-                className="btn-shimmer mt-2 w-full py-3 rounded-full bg-[#C9A227] text-[#111111] font-bold text-xs cursor-pointer"
+                className="btn-shimmer mt-2 w-full py-3 rounded-full bg-[#C59B38] text-[#111111] font-bold text-xs cursor-pointer"
               >
                 Book Custom Nail Session (₹{totalPrice.toLocaleString('en-IN')})
               </button>

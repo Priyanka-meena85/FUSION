@@ -49,7 +49,7 @@ export default function PwaInstallBanner() {
     <>
       {isOffline && (
         <div className="fixed top-16 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
-          <div className="pointer-events-auto rounded-full bg-amber-950/95 border border-amber-400/50 text-amber-100 px-4 py-1.5 text-[11px] font-semibold shadow-lg">
+          <div className="pointer-events-auto rounded-full bg-[#111111] border border-[#C59B38]/60 text-white px-4 py-1.5 text-[11px] font-semibold shadow-lg">
             Offline Mode — Viewing cached FUSION Atelier
           </div>
         </div>
@@ -57,14 +57,14 @@ export default function PwaInstallBanner() {
 
       {!isStandalone && !dismissed && deferredPrompt && (
         <div className="fixed left-4 bottom-20 sm:bottom-6 z-40">
-          <div className="glass-dark rounded-full pl-3 pr-2 py-1.5 flex items-center gap-2.5 shadow-[0_12px_32px_rgba(17,17,17,0.35)]">
-            <span className="w-6 h-6 rounded-full bg-[#C9A227] text-[#111111] flex items-center justify-center">
+          <div className="glass-dark rounded-full pl-3 pr-2 py-1.5 flex items-center gap-2.5 shadow-[0_12px_32px_rgba(17,17,17,0.28)]">
+            <span className="w-6 h-6 rounded-full bg-[#C59B38] text-[#111111] flex items-center justify-center">
               <CssCrown />
             </span>
             <button
               type="button"
               onClick={handleInstall}
-              className="text-xs font-semibold text-[#F3DF98] hover:text-white cursor-pointer"
+              className="text-xs font-semibold text-[#C59B38] hover:text-white cursor-pointer"
             >
               Install FUSION App
             </button>

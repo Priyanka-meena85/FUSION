@@ -39,20 +39,20 @@ export default function FestivalOffers() {
   };
 
   return (
-    <section className="reveal-section py-16 px-4 bg-[#F7F3EB] border-y border-stone-200/80">
+    <section className="reveal-section py-16 px-4 bg-[#F5F5F7] border-y border-[#111111]/8">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-9">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-white px-4 py-1.5 rounded-full border border-[#C9A227]/35">
-            <CssSparkle size={10} className="text-[#C9A227]" /> Auto Repeat Bookings
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111] bg-white px-4 py-1.5 rounded-full border border-[#C59B38]/40">
+            <CssSparkle size={10} className="text-[#C59B38]" /> Auto Repeat Bookings
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
             Festival Offers — Auto WhatsApp Campaign
           </h2>
-          <p className="text-sm text-stone-600 mt-1.5">
+          <p className="text-sm text-[#111111]/60 mt-1.5">
             Toggle ON any festival campaign to auto-send party makeup offers to past brides &amp; Ajmer regulars.
           </p>
           {authNotice && (
-            <p className="text-xs text-[#9E1B2B] font-semibold mt-2">{authNotice}</p>
+            <p className="text-xs text-[#C59B38] font-semibold mt-2">{authNotice}</p>
           )}
         </div>
 
@@ -64,21 +64,21 @@ export default function FestivalOffers() {
                 key={c.id}
                 className={`relative rounded-3xl p-5 border transition-all duration-300 ${
                   on
-                    ? 'bg-[#111111] text-[#FDFBF7] border-[#C9A227] shadow-[0_18px_40px_-15px_rgba(17,17,17,0.3)]'
-                    : 'bg-white text-[#111111] border-stone-200'
+                    ? 'bg-[#111111] text-white border-[#C59B38] shadow-[0_18px_40px_-15px_rgba(17,17,17,0.28)]'
+                    : 'bg-white text-[#111111] border-[#111111]/10'
                 }`}
               >
                 {on && (
-                  <div className="absolute top-3 right-3 text-[#F5E08E] pointer-events-none">
+                  <div className="absolute top-3 right-3 text-[#C59B38] pointer-events-none">
                     <CssSparkle size={16} />
                   </div>
                 )}
 
-                <div className="text-[11px] uppercase tracking-wider font-bold text-[#D4AF37]">
+                <div className="text-[11px] uppercase tracking-wider font-bold text-[#C59B38]">
                   {c.subtitle}
                 </div>
                 <h3 className="font-display text-xl font-bold mt-1">{c.title}</h3>
-                <p className={`text-xs mt-2 leading-relaxed ${on ? 'text-[#FFF8F0]/80' : 'text-stone-600'}`}>
+                <p className={`text-xs mt-2 leading-relaxed ${on ? 'text-white/80' : 'text-[#111111]/65'}`}>
                   {c.offer_text}
                 </p>
 
@@ -97,7 +97,7 @@ export default function FestivalOffers() {
                     aria-checked={on}
                     onClick={() => toggleCampaign(c)}
                     className={`press-bounce relative w-12 h-7 rounded-full transition-colors cursor-pointer ${
-                      on ? 'bg-[#D4AF37]' : 'bg-stone-300'
+                      on ? 'bg-[#C59B38]' : 'bg-[#111111]/20'
                     }`}
                   >
                     <span

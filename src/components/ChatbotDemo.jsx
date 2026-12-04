@@ -117,40 +117,40 @@ export default function ChatbotDemo({ onJumpToBook, onLeadSaved }) {
   };
 
   return (
-    <section className="reveal-section py-16 sm:py-20 px-4 bg-[#FDFBF7]">
+    <section className="reveal-section py-16 sm:py-20 px-4 bg-[#F5F5F7]">
       <div className="max-w-5xl mx-auto grid md:grid-cols-12 gap-8 items-center">
         <div className="md:col-span-6 space-y-4">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-white px-4 py-1.5 rounded-full border border-[#C9A227]/35">
-            <CssSparkle size={10} className="text-[#C9A227]" /> 24x7 Auto Inquiry Bot
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111] bg-white px-4 py-1.5 rounded-full border border-[#C59B38]/40">
+            <CssSparkle size={10} className="text-[#C59B38]" /> 24x7 Auto Inquiry Bot
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111]">
             From First DM to Date Lock — Zero Missed Leads
           </h2>
-          <p className="text-sm text-stone-600 leading-relaxed">
-            Whether a bride messages at 2 AM on Instagram or WhatsApp, Fusion&apos;s bot checks availability, shares <span className="font-semibold text-[#9E1B2B]">Bridal_Packages.pdf</span>, saves the lead to CRM, and triggers Human Handover when needed.
+          <p className="text-sm text-[#111111]/65 leading-relaxed">
+            Whether a bride messages at 2 AM on Instagram or WhatsApp, Fusion&apos;s bot checks availability, shares <span className="font-semibold text-[#111111] underline decoration-[#C59B38]">Bridal_Packages.pdf</span>, saves the lead to CRM, and triggers Human Handover when needed.
           </p>
-          <div className="space-y-2 text-xs text-[#121212]/80 pt-1">
+          <div className="space-y-2 text-xs text-[#111111]/80 pt-1">
             <div className="flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center"><CssCheck /></span>
+              <span className="w-5 h-5 rounded-full bg-[#111111] text-[#C59B38] flex items-center justify-center"><CssCheck /></span>
               <span>Instant reply in under 1 second, 24x7</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center"><CssCheck /></span>
+              <span className="w-5 h-5 rounded-full bg-[#111111] text-[#C59B38] flex items-center justify-center"><CssCheck /></span>
               <span>Auto-saves Name, Phone, Date &amp; City in Admin CRM</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center"><CssCheck /></span>
+              <span className="w-5 h-5 rounded-full bg-[#111111] text-[#C59B38] flex items-center justify-center"><CssCheck /></span>
               <span>Smart Human Handover: &ldquo;Artist 30 min me call karegi&rdquo;</span>
             </div>
           </div>
         </div>
 
         <div className="md:col-span-6 flex justify-center">
-          <div className="w-full max-w-[340px] rounded-[36px] bg-[#121212] p-3 shadow-[0_24px_60px_rgba(26,26,26,0.28)] border-2 border-[#D4AF37]/60">
-            <div className="rounded-t-[26px] bg-[#B01E2E] text-[#FFF8F0] px-4 py-3 flex items-center justify-between">
+          <div className="w-full max-w-[340px] rounded-[36px] bg-[#111111] p-3 shadow-[0_24px_60px_rgba(17,17,17,0.22)] border border-[#C59B38]/60">
+            <div className="rounded-t-[26px] bg-[#111111] text-white px-4 py-3 flex items-center justify-between border-b border-white/10">
               <div>
-                <div className="font-display text-sm font-bold text-[#F5E08E]">Fusion Bridal Bot</div>
-                <div className="text-[10px] text-emerald-300">21. Multi-Lang: {lang}</div>
+                <div className="font-display text-sm font-bold text-[#C59B38]">Fusion Bridal Bot</div>
+                <div className="text-[10px] text-white/65">Multi-Lang: {lang}</div>
               </div>
               <div className="flex items-center gap-1">
                 {['English', 'Hindi', 'Marwari'].map((l) => (
@@ -159,7 +159,7 @@ export default function ChatbotDemo({ onJumpToBook, onLeadSaved }) {
                     type="button"
                     onClick={() => switchLang(l)}
                     className={`text-[9px] px-1.5 py-0.5 rounded-full border cursor-pointer ${
-                      lang === l ? 'bg-[#D4AF37] text-[#121212] border-white font-bold' : 'border-[#D4AF37]/40 text-[#F5E08E]'
+                      lang === l ? 'bg-[#C59B38] text-[#111111] border-[#C59B38] font-bold' : 'border-white/25 text-white/75'
                     }`}
                   >
                     {l}
@@ -168,21 +168,21 @@ export default function ChatbotDemo({ onJumpToBook, onLeadSaved }) {
                 <button
                   type="button"
                   onClick={resetChat}
-                  className="text-[10px] px-2 py-0.5 rounded-full border border-[#D4AF37]/50 text-[#F5E08E] hover:bg-white/10 cursor-pointer"
+                  className="text-[10px] px-2 py-0.5 rounded-full border border-[#C59B38]/50 text-[#C59B38] hover:bg-white/10 cursor-pointer"
                 >
                   Reset
                 </button>
               </div>
             </div>
 
-            <div className="bg-[#FFF8F0] h-[300px] overflow-y-auto p-3.5 space-y-2.5">
+            <div className="bg-[#F5F5F7] h-[300px] overflow-y-auto p-3.5 space-y-2.5">
               {messages.map((m) => (
                 <div key={m.id} className={`flex flex-col ${m.sender === 'bride' ? 'items-end' : 'items-start'}`}>
                   <div
                     className={`max-w-[82%] px-3.5 py-2 rounded-2xl text-xs leading-relaxed shadow-sm ${
                       m.sender === 'bride'
-                        ? 'bg-[#FADADD] text-[#121212] border border-[#D4AF37]/40 rounded-br-sm font-medium'
-                        : 'bg-[#121212] text-[#D4AF37] border border-[#D4AF37]/55 rounded-bl-sm'
+                        ? 'bg-white text-[#111111] border border-[#111111]/10 rounded-br-sm font-medium'
+                        : 'bg-[#111111] text-white border border-[#C59B38]/40 rounded-bl-sm'
                     }`}
                   >
                     {m.text}
@@ -191,7 +191,7 @@ export default function ChatbotDemo({ onJumpToBook, onLeadSaved }) {
                     <button
                       type="button"
                       onClick={() => setPdfToast(true)}
-                      className="press-bounce mt-1.5 px-3 py-1.5 rounded-xl bg-[#9E1B2B] border border-[#C9A227]/60 text-white text-[11px] font-semibold shadow-sm cursor-pointer"
+                      className="press-bounce mt-1.5 px-3 py-1.5 rounded-xl bg-[#111111] border border-[#C59B38] text-[#C59B38] text-[11px] font-semibold shadow-sm cursor-pointer"
                     >
                       Bridal_Packages.pdf (Tap to Preview)
                     </button>
@@ -200,7 +200,7 @@ export default function ChatbotDemo({ onJumpToBook, onLeadSaved }) {
               ))}
 
               {isTyping && (
-                <div className="flex items-center gap-1.5 bg-white border border-[#D4AF37]/35 px-3.5 py-2.5 rounded-2xl w-fit">
+                <div className="flex items-center gap-1.5 bg-white border border-[#111111]/10 px-3.5 py-2.5 rounded-2xl w-fit">
                   <span className="typing-dot" />
                   <span className="typing-dot" />
                   <span className="typing-dot" />
@@ -208,17 +208,17 @@ export default function ChatbotDemo({ onJumpToBook, onLeadSaved }) {
               )}
 
               {pdfToast && (
-                <div className="rounded-xl bg-[#121212] text-[#F5E08E] p-2.5 text-[11px] flex items-center justify-between">
+                <div className="rounded-xl bg-[#111111] text-[#C59B38] p-2.5 text-[11px] flex items-center justify-between">
                   <span>Bridal_Packages.pdf (HD ₹25k · Airbrush ₹35k)</span>
-                  <button type="button" onClick={onJumpToBook} className="underline font-bold ml-2 cursor-pointer">
+                  <button type="button" onClick={onJumpToBook} className="underline font-bold ml-2 cursor-pointer text-white">
                     Book
                   </button>
                 </div>
               )}
             </div>
 
-            <div className="rounded-b-[26px] bg-white p-3 border-t border-stone-200">
-              <p className="text-[10px] uppercase tracking-wider text-stone-400 font-bold mb-2">
+            <div className="rounded-b-[26px] bg-white p-3 border-t border-[#111111]/10">
+              <p className="text-[10px] uppercase tracking-wider text-[#111111]/45 font-bold mb-2">
                 Tap a reply or test Human Handover:
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -227,7 +227,7 @@ export default function ChatbotDemo({ onJumpToBook, onLeadSaved }) {
                     key={p.id}
                     type="button"
                     onClick={() => handlePresetClick(p)}
-                    className="press-bounce text-[11px] px-3 py-1.5 rounded-full bg-[#FADADD] text-[#B01E2E] font-semibold border border-[#D4AF37]/45 hover:bg-[#B01E2E] hover:text-white transition cursor-pointer"
+                    className="press-bounce text-[11px] px-3 py-1.5 rounded-full bg-[#F5F5F7] text-[#111111] font-semibold border border-[#111111]/15 hover:border-[#C59B38] transition cursor-pointer"
                   >
                     {p.reply}
                   </button>
@@ -236,7 +236,7 @@ export default function ChatbotDemo({ onJumpToBook, onLeadSaved }) {
                   <button
                     type="button"
                     onClick={handleHumanHandover}
-                    className="press-bounce text-[11px] px-3 py-1.5 rounded-full bg-[#121212] text-[#F5E08E] font-semibold cursor-pointer"
+                    className="press-bounce text-[11px] px-3 py-1.5 rounded-full bg-[#111111] text-[#C59B38] font-semibold cursor-pointer"
                   >
                     Talk to Artist (Handover)
                   </button>

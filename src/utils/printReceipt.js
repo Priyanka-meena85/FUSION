@@ -12,16 +12,16 @@ export function openBridalReceiptPrint(confirmation, shift = 'Morning') {
   <meta charset="utf-8" />
   <title>FUSION Receipt - ${safe(confirmation.receiptCode)}</title>
   <style>
-    body { font-family: Georgia, serif; background: #FDFBF7; color: #111111; margin: 0; padding: 32px; }
-    .card { max-width: 640px; margin: 0 auto; background: #ffffff; border: 2px solid #C9A227; border-radius: 20px; padding: 32px; }
-    .brand { text-align: center; border-bottom: 1px solid #E7DFC9; padding-bottom: 18px; margin-bottom: 20px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, Georgia, serif; background: #F5F5F7; color: #111111; margin: 0; padding: 32px; }
+    .card { max-width: 640px; margin: 0 auto; background: #ffffff; border: 1.5px solid #C59B38; border-radius: 20px; padding: 32px; }
+    .brand { text-align: center; border-bottom: 1px solid #E5E5EA; padding-bottom: 18px; margin-bottom: 20px; }
     .brand h1 { margin: 0; letter-spacing: 6px; font-size: 26px; }
-    .brand p { margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #9E1B2B; }
-    table { width: 100%; border-collapse: collapse; font-family: sans-serif; font-size: 13px; }
-    td { padding: 10px 4px; border-bottom: 1px solid #F1EDE4; }
+    .brand p { margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #C59B38; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-family: -apple-system, sans-serif; font-size: 13px; }
+    td { padding: 10px 4px; border-bottom: 1px solid #F5F5F7; }
     td.label { color: #666; }
     td.val { text-align: right; font-weight: 600; }
-    .total { font-size: 16px; color: #9E1B2B; font-weight: 700; }
+    .total { font-size: 16px; color: #111111; font-weight: 700; }
     .foot { margin-top: 20px; font-family: sans-serif; font-size: 11px; color: #555; line-height: 1.6; }
   </style>
 </head>

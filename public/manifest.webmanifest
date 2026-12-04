@@ -6,7 +6,7 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FDFBF7",
+  "background_color": "#F5F5F7",
   "theme_color": "#111111",
   "categories": ["beauty", "lifestyle", "shopping"],
   "icons": [

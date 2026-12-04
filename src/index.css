@@ -1,21 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --bridal-red: #9E1B2B;
-  --bridal-red-dark: #6E101C;
-  --royal-gold: #C9A227;
-  --gold-light: #F3DF98;
-  --cream: #FDFBF7;
-  --ivory-soft: #F7F3EB;
-  --nail-pink: #F6E6E8;
-  --glossy-black: #111111;
+  --color-primary: #F5F5F7;
+  --color-surface: #FFFFFF;
+  --color-secondary: #111111;
+  --color-highlight: #C59B38;
 }
 
 html {
   scroll-behavior: smooth;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--cream);
-  color: var(--glossy-black);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .font-display {
@@ -27,27 +25,31 @@ html {
 }
 
 /* =========================================================
-   LUXURY MINIMAL WHITE / IVORY & 3D DESIGN UTILITIES
+   MAC-INSPIRED 3-COLOR MATTE LUXURY & 3D UTILITIES
+   Primary: #F5F5F7 / #FFFFFF | Secondary: #111111 | Highlight: #C59B38
    ========================================================= */
 
-.surface-white {
+.surface-white,
+.mac-card {
   background: #ffffff;
-  border: 1px solid rgba(201, 162, 39, 0.22);
-  box-shadow: 0 18px 50px -18px rgba(17, 17, 17, 0.08);
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  box-shadow: 0 12px 36px -16px rgba(17, 17, 17, 0.07), 0 1px 2px rgba(17, 17, 17, 0.03);
 }
 
-.glass-white {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(201, 162, 39, 0.24);
+.glass-white,
+.mac-glass-light {
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid rgba(17, 17, 17, 0.08);
 }
 
-.glass-dark {
-  background: rgba(17, 17, 17, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(201, 162, 39, 0.35);
+.glass-dark,
+.mac-glass-dark {
+  background: rgba(17, 17, 17, 0.86);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .perspective-1200 {
@@ -123,7 +125,7 @@ html {
 }
 .btn-shimmer:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -10px rgba(158, 27, 43, 0.35);
+  box-shadow: 0 14px 28px -12px rgba(17, 17, 17, 0.28);
 }
 .btn-shimmer:active {
   transform: scale(0.98);
@@ -145,9 +147,9 @@ html {
 }
 .gold-particle {
   position: absolute;
-  width: 7px;
-  height: 7px;
-  background: radial-gradient(circle, #FFF8F0 0%, #C9A227 55%, transparent 75%);
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #FFFFFF 0%, #C59B38 60%, transparent 75%);
   border-radius: 9999px;
   pointer-events: none;
   animation: floatSparkle 4.5s ease-in-out infinite;
@@ -155,22 +157,22 @@ html {
 
 @keyframes mirrorGlassSweep {
   0% { transform: translateX(-160%) rotate(25deg); opacity: 0; }
-  20% { opacity: 0.3; }
-  60% { opacity: 0.16; }
+  20% { opacity: 0.28; }
+  60% { opacity: 0.14; }
   100% { transform: translateX(220%) rotate(25deg); opacity: 0; }
 }
 .mirror-sweep {
   position: absolute;
   inset: -40%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), rgba(201, 162, 39, 0.18), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), rgba(197, 155, 56, 0.14), transparent);
   animation: mirrorGlassSweep 5.2s ease-in-out infinite;
   pointer-events: none;
 }
 
 @keyframes goldRingPulse {
-  0% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.55); }
-  70% { box-shadow: 0 0 0 9px rgba(201, 162, 39, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(197, 155, 56, 0.5); }
+  70% { box-shadow: 0 0 0 9px rgba(197, 155, 56, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(197, 155, 56, 0); }
 }
 .gold-ring-pulse {
   animation: goldRingPulse 1.8s infinite;
@@ -193,7 +195,7 @@ html {
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background-color: var(--royal-gold);
+  background-color: var(--color-highlight);
   animation: typingBounce 1s infinite ease-in-out;
 }
 .typing-dot:nth-child(2) { animation-delay: 0.15s; }
@@ -292,7 +294,7 @@ html {
   position: absolute;
   width: 4px;
   height: 4px;
-  background: var(--cream);
+  background: var(--color-primary);
   border-radius: 50%;
   top: 4px;
   left: 4px;

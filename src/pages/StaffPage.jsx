@@ -99,22 +99,22 @@ export default function StaffPage() {
 
   if (!unlocked) {
     return (
-      <div className="min-h-[80vh] bg-[#FDFBF7] flex items-center justify-center px-4 py-14">
+      <div className="min-h-[80vh] bg-[#F5F5F7] flex items-center justify-center px-4 py-14">
         <form
           onSubmit={handleStaffLogin}
-          className="w-full max-w-md rounded-3xl bg-white border border-[#C9A227]/45 p-7 text-center shadow-xl space-y-4"
+          className="w-full max-w-md rounded-3xl bg-white border border-[#111111]/10 p-7 text-center shadow-xl space-y-4"
         >
-          <div className="w-12 h-12 mx-auto rounded-full bg-[#111111] text-[#F3DF98] flex items-center justify-center">
+          <div className="w-12 h-12 mx-auto rounded-full bg-[#111111] text-[#C59B38] flex items-center justify-center">
             <CssCrown />
           </div>
           <div>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-[#9E1B2B] font-bold">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#C59B38] font-bold">
               Fusion Artist &amp; Squad Portal
             </span>
             <h1 className="font-display text-2xl font-bold text-[#111111] mt-1">
               Staff Morning Dispatch View
             </h1>
-            <p className="text-xs text-stone-600 mt-1">
+            <p className="text-xs text-[#111111]/60 mt-1">
               View your assigned brides, saved outfit/jewellery prep notes &amp; update live arrival status.
             </p>
           </div>
@@ -124,9 +124,9 @@ export default function StaffPage() {
             value={pin}
             onChange={(e) => setPin(e.target.value)}
             placeholder="Staff PIN (1010)"
-            className="w-full text-center font-mono tracking-[0.3em] px-4 py-3 rounded-2xl bg-[#FDFBF7] border border-stone-300 text-sm"
+            className="w-full text-center font-mono tracking-[0.3em] px-4 py-3 rounded-2xl bg-[#F5F5F7] border border-[#111111]/15 text-sm"
           />
-          {err && <p className="text-xs text-[#9E1B2B]">{err}</p>}
+          {err && <p className="text-xs text-[#C59B38] font-semibold">{err}</p>}
           <button
             type="submit"
             className="btn-shimmer w-full py-3 rounded-full bg-[#111111] text-white text-xs font-bold cursor-pointer"
@@ -136,12 +136,12 @@ export default function StaffPage() {
           <button
             type="button"
             onClick={() => setUnlocked(true)}
-            className="press-bounce w-full py-2.5 rounded-full bg-[#F7F3EB] border border-[#C9A227]/50 text-[#111111] text-xs font-semibold cursor-pointer"
+            className="press-bounce w-full py-2.5 rounded-full bg-[#F5F5F7] border border-[#C59B38]/50 text-[#111111] text-xs font-semibold cursor-pointer"
           >
             Open Demo Staff View (PIN: 1010)
           </button>
-          <div className="text-[11px] text-stone-500 pt-2">
-            <Link to="/admin" className="text-[#9E1B2B] font-semibold underline">
+          <div className="text-[11px] text-[#111111]/55 pt-2">
+            <Link to="/admin" className="text-[#111111] font-semibold underline decoration-[#C59B38]">
               Switch to Owner Admin CRM &rarr;
             </Link>
           </div>
@@ -153,7 +153,7 @@ export default function StaffPage() {
   const visible = assignments.filter((a) => a.artist === activeArtist);
 
   return (
-    <div className="bg-[#FDFBF7] min-h-[80vh]">
+    <div className="bg-[#F5F5F7] min-h-[80vh]">
       <PageHero
         eyebrow="Staff Morning Dispatch"
         title="Artist Schedule &"
@@ -173,8 +173,8 @@ export default function StaffPage() {
                 onClick={() => setActiveArtist(name)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold border cursor-pointer transition ${
                   activeArtist === name
-                    ? 'bg-[#111111] text-[#F3DF98] border-[#111111]'
-                    : 'bg-white text-stone-700 border-stone-200 hover:border-[#C9A227]'
+                    ? 'bg-[#111111] text-[#C59B38] border-[#111111]'
+                    : 'bg-white text-[#111111]/75 border-[#111111]/10 hover:border-[#C59B38]'
                 }`}
               >
                 {name}
@@ -184,7 +184,7 @@ export default function StaffPage() {
           <button
             type="button"
             onClick={() => setUnlocked(false)}
-            className="text-xs font-semibold text-stone-500 underline cursor-pointer"
+            className="text-xs font-semibold text-[#111111]/55 underline cursor-pointer"
           >
             Lock Staff View
           </button>
@@ -194,37 +194,37 @@ export default function StaffPage() {
           {visible.map((item) => (
             <div
               key={item.id}
-              className="rounded-3xl bg-white border border-stone-200 p-6 shadow-xs flex flex-col justify-between gap-4"
+              className="rounded-3xl bg-white border border-[#111111]/10 p-6 shadow-xs flex flex-col justify-between gap-4"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-[#F7F3EB] text-[#9E1B2B] border border-[#C9A227]/35">
+                  <span className="text-[10px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[#111111] border border-[#C59B38]/40">
                     {item.packageName}
                   </span>
                   <span className="text-xs font-mono font-bold text-[#111111]">{item.date}</span>
                 </div>
                 <h3 className="font-display text-xl font-bold text-[#111111]">{item.bride}</h3>
-                <div className="text-xs text-stone-600 flex flex-wrap gap-3">
+                <div className="text-xs text-[#111111]/60 flex flex-wrap gap-3">
                   <span className="inline-flex items-center gap-1"><CssClock /> {item.shift}</span>
                   <span className="inline-flex items-center gap-1"><CssPin /> {item.city}</span>
                 </div>
-                <div className="rounded-2xl bg-[#FDFBF7] border border-stone-200 p-3 text-xs text-stone-700">
+                <div className="rounded-2xl bg-[#F5F5F7] border border-[#111111]/10 p-3 text-xs text-[#111111]/75">
                   <strong className="text-[#111111]">Prep Specs:</strong> {item.prep}
                 </div>
-                <div className="text-[11px] text-emerald-700 font-semibold inline-flex items-center gap-1.5">
+                <div className="text-[11px] text-[#C59B38] font-semibold inline-flex items-center gap-1.5">
                   <CssCheck /> Digital Skin-Patch Consent Signed
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
+              <div className="pt-3 border-t border-[#111111]/8 flex items-center justify-between gap-3">
                 <div className="text-xs">
-                  <span className="text-stone-400 block text-[10px] uppercase">Live ETA Status</span>
-                  <strong className="text-[#9E1B2B]">{item.dispatchStatus}</strong>
+                  <span className="text-[#111111]/45 block text-[10px] uppercase">Live ETA Status</span>
+                  <strong className="text-[#C59B38]">{item.dispatchStatus}</strong>
                 </div>
                 <button
                   type="button"
                   onClick={() => cycleDispatch(item.id)}
-                  className="btn-shimmer px-4 py-2 rounded-full bg-[#111111] hover:bg-[#9E1B2B] text-white text-xs font-semibold cursor-pointer transition-colors"
+                  className="btn-shimmer px-4 py-2 rounded-full bg-[#111111] hover:bg-[#111111]/90 border border-[#C59B38]/40 text-white text-xs font-semibold cursor-pointer transition-colors"
                 >
                   Update Dispatch Status
                 </button>

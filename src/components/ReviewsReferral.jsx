@@ -84,15 +84,15 @@ export default function ReviewsReferral() {
       <div className="max-w-5xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-[#FDFBF7] px-4 py-1.5 rounded-full border border-[#C9A227]/35">
-              <CssStar size={11} className="text-[#C9A227]" /> 4.4 Google &amp; JustDial Wall
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111] bg-[#F5F5F7] px-4 py-1.5 rounded-full border border-[#C59B38]/40">
+              <CssStar size={11} className="text-[#C59B38]" /> 4.4 Google &amp; JustDial Wall
             </span>
             <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
               Loved by 500+ Ajmer &amp; Jaipur Brides
             </h2>
           </div>
 
-          <div className="bg-[#FDFBF7] rounded-2xl p-3.5 border border-stone-200 shadow-xs flex items-center gap-3">
+          <div className="bg-[#F5F5F7] rounded-2xl p-3.5 border border-[#111111]/10 shadow-xs flex items-center gap-3">
             <div className="flex items-center gap-1">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
@@ -109,7 +109,7 @@ export default function ReviewsReferral() {
                   <CssStar
                     size={16}
                     filled={star <= hoverRating}
-                    className={star <= hoverRating ? 'text-[#C9A227]' : 'text-stone-300'}
+                    className={star <= hoverRating ? 'text-[#C59B38]' : 'text-[#111111]/20'}
                   />
                 </button>
               ))}
@@ -117,7 +117,7 @@ export default function ReviewsReferral() {
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="text-xs font-bold text-[#9E1B2B] underline cursor-pointer"
+              className="text-xs font-bold text-[#111111] underline decoration-[#C59B38] underline-offset-4 cursor-pointer"
             >
               Write Review
             </button>
@@ -126,7 +126,7 @@ export default function ReviewsReferral() {
 
         {/* Artist Filter Pills */}
         <div className="flex flex-wrap items-center gap-2 mb-6">
-          <span className="text-[11px] uppercase tracking-wider text-stone-500 font-semibold mr-1">
+          <span className="text-[11px] uppercase tracking-wider text-[#111111]/55 font-semibold mr-1">
             Filter by Artist:
           </span>
           {ARTIST_FILTERS.map((af) => (
@@ -136,8 +136,8 @@ export default function ReviewsReferral() {
               onClick={() => setArtistFilter(af)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition ${
                 artistFilter === af
-                  ? 'bg-[#111111] text-white border-[#111111]'
-                  : 'bg-[#FDFBF7] text-stone-600 border-stone-200 hover:border-[#C9A227]'
+                  ? 'bg-[#111111] text-white border-[#C59B38]'
+                  : 'bg-[#F5F5F7] text-[#111111]/65 border-[#111111]/10 hover:border-[#C59B38]'
               }`}
             >
               {af === 'All' ? 'All Artists' : af}
@@ -149,33 +149,33 @@ export default function ReviewsReferral() {
         <div className="overflow-hidden py-2">
           <div className={filteredReviews.length >= 3 ? 'reviews-marquee gap-4' : 'grid sm:grid-cols-2 gap-4'}>
             {marqueeItems.length === 0 ? (
-              <div className="rounded-2xl bg-[#FDFBF7] border border-stone-200 p-6 text-xs text-stone-500">
+              <div className="rounded-2xl bg-[#F5F5F7] border border-[#111111]/10 p-6 text-xs text-[#111111]/60">
                 No reviews for {artistFilter} yet — be the first bride to share your experience!
               </div>
             ) : (
               marqueeItems.map((rev, i) => (
                 <div
                   key={`${rev.id}-${i}`}
-                  className="w-[300px] sm:w-[330px] shrink-0 bg-[#FDFBF7] rounded-2xl p-5 border border-stone-200 shadow-xs flex flex-col justify-between"
+                  className="w-[300px] sm:w-[330px] shrink-0 bg-[#F5F5F7] rounded-2xl p-5 border border-[#111111]/10 shadow-xs flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <div className="flex items-center gap-1 text-[#C9A227]">
+                      <div className="flex items-center gap-1 text-[#C59B38]">
                         {Array.from({ length: rev.rating }).map((_, idx) => (
                           <CssStar key={idx} size={12} />
                         ))}
                       </div>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-stone-200 text-[#9E1B2B]">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#111111]/10 text-[#111111]">
                         Styled by {rev.attributedArtist}
                       </span>
                     </div>
-                    <p className="text-xs text-stone-700 leading-relaxed line-clamp-3">
+                    <p className="text-xs text-[#111111]/75 leading-relaxed line-clamp-3">
                       &ldquo;{rev.comment}&rdquo;
                     </p>
                   </div>
-                  <div className="mt-3 pt-3 border-t border-stone-200/70 flex items-center justify-between text-[11px]">
+                  <div className="mt-3 pt-3 border-t border-[#111111]/10 flex items-center justify-between text-[11px]">
                     <span className="font-bold text-[#111111]">{rev.bride_name}</span>
-                    <span className="text-stone-500">{rev.city} · {rev.look_type}</span>
+                    <span className="text-[#111111]/55">{rev.city} · {rev.look_type}</span>
                   </div>
                 </div>
               ))
@@ -184,9 +184,9 @@ export default function ReviewsReferral() {
         </div>
 
         {/* Referral Card */}
-        <div className="mt-10 rounded-3xl bg-[#111111] text-[#FDFBF7] p-6 sm:p-8 border border-[#C9A227]/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-5">
+        <div className="mt-10 rounded-3xl bg-[#111111] text-white p-6 sm:p-8 border border-[#C59B38]/40 shadow-xl flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="space-y-1.5 text-center md:text-left">
-            <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-[#F3DF98] font-bold">
+            <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-[#C59B38] font-bold">
               <CssSparkle size={11} /> Referral Wallet
             </span>
             <h3 className="font-display text-2xl sm:text-3xl font-bold">
@@ -197,17 +197,17 @@ export default function ReviewsReferral() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 bg-white/5 border border-[#C9A227]/50 rounded-2xl px-4 py-3">
+          <div className="flex items-center gap-3 bg-white/5 border border-[#C59B38]/50 rounded-2xl px-4 py-3">
             <div>
               <span className="text-[10px] uppercase text-white/60 block">Referral Code</span>
-              <span className="font-mono text-lg font-bold tracking-widest text-[#F3DF98]">
+              <span className="font-mono text-lg font-bold tracking-widest text-[#C59B38]">
                 FUSION500
               </span>
             </div>
             <button
               type="button"
               onClick={handleCopyCode}
-              className="press-bounce inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C9A227] text-[#111111] text-xs font-bold cursor-pointer"
+              className="press-bounce inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C59B38] text-[#111111] text-xs font-bold cursor-pointer"
             >
               {copied ? <CssCheck /> : <CssCopy />}
               <span>{copied ? 'Copied!' : 'Copy'}</span>
@@ -221,14 +221,14 @@ export default function ReviewsReferral() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleSubmitReview}
-            className="bg-[#FDFBF7] border border-[#C9A227] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl"
+            className="bg-white border border-[#C59B38] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <h4 className="font-display text-xl font-bold text-[#111111]">Share Your Fusion Glow</h4>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="text-xs font-bold text-stone-500 cursor-pointer"
+                className="text-xs font-bold text-[#111111]/55 cursor-pointer"
               >
                 Close
               </button>
@@ -241,7 +241,7 @@ export default function ReviewsReferral() {
                   onClick={() => setHoverRating(s)}
                   className="cursor-pointer"
                 >
-                  <CssStar size={18} filled={s <= hoverRating} className="text-[#C9A227]" />
+                  <CssStar size={18} filled={s <= hoverRating} className="text-[#C59B38]" />
                 </button>
               ))}
             </div>
@@ -251,7 +251,7 @@ export default function ReviewsReferral() {
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="Your Name (e.g. Kritika Jain)"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-xs"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-[#111111]/10 text-xs"
             />
             <div className="grid grid-cols-2 gap-2">
               <input
@@ -259,12 +259,12 @@ export default function ReviewsReferral() {
                 value={newCity}
                 onChange={(e) => setNewCity(e.target.value)}
                 placeholder="City (Ajmer / Jaipur)"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-xs"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-[#111111]/10 text-xs"
               />
               <select
                 value={newArtist}
                 onChange={(e) => setNewArtist(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-white border border-stone-200 text-xs"
+                className="w-full px-3 py-2.5 rounded-xl bg-[#F5F5F7] border border-[#111111]/10 text-xs"
               >
                 <option value="Riya Sen">Styled by Riya Sen</option>
                 <option value="Neha Kapoor">Styled by Neha Kapoor</option>
@@ -278,11 +278,11 @@ export default function ReviewsReferral() {
               value={newComment}
               onChange={(e) => setNewComment(e.target.value)}
               placeholder="How was your Magical Mirror & artist experience?"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-xs"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-[#111111]/10 text-xs"
             />
             <button
               type="submit"
-              className="btn-shimmer w-full py-3 rounded-full bg-[#111111] hover:bg-[#9E1B2B] text-white font-semibold text-xs cursor-pointer"
+              className="btn-shimmer w-full py-3 rounded-full bg-[#111111] hover:bg-[#111111]/90 border border-[#C59B38]/40 text-white font-semibold text-xs cursor-pointer"
             >
               Publish Review
             </button>

@@ -275,17 +275,17 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
   const formattedDateLabel = selectedDate ? `${Number(selectedDate.slice(-2))} Feb` : '18 Feb';
 
   return (
-    <section id="book" className="reveal-section py-16 sm:py-20 px-4 bg-[#F7F3EB] border-y border-stone-200/80">
+    <section id="book" className="reveal-section py-16 sm:py-20 px-4 bg-[#F5F5F7] border-y border-[#111111]/8">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-9">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-white px-4 py-1.5 rounded-full border border-[#C9A227]/35">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111] bg-white px-4 py-1.5 rounded-full border border-[#C59B38]/40">
             <CssCalendar /> Lock Your Date in 3 Clicks
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
             3-Click Bridal Booking &amp; 48-Hr Lock
           </h2>
-          <p className="text-sm text-stone-600 mt-1.5">
-            Green = Available · Red Lock = Booked (Tap to Join Waitlist) · Gold = 48-Hr Hold
+          <p className="text-sm text-[#111111]/60 mt-1.5">
+            White = Available · Dark Lock = Booked (Tap to Join Waitlist) · Gold = 48-Hr Hold
           </p>
         </div>
 
@@ -293,23 +293,23 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
         <div
           className={`mb-8 rounded-2xl p-4 sm:px-6 border flex flex-col sm:flex-row items-center justify-between gap-3 transition-colors shadow-sm ${
             isLastHour
-              ? 'bg-[#6E101C] text-white border-[#C9A227]'
-              : 'bg-[#111111] text-[#FDFBF7] border-[#C9A227]/50'
+              ? 'bg-[#111111] text-white border-[#C59B38]'
+              : 'bg-[#111111] text-white border-[#C59B38]/40'
           }`}
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-white/10 border border-[#C9A227]/50 flex items-center justify-center text-[#F3DF98]">
+            <div className="w-10 h-10 rounded-full bg-white/10 border border-[#C59B38]/50 flex items-center justify-center text-[#C59B38]">
               <CssClock />
             </div>
             <div>
-              <div className="text-[10px] uppercase tracking-[0.2em] text-[#F3DF98] font-bold">48-Hour Auto-Release Rule</div>
+              <div className="text-[10px] uppercase tracking-[0.2em] text-[#C59B38] font-bold">48-Hour Auto-Release Rule</div>
               <p className="text-xs text-white/80">
                 Unpaid holds release automatically after 48 hours and notify the next waitlisted bride.
               </p>
             </div>
           </div>
           <div className="text-center sm:text-right">
-            <div className="font-mono text-2xl sm:text-3xl font-bold tracking-wider text-[#F3DF98]">
+            <div className="font-mono text-2xl sm:text-3xl font-bold tracking-wider text-[#C59B38]">
               {formatCountdown(remainingMs)}
             </div>
             <span className="text-[10px] uppercase tracking-widest text-white/65">
@@ -331,8 +331,8 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
               onClick={() => setStep(s.num)}
               className={`press-bounce py-2.5 px-3 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                 step === s.num
-                  ? 'bg-[#111111] text-white border-[#111111] shadow-sm'
-                  : 'bg-white text-stone-600 border-stone-200 hover:border-[#C9A227]'
+                  ? 'bg-[#111111] text-white border-[#C59B38] shadow-sm'
+                  : 'bg-white text-[#111111]/65 border-[#111111]/10 hover:border-[#C59B38]'
               }`}
             >
               {s.label}
@@ -342,7 +342,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
 
         <div className="grid lg:grid-cols-12 gap-6">
           {/* CLICK 1: Rolling 12-Month Muhurat Calendar + Shift & Per-Artist View */}
-          <div className="lg:col-span-5 bg-white rounded-3xl p-5 border border-stone-200/90 shadow-[0_14px_40px_-18px_rgba(17,17,17,0.08)]">
+          <div className="lg:col-span-5 bg-white rounded-3xl p-5 border border-[#111111]/10 shadow-[0_14px_40px_-18px_rgba(17,17,17,0.07)]">
             <div className="flex items-center justify-between gap-2 mb-3">
               <select
                 value={selectedMonth}
@@ -352,7 +352,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                   setSelectedDate(`${nextM}-18`);
                 }}
                 aria-label="Select Wedding Month"
-                className="font-display text-sm sm:text-base font-bold text-[#111111] bg-[#FDFBF7] border border-stone-200 rounded-xl px-2.5 py-1.5 cursor-pointer"
+                className="font-display text-sm sm:text-base font-bold text-[#111111] bg-[#F5F5F7] border border-[#111111]/10 rounded-xl px-2.5 py-1.5 cursor-pointer"
               >
                 {MONTHS_2026.map((m) => (
                   <option key={m.value} value={m.value}>
@@ -360,7 +360,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                   </option>
                 ))}
               </select>
-              <span className="text-[10px] font-semibold text-[#9E1B2B] bg-[#FDFBF7] px-2.5 py-1 rounded-full border border-[#C9A227]/40">
+              <span className="text-[10px] font-semibold text-[#111111] bg-[#F5F5F7] px-2.5 py-1 rounded-full border border-[#C59B38]/40">
                 ★ = Muhurat Saaya
               </span>
             </div>
@@ -374,8 +374,8 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                   onClick={() => setSelectedShift(sh.id)}
                   className={`py-1.5 px-2 rounded-xl text-[10px] font-semibold border cursor-pointer transition ${
                     selectedShift === sh.id
-                      ? 'bg-[#9E1B2B] text-white border-[#C9A227]'
-                      : 'bg-[#FDFBF7] text-stone-600 border-stone-200'
+                      ? 'bg-[#111111] text-[#C59B38] border-[#C59B38]'
+                      : 'bg-[#F5F5F7] text-[#111111]/65 border-[#111111]/10'
                   }`}
                 >
                   {sh.label}
@@ -384,7 +384,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
             </div>
 
             {/* Per-Artist Filter Selector */}
-            <div className="flex flex-wrap gap-1.5 mb-3 pb-3 border-b border-stone-100">
+            <div className="flex flex-wrap gap-1.5 mb-3 pb-3 border-b border-[#111111]/8">
               {['Mini Jain', 'Riya Sen', 'Neha Kapoor', 'Simran Verma', 'Arjun Mehta'].map((aName) => (
                 <button
                   key={aName}
@@ -392,8 +392,8 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                   onClick={() => setLocalArtist(aName)}
                   className={`px-2.5 py-1 rounded-full text-[10px] font-semibold border cursor-pointer transition ${
                     activeArtist === aName
-                      ? 'bg-[#111111] text-[#F3DF98] border-[#111111]'
-                      : 'bg-[#FDFBF7] text-stone-600 border-stone-200 hover:border-[#C9A227]'
+                      ? 'bg-[#111111] text-[#C59B38] border-[#111111]'
+                      : 'bg-[#F5F5F7] text-[#111111]/65 border-[#111111]/10 hover:border-[#C59B38]'
                   }`}
                 >
                   {aName}
@@ -401,7 +401,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
               ))}
             </div>
 
-            <div className="grid grid-cols-7 gap-1.5 text-center text-[10px] font-bold text-[#121212]/50 mb-2">
+            <div className="grid grid-cols-7 gap-1.5 text-center text-[10px] font-bold text-[#111111]/45 mb-2">
               {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((d) => (
                 <div key={d}>{d}</div>
               ))}
@@ -436,19 +436,19 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                     }
                     className={`press-bounce relative h-10 rounded-xl text-xs font-bold flex flex-col items-center justify-center border transition cursor-pointer ${
                       isArtistLeave
-                        ? 'bg-stone-100 text-stone-400 border-stone-200 line-through'
+                        ? 'bg-[#F5F5F7] text-[#111111]/25 border-[#111111]/8 line-through'
                         : isLocked
-                        ? 'bg-red-50 text-red-700 border-red-200'
+                        ? 'bg-[#111111] text-white/85 border-[#111111]'
                         : isHold
-                        ? 'bg-amber-50 text-amber-800 border-amber-300'
-                        : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:border-[#D4AF37]'
-                    } ${isSelected ? 'ring-2 ring-[#D4AF37] gold-ring-pulse -translate-y-0.5 shadow-md' : ''}`}
+                        ? 'bg-[#C59B38]/15 text-[#111111] border-[#C59B38]'
+                        : 'bg-white text-[#111111] border-[#111111]/12 hover:border-[#C59B38]'
+                    } ${isSelected ? 'ring-2 ring-[#C59B38] gold-ring-pulse -translate-y-0.5 shadow-md' : ''}`}
                   >
                     <span>{d.day_num}</span>
                     {isLocked ? (
-                      <CssLock className="scale-[0.6] -mt-0.5 text-red-600" />
+                      <CssLock className="scale-[0.6] -mt-0.5 text-[#C59B38]" />
                     ) : (
-                      isMuhurat && <span className="text-[8px] leading-none text-[#9E1B2B]">★</span>
+                      isMuhurat && <span className="text-[8px] leading-none text-[#C59B38]">★</span>
                     )}
                   </button>
                 );
@@ -456,45 +456,45 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
             </div>
 
             {waitlistTargetDate && (
-              <div className="mt-4 rounded-2xl bg-[#FFF8F0] border border-[#D4AF37] p-3 text-xs space-y-2">
-                <div className="font-bold text-[#B01E2E]">
+              <div className="mt-4 rounded-2xl bg-[#F5F5F7] border border-[#C59B38] p-3 text-xs space-y-2">
+                <div className="font-bold text-[#111111]">
                   {waitlistTargetDate.day_num} Feb is currently Locked ({waitlistTargetDate.bride_name})
                 </div>
-                <p className="text-[11px] text-stone-600">
+                <p className="text-[11px] text-[#111111]/65">
                   Join Waitlist: if any hold releases, WhatsApp alerts you first!
                 </p>
                 <button
                   type="button"
                   onClick={handleJoinWaitlist}
                   disabled={waitlistJoined}
-                  className="press-bounce w-full py-2 rounded-full bg-[#B01E2E] text-white font-bold text-[11px] cursor-pointer disabled:bg-emerald-700"
+                  className="press-bounce w-full py-2 rounded-full bg-[#111111] text-white font-bold text-[11px] cursor-pointer disabled:bg-[#C59B38] disabled:text-[#111111]"
                 >
                   {waitlistJoined ? 'Added to Waitlist!' : `Join Waitlist for ${waitlistTargetDate.day_num} Feb`}
                 </button>
               </div>
             )}
 
-            <div className="flex flex-wrap gap-3 mt-4 pt-3 border-t border-stone-100 text-[11px]">
+            <div className="flex flex-wrap gap-3 mt-4 pt-3 border-t border-[#111111]/8 text-[11px] text-[#111111]/75">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Available
+                <span className="w-2.5 h-2.5 rounded-full bg-white border border-[#111111]/30" /> Available
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500" /> Booked Lock
+                <span className="w-2.5 h-2.5 rounded-full bg-[#111111]" /> Booked Lock
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" /> 48-Hr Hold
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C59B38]" /> 48-Hr Hold
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-stone-400" /> Artist Leave
+                <span className="w-2.5 h-2.5 rounded-full bg-[#111111]/25" /> Artist Leave
               </span>
             </div>
-            <div className="mt-3 rounded-xl bg-[#FDFBF7] border border-stone-200 px-3 py-2 text-[10px] text-stone-600">
-              <strong className="text-[#9E1B2B]">Team Backup Guarantee:</strong> If {activeArtist} has an unforeseen emergency, a Mini Jain-certified director steps in at ₹0 extra cost.
+            <div className="mt-3 rounded-xl bg-[#F5F5F7] border border-[#111111]/10 px-3 py-2 text-[10px] text-[#111111]/65">
+              <strong className="text-[#111111]">Team Backup Guarantee:</strong> If {activeArtist} has an unforeseen emergency, a Mini Jain-certified director steps in at ₹0 extra cost.
             </div>
           </div>
 
           {/* CLICK 2: Package Select */}
-          <div className="lg:col-span-4 bg-white rounded-3xl p-5 border border-stone-200/90 shadow-[0_14px_40px_-18px_rgba(17,17,17,0.08)] flex flex-col justify-between">
+          <div className="lg:col-span-4 bg-white rounded-3xl p-5 border border-[#111111]/10 shadow-[0_14px_40px_-18px_rgba(17,17,17,0.07)] flex flex-col justify-between">
             <div>
               <h3 className="font-display text-lg font-bold text-[#111111] mb-3">Select Package</h3>
               <div className="space-y-2">
@@ -510,17 +510,17 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                       }}
                       className={`press-bounce w-full text-left p-3 rounded-2xl border transition cursor-pointer flex items-center justify-between ${
                         active
-                          ? 'border-[#111111] bg-[#111111] text-white shadow-sm'
-                          : 'border-stone-200 bg-[#FDFBF7] text-[#111111] hover:border-[#C9A227]'
+                          ? 'border-[#C59B38] bg-[#111111] text-white shadow-sm'
+                          : 'border-[#111111]/10 bg-[#F5F5F7] text-[#111111] hover:border-[#C59B38]'
                       }`}
                     >
                       <div>
                         <div className="text-xs font-bold">{pkg.name}</div>
-                        <div className={`text-[10px] ${active ? 'text-white/70' : 'text-stone-500'}`}>
+                        <div className={`text-[10px] ${active ? 'text-white/70' : 'text-[#111111]/55'}`}>
                           {pkg.duration} · {pkg.tag}
                         </div>
                       </div>
-                      <div className={`font-display text-sm font-bold ${active ? 'text-[#F3DF98]' : 'text-[#9E1B2B]'}`}>
+                      <div className={`font-display text-sm font-bold ${active ? 'text-[#C59B38]' : 'text-[#111111]'}`}>
                         ₹{pkg.price.toLocaleString('en-IN')}
                       </div>
                     </button>
@@ -529,14 +529,14 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-stone-100">
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1.5">
+            <div className="mt-4 pt-3 border-t border-[#111111]/8">
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-[#111111]/55 mb-1.5">
                 Venue City (Outstation Travel Clear)
               </label>
               <select
                 value={cityObj.city}
                 onChange={(e) => setCityObj(CITY_TRAVEL.find((c) => c.city === e.target.value) || CITY_TRAVEL[0])}
-                className="w-full px-3 py-2 rounded-xl border border-stone-200 bg-[#FDFBF7] text-xs font-semibold"
+                className="w-full px-3 py-2 rounded-xl border border-[#111111]/10 bg-[#F5F5F7] text-xs font-semibold"
               >
                 {CITY_TRAVEL.map((c) => (
                   <option key={c.city} value={c.city}>
@@ -548,9 +548,9 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
           </div>
 
           {/* CLICK 3: Payment & Instant Lock */}
-          <div className="lg:col-span-3 bg-[#111111] text-[#FDFBF7] rounded-3xl p-5 border border-[#C9A227]/40 shadow-xl flex flex-col justify-between">
+          <div className="lg:col-span-3 bg-[#111111] text-white rounded-3xl p-5 border border-[#C59B38]/40 shadow-xl flex flex-col justify-between">
             <div className="space-y-3">
-              <div className="text-[11px] uppercase tracking-widest text-[#F5E08E]">Click 3 · Instant Lock</div>
+              <div className="text-[11px] uppercase tracking-widest text-[#C59B38]">Click 3 · Instant Lock</div>
               <h3 className="font-display text-xl font-bold">
                 {formattedDateLabel} · {selectedPkg.name}
               </h3>
@@ -561,39 +561,39 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                   value={brideName}
                   onChange={(e) => setBrideName(e.target.value)}
                   placeholder="Bride / Client Name"
-                  className="w-full px-3 py-2 rounded-xl bg-white/10 border border-[#D4AF37]/40 text-white placeholder:text-white/50 focus:outline-none focus:border-[#F5E08E]"
+                  className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-white/50 focus:outline-none focus:border-[#C59B38]"
                 />
                 <input
                   type="text"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="WhatsApp Phone"
-                  className="w-full px-3 py-2 rounded-xl bg-white/10 border border-[#D4AF37]/40 text-white placeholder:text-white/50 focus:outline-none focus:border-[#F5E08E]"
+                  className="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-white/50 focus:outline-none focus:border-[#C59B38]"
                 />
               </div>
 
-              <div className="rounded-2xl bg-[#121212]/45 p-3 border border-[#D4AF37]/35 space-y-1 text-xs">
-                <div className="flex justify-between text-[#FFF8F0]/75">
+              <div className="rounded-2xl bg-white/[0.05] p-3 border border-white/10 space-y-1 text-xs">
+                <div className="flex justify-between text-white/75">
                   <span>Package</span>
                   <span>₹{selectedPkg.price.toLocaleString('en-IN')}</span>
                 </div>
-                <div className="flex justify-between text-[#FFF8F0]/75">
+                <div className="flex justify-between text-white/75">
                   <span>Travel ({cityObj.city})</span>
                   <span>₹{cityObj.charge.toLocaleString('en-IN')}</span>
                 </div>
-                <div className="flex justify-between text-[#FFF8F0]/90 font-semibold">
+                <div className="flex justify-between text-white font-semibold">
                   <span>Total</span>
                   <span>₹{grandTotal.toLocaleString('en-IN')}</span>
                 </div>
                 <div className="flex justify-between items-baseline pt-1 border-t border-white/10">
-                  <span className="font-semibold text-[#F5E08E]">Advance Now</span>
-                  <span className="font-display text-xl font-bold text-[#F5E08E]">
+                  <span className="font-semibold text-[#C59B38]">Advance Now</span>
+                  <span className="font-display text-xl font-bold text-[#C59B38]">
                     ₹{selectedPkg.advance.toLocaleString('en-IN')}
                   </span>
                 </div>
               </div>
 
-              {errorMsg && <p className="text-xs text-red-300 bg-red-950/60 p-2 rounded-lg">{errorMsg}</p>}
+              {errorMsg && <p className="text-xs text-[#C59B38] bg-white/10 border border-[#C59B38]/40 p-2 rounded-lg">{errorMsg}</p>}
             </div>
 
             <div className="space-y-2 mt-4">
@@ -601,7 +601,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                 type="button"
                 disabled={isSubmitting}
                 onClick={() => handlePayAdvance('pay')}
-                className="btn-shimmer w-full py-3 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F5E08E] to-[#D4AF37] text-[#121212] font-bold text-xs tracking-wide cursor-pointer disabled:opacity-60"
+                className="btn-shimmer w-full py-3 rounded-full bg-[#C59B38] text-[#111111] font-bold text-xs tracking-wide cursor-pointer disabled:opacity-60"
               >
                 {isSubmitting ? 'Locking Date...' : `Pay Advance ₹${selectedPkg.advance.toLocaleString('en-IN')}`}
               </button>
@@ -609,7 +609,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                 type="button"
                 disabled={isSubmitting}
                 onClick={() => handlePayAdvance('hold')}
-                className="press-bounce w-full py-2 rounded-full border border-[#D4AF37]/50 text-[#F5E08E] text-[11px] font-semibold hover:bg-white/10 cursor-pointer"
+                className="press-bounce w-full py-2 rounded-full border border-[#C59B38]/50 text-[#C59B38] text-[11px] font-semibold hover:bg-white/10 cursor-pointer"
               >
                 Start 48-Hr Hold
               </button>
@@ -617,59 +617,59 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
           </div>
         </div>
 
-        {/* Confirmation + Receipt PDF + #38 Upsell Bot Modal */}
+        {/* Confirmation + Receipt PDF + Upsell Modal */}
         {confirmation && (
           <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="relative bg-[#FFF8F0] border-2 border-[#D4AF37] rounded-3xl max-w-md w-full p-6 text-center shadow-2xl max-h-[90vh] overflow-y-auto">
-              <div className="flex justify-center gap-3 mb-2 text-[#D4AF37]">
+            <div className="relative bg-white border border-[#C59B38] rounded-3xl max-w-md w-full p-6 text-center shadow-2xl max-h-[90vh] overflow-y-auto">
+              <div className="flex justify-center gap-3 mb-2 text-[#C59B38]">
                 <CssSparkle size={18} />
-                <div className="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg">
+                <div className="w-11 h-11 rounded-full bg-[#111111] text-[#C59B38] flex items-center justify-center shadow-lg">
                   <CssCheck />
                 </div>
                 <CssSparkle size={18} />
               </div>
 
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#B01E2E] font-bold">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#C59B38] font-bold">
                 {confirmation.mode === 'hold' ? '48-Hr Hold Activated' : 'Booking Confirmed · WhatsApp Receipt Sent'}
               </p>
-              <h4 className="font-display text-xl font-bold text-[#121212] mt-1">
+              <h4 className="font-display text-xl font-bold text-[#111111] mt-1">
                 {Number(confirmation.event_date.slice(-2))} Feb · {confirmation.package_name}, {confirmation.city}
               </h4>
 
-              <div className="mt-3 bg-white rounded-2xl p-4 border border-[#D4AF37]/35 text-left text-xs space-y-1.5">
+              <div className="mt-3 bg-[#F5F5F7] rounded-2xl p-4 border border-[#111111]/10 text-left text-xs space-y-1.5">
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Receipt ID</span>
-                  <span className="font-mono font-bold text-[#B01E2E]">{confirmation.receiptCode}</span>
+                  <span className="text-[#111111]/55">Receipt ID</span>
+                  <span className="font-mono font-bold text-[#111111]">{confirmation.receiptCode}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Artist Assigned</span>
+                  <span className="text-[#111111]/55">Artist Assigned</span>
                   <span className="font-semibold">{confirmation.artist_name}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Total (incl. Travel)</span>
+                  <span className="text-[#111111]/55">Total (incl. Travel)</span>
                   <span className="font-bold">₹{Number(confirmation.total_price).toLocaleString('en-IN')}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Balance Due (D-Day)</span>
-                  <span className="font-bold text-[#9E1B2B]">
+                  <span className="text-[#111111]/55">Balance Due (D-Day)</span>
+                  <span className="font-bold text-[#111111]">
                     ₹{Math.max(0, Number(confirmation.total_price) - Number(confirmation.advance_amount || selectedPkg.advance)).toLocaleString('en-IN')}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Reporting Shift</span>
+                  <span className="text-[#111111]/55">Reporting Shift</span>
                   <span className="font-semibold">{selectedShift === 'Morning' ? '5:30 AM Morning' : '2:00 PM Evening'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-stone-500">Status</span>
-                  <span className="font-bold text-emerald-700 inline-flex items-center gap-1">
+                  <span className="text-[#111111]/55">Status</span>
+                  <span className="font-bold text-[#C59B38] inline-flex items-center gap-1">
                     <CssLock className="scale-75" /> {confirmation.mode === 'hold' ? '48-Hr Hold' : 'Date Locked'}
                   </span>
                 </div>
               </div>
 
-              {/* #38 Upsell Bot */}
-              <div className="mt-4 rounded-2xl bg-[#FADADD] border border-[#D4AF37]/50 p-3.5 text-left">
-                <div className="text-[10px] uppercase tracking-wider font-bold text-[#B01E2E] mb-2">
+              {/* Upsell Bot */}
+              <div className="mt-4 rounded-2xl bg-[#F5F5F7] border border-[#C59B38]/40 p-3.5 text-left">
+                <div className="text-[10px] uppercase tracking-wider font-bold text-[#111111] mb-2">
                   Fusion Upsell Assistant · Add Before D-Day?
                 </div>
                 <div className="space-y-2">
@@ -679,15 +679,15 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                   ].map((up) => {
                     const added = upsellAdded.includes(up.name);
                     return (
-                      <div key={up.name} className="flex items-center justify-between text-xs bg-white px-3 py-2 rounded-xl">
+                      <div key={up.name} className="flex items-center justify-between text-xs bg-white px-3 py-2 rounded-xl border border-[#111111]/8">
                         <span>
-                          {up.name} <strong className="text-[#B01E2E]">+₹{up.price}</strong>
+                          {up.name} <strong className="text-[#C59B38]">+₹{up.price}</strong>
                         </span>
                         <button
                           type="button"
                           disabled={added}
                           onClick={() => handleAddUpsell(up.name, up.price)}
-                          className="px-2.5 py-1 rounded-full bg-[#B01E2E] text-white text-[10px] font-bold cursor-pointer disabled:bg-emerald-700"
+                          className="px-2.5 py-1 rounded-full bg-[#111111] text-white text-[10px] font-bold cursor-pointer disabled:bg-[#C59B38] disabled:text-[#111111]"
                         >
                           {added ? 'Added' : 'Add'}
                         </button>
@@ -701,14 +701,14 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                 <button
                   type="button"
                   onClick={() => openBridalReceiptPrint(confirmation, selectedShift)}
-                  className="press-bounce flex-1 py-2.5 rounded-full border border-[#B01E2E] text-[#B01E2E] font-bold text-xs cursor-pointer"
+                  className="press-bounce flex-1 py-2.5 rounded-full border border-[#111111] text-[#111111] font-bold text-xs cursor-pointer"
                 >
                   Download Receipt PDF
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmation(null)}
-                  className="btn-shimmer flex-1 py-2.5 rounded-full bg-[#B01E2E] text-[#FFF8F0] font-bold text-xs cursor-pointer"
+                  className="btn-shimmer flex-1 py-2.5 rounded-full bg-[#111111] text-white border border-[#C59B38]/40 font-bold text-xs cursor-pointer"
                 >
                   Done
                 </button>

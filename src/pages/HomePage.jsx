@@ -132,16 +132,16 @@ export default function HomePage({
       <section className="px-4 -mt-9 relative z-20">
         <div className="max-w-5xl mx-auto">
           <Tilt3DCard maxTilt={3} scale={1.005} className="rounded-2xl">
-            <div className="rounded-2xl bg-white/95 backdrop-blur-xl text-[#111111] border border-[#C9A227]/35 p-4 sm:px-6 sm:py-4 shadow-[0_20px_50px_-15px_rgba(17,17,17,0.14)] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="rounded-2xl bg-white/95 backdrop-blur-2xl text-[#111111] border border-[#111111]/10 p-4 sm:px-6 sm:py-4 shadow-[0_20px_50px_-18px_rgba(17,17,17,0.12)] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-full bg-[#FDFBF7] border border-[#C9A227]/50 flex items-center justify-center text-[#9E1B2B] shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#F5F5F7] border border-[#C59B38]/45 flex items-center justify-center text-[#C59B38] shrink-0">
                   <CssClock />
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-[#9E1B2B] font-bold inline-flex items-center gap-1.5">
-                    <CssSparkle size={10} className="text-[#C9A227]" /> Live Inventory · {calendarStats.available} Open · {calendarStats.hold} Holds · {calendarStats.locked} Locked
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-[#111111] font-bold inline-flex items-center gap-1.5">
+                    <CssSparkle size={10} className="text-[#C59B38]" /> Live Inventory · {calendarStats.available} Open · {calendarStats.hold} Holds · {calendarStats.locked} Locked
                   </div>
-                  <p className="text-xs text-stone-600 mt-0.5">
+                  <p className="text-xs text-[#111111]/60 mt-0.5">
                     12-month Muhurat calendar with Morning &amp; Evening shift locks. Unpaid holds auto-release in 48 hours.
                   </p>
                 </div>
@@ -154,7 +154,7 @@ export default function HomePage({
                 <button
                   type="button"
                   onClick={() => scrollTo('book')}
-                  className="btn-shimmer px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#9E1B2B] text-white text-xs font-semibold tracking-wide cursor-pointer transition-colors"
+                  className="btn-shimmer px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#111111]/90 border border-[#C59B38]/45 text-white text-xs font-semibold tracking-wide cursor-pointer transition-colors"
                 >
                   {t('lockNow')}
                 </button>
@@ -165,14 +165,14 @@ export default function HomePage({
       </section>
 
       {/* Authentic Pro Kits Strip */}
-      <section className="py-6 px-4 bg-white border-b border-stone-100 mt-4">
+      <section className="py-6 px-4 bg-white border-b border-[#111111]/8 mt-4">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span className="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold shrink-0">
+          <span className="text-[10px] uppercase tracking-[0.2em] text-[#111111]/55 font-semibold shrink-0">
             100% Authentic Pro Kits &amp; Single-Use Hygiene
           </span>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
             {PRO_BRANDS.map((brand) => (
-              <span key={brand} className="font-display text-xs sm:text-sm font-semibold text-stone-700 tracking-wide">
+              <span key={brand} className="font-display text-xs sm:text-sm font-semibold text-[#111111]/80 tracking-wide">
                 {brand}
               </span>
             ))}
@@ -183,7 +183,7 @@ export default function HomePage({
       {/* 3. White Atelier + Signature Packages Comparison */}
       <Reveal3DSection className="py-14 px-4 bg-white">
         <div className="max-w-5xl mx-auto space-y-12">
-          <div className="rounded-3xl overflow-hidden border border-stone-200/80 shadow-[0_20px_60px_-20px_rgba(17,17,17,0.1)] grid md:grid-cols-12 items-center bg-[#FDFBF7]">
+          <div className="rounded-3xl overflow-hidden border border-[#111111]/10 shadow-[0_20px_56px_-22px_rgba(17,17,17,0.09)] grid md:grid-cols-12 items-center bg-[#F5F5F7]">
             <div className="md:col-span-6 h-64 sm:h-72 overflow-hidden relative">
               <img
                 src="/images/salon-interior.jpg"
@@ -195,19 +195,19 @@ export default function HomePage({
               </div>
             </div>
             <div className="md:col-span-6 p-6 sm:p-9 space-y-3">
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[#9E1B2B] font-bold">
+              <span className="text-[10px] uppercase tracking-[0.22em] text-[#C59B38] font-bold">
                 The White Atelier Experience
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111111] leading-snug">
                 Serene White Suites &amp; Backlit Gold Mirrors
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#111111]/65 leading-relaxed">
                 Daylight-calibrated vanity mirrors, UV-C tool sterilization, private bridal suites, and a dedicated unisex groom studio.
               </p>
-              <div className="pt-1 flex flex-wrap gap-2 text-[11px] font-medium text-stone-700">
-                <span className="px-3 py-1 rounded-full bg-white border border-stone-200">True Daylight CRI Mirrors</span>
-                <span className="px-3 py-1 rounded-full bg-white border border-stone-200">Private Bridal Suite</span>
-                <span className="px-3 py-1 rounded-full bg-white border border-stone-200">Unisex Groom Studio</span>
+              <div className="pt-1 flex flex-wrap gap-2 text-[11px] font-medium text-[#111111]/80">
+                <span className="px-3 py-1 rounded-full bg-white border border-[#111111]/10">True Daylight CRI Mirrors</span>
+                <span className="px-3 py-1 rounded-full bg-white border border-[#111111]/10">Private Bridal Suite</span>
+                <span className="px-3 py-1 rounded-full bg-white border border-[#111111]/10">Unisex Groom Studio</span>
               </div>
             </div>
           </div>
@@ -215,14 +215,14 @@ export default function HomePage({
           <div>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
               <div>
-                <span className="text-[11px] uppercase tracking-[0.2em] text-[#9E1B2B] font-bold">
+                <span className="text-[11px] uppercase tracking-[0.2em] text-[#C59B38] font-bold">
                   Signature Bridal &amp; Groom Tiers
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111111] mt-1">
                   Compare &amp; Reserve in One Click
                 </h2>
               </div>
-              <Link to="/services" className="text-xs font-semibold text-[#9E1B2B] underline">
+              <Link to="/services" className="text-xs font-semibold text-[#111111] underline decoration-[#C59B38] underline-offset-4">
                 Explore Full Rate Card &amp; Nail Studio &rarr;
               </Link>
             </div>
@@ -230,30 +230,30 @@ export default function HomePage({
             <div className="grid md:grid-cols-3 gap-6">
               {SIGNATURE_TIERS.map((tier) => (
                 <Tilt3DCard key={tier.name} maxTilt={7} scale={1.015} className="rounded-3xl">
-                  <div className="h-full bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-xs flex flex-col justify-between">
+                  <div className="h-full bg-white rounded-3xl overflow-hidden border border-[#111111]/10 shadow-xs flex flex-col justify-between">
                     <div>
                       <div className="relative h-48 overflow-hidden">
                         <img src={tier.image} alt={tier.title} className="w-full h-full object-cover object-top" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/92 text-[#111111] text-[10px] font-bold">
+                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[#111111] text-[10px] font-bold">
                           {tier.badge}
                         </span>
                         <div className="absolute bottom-3 left-3 right-3 flex items-baseline justify-between text-white">
                           <span className="font-display text-lg font-bold">{tier.title}</span>
-                          <span className="font-display text-lg font-bold text-[#F3DF98]">
+                          <span className="font-display text-lg font-bold text-[#C59B38]">
                             ₹{tier.price.toLocaleString('en-IN')}
                           </span>
                         </div>
                       </div>
                       <div className="p-5 space-y-2.5">
-                        <div className="flex items-center justify-between text-[11px] text-stone-500">
+                        <div className="flex items-center justify-between text-[11px] text-[#111111]/55">
                           <span>Session: {tier.duration}</span>
                           <span>Advance: ₹{tier.advance.toLocaleString('en-IN')}</span>
                         </div>
-                        <ul className="space-y-1.5 text-xs text-stone-700 pt-1">
+                        <ul className="space-y-1.5 text-xs text-[#111111]/75 pt-1">
                           {tier.points.map((pt) => (
                             <li key={pt} className="flex items-start gap-2">
-                              <span className="text-[#9E1B2B] mt-0.5"><CssCheck /></span>
+                              <span className="text-[#C59B38] mt-0.5"><CssCheck /></span>
                               <span>{pt}</span>
                             </li>
                           ))}
@@ -264,7 +264,7 @@ export default function HomePage({
                       <button
                         type="button"
                         onClick={() => handleBookLook({ packageName: tier.name, price: tier.price })}
-                        className="btn-shimmer w-full py-2.5 rounded-full bg-[#111111] hover:bg-[#9E1B2B] text-white text-xs font-semibold cursor-pointer transition-colors"
+                        className="btn-shimmer w-full py-2.5 rounded-full bg-[#111111] hover:bg-[#111111]/90 border border-[#C59B38]/35 text-white text-xs font-semibold cursor-pointer transition-colors"
                       >
                         Select &amp; Check Dates
                       </button>
@@ -315,19 +315,19 @@ export default function HomePage({
         <ServicesCalculator onTokenBooked={onBookingSuccess} />
       </Reveal3DSection>
 
-      <Reveal3DSection className="py-10 px-4 bg-[#FDFBF7] border-t border-stone-200/70">
+      <Reveal3DSection className="py-10 px-4 bg-[#F5F5F7] border-t border-[#111111]/8">
         <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-4">
           {SUITE_SHORTCUTS.map((sc) => (
             <Link
               key={sc.to}
               to={sc.to}
-              className="press-bounce rounded-2xl bg-white p-5 border border-stone-200 hover:border-[#C9A227] shadow-xs flex flex-col justify-between gap-3"
+              className="press-bounce rounded-2xl bg-white p-5 border border-[#111111]/10 hover:border-[#C59B38] shadow-xs flex flex-col justify-between gap-3"
             >
               <div>
                 <h3 className="font-display text-base font-bold text-[#111111]">{sc.title}</h3>
-                <p className="text-xs text-stone-600 mt-1 leading-relaxed">{sc.desc}</p>
+                <p className="text-xs text-[#111111]/60 mt-1 leading-relaxed">{sc.desc}</p>
               </div>
-              <span className="text-xs font-bold text-[#9E1B2B]">{sc.cta}</span>
+              <span className="text-xs font-bold text-[#111111] underline decoration-[#C59B38] underline-offset-4">{sc.cta}</span>
             </Link>
           ))}
         </div>
@@ -346,10 +346,10 @@ export default function HomePage({
         <FaqSection />
       </Reveal3DSection>
 
-      <section className="py-8 px-4 bg-[#111111] text-center border-t border-[#C9A227]/25">
+      <section className="py-8 px-4 bg-[#111111] text-center border-t border-[#C59B38]/25">
         <Link
           to="/admin"
-          className="press-bounce inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#C9A227]/60 text-[#F3DF98] text-xs font-semibold hover:bg-[#C9A227] hover:text-[#111111] transition"
+          className="press-bounce inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#C59B38]/60 text-[#C59B38] text-xs font-semibold hover:bg-[#C59B38] hover:text-[#111111] transition"
         >
           Open Protected Owner Admin Dashboard (PIN: 2026) &rarr;
         </Link>

@@ -26,7 +26,7 @@ export default function ServicesPage({ selectedArtist, onChooseArtist, onBookGro
         ]}
       />
       <ServicesCalculator onTokenBooked={onTokenBooked} />
-      <section className="py-12 px-4 bg-[#F7F3EB] border-y border-stone-200/80">
+      <section className="py-12 px-4 bg-[#F5F5F7] border-y border-[#111111]/8">
         <div className="max-w-5xl mx-auto">
           <NailConfigurator onBookNail={() => navigate('/book')} />
         </div>

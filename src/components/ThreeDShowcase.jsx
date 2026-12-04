@@ -86,7 +86,7 @@ export function Tilt3DCard({
           className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-30"
           style={{
             opacity: glarePos.opacity,
-            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,255,255,0.75) 0%, rgba(212,175,55,0.18) 38%, transparent 70%)`,
+            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,255,255,0.72) 0%, rgba(197,155,56,0.16) 38%, transparent 70%)`,
           }}
         />
       )}
@@ -168,8 +168,8 @@ export function Ambient3DLuxeCanvas({ variant = 'light', className = '' }) {
         if (p.isDiamond) {
           ctx.strokeStyle =
             variant === 'dark'
-              ? `rgba(212, 175, 55, ${alpha + 0.12})`
-              : `rgba(184, 138, 42, ${alpha + 0.08})`;
+              ? `rgba(197, 155, 56, ${alpha + 0.12})`
+              : `rgba(197, 155, 56, ${alpha + 0.08})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(0, -r);
@@ -183,10 +183,10 @@ export function Ambient3DLuxeCanvas({ variant = 'light', className = '' }) {
           grad.addColorStop(
             0,
             variant === 'dark'
-              ? `rgba(245, 224, 142, ${alpha + 0.25})`
-              : `rgba(212, 175, 55, ${alpha + 0.16})`
+              ? `rgba(197, 155, 56, ${alpha + 0.24})`
+              : `rgba(197, 155, 56, ${alpha + 0.16})`
           );
-          grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+          grad.addColorStop(1, 'rgba(197, 155, 56, 0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
           ctx.arc(0, 0, r, 0, Math.PI * 2);
@@ -276,8 +276,8 @@ export function Carousel3DMirror({ items, activeIndex, onSelect }) {
               }}
               className={`absolute w-[220px] sm:w-[250px] h-[300px] sm:h-[330px] rounded-t-[130px] rounded-b-2xl overflow-hidden cursor-pointer border text-left focus:outline-none ${
                 isCenter
-                  ? 'border-[#C9A227] shadow-[0_28px_60px_rgba(18,18,18,0.28),0_0_32px_rgba(201,162,39,0.28)]'
-                  : 'border-stone-300/70 shadow-lg'
+                  ? 'border-[#C59B38] shadow-[0_28px_60px_rgba(17,17,17,0.28),0_0_28px_rgba(197,155,56,0.25)]'
+                  : 'border-[#111111]/15 shadow-lg'
               }`}
             >
               <img
@@ -288,7 +288,7 @@ export function Carousel3DMirror({ items, activeIndex, onSelect }) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
               <div className="absolute bottom-3 inset-x-3 text-white">
-                <div className="text-[9px] uppercase tracking-[0.2em] text-[#F5E08E] font-semibold">
+                <div className="text-[9px] uppercase tracking-[0.2em] text-[#C59B38] font-semibold">
                   {item.packageName}
                 </div>
                 <div className="font-display text-sm font-bold leading-snug">{item.label}</div>

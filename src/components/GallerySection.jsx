@@ -25,8 +25,8 @@ function BeforeAfterCard({ item, lightingFilter }) {
 
   return (
     <Tilt3DCard maxTilt={6} scale={1.015} className="rounded-3xl">
-      <div className="bg-white rounded-3xl p-4 border border-stone-200/90 shadow-[0_16px_40px_-18px_rgba(17,17,17,0.1)]">
-        <div className="relative h-72 rounded-2xl overflow-hidden select-none bg-stone-100">
+      <div className="bg-white rounded-3xl p-4 border border-[#111111]/10 shadow-[0_16px_40px_-18px_rgba(17,17,17,0.08)]">
+        <div className="relative h-72 rounded-2xl overflow-hidden select-none bg-[#F5F5F7]">
           {/* After Layer (Full Radiant Glam) */}
           <div className="absolute inset-0">
             <img
@@ -35,7 +35,7 @@ function BeforeAfterCard({ item, lightingFilter }) {
               style={{ filter: lightingFilter }}
               className="w-full h-full object-cover object-top transition-all duration-500"
             />
-            <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#111111]/85 text-[#F3DF98] text-[10px] font-semibold tracking-wider z-10">
+            <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#111111]/90 text-[#C59B38] text-[10px] font-semibold tracking-wider z-10">
               AFTER: {item.afterLabel}
             </span>
           </div>
@@ -50,17 +50,17 @@ function BeforeAfterCard({ item, lightingFilter }) {
               alt={`${item.title} Before`}
               className="w-full h-full object-cover object-top grayscale-[80%] contrast-[0.9] brightness-[1.03]"
             />
-            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/90 text-[#111111] text-[10px] font-semibold tracking-wider z-10">
+            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[#111111] text-[10px] font-semibold tracking-wider z-10">
               BEFORE: {item.beforeLabel}
             </span>
           </div>
 
-          {/* Vertical Gold Divider */}
+          {/* Vertical Highlight Divider */}
           <div
-            className="absolute top-0 bottom-0 w-0.5 bg-[#F3DF98] shadow-[0_0_12px_#C9A227] z-20 pointer-events-none"
+            className="absolute top-0 bottom-0 w-0.5 bg-[#C59B38] shadow-[0_0_10px_rgba(197,155,56,0.8)] z-20 pointer-events-none"
             style={{ left: `${pos}%` }}
           >
-            <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border-2 border-[#C9A227] text-[#111111] flex items-center justify-center text-[10px] font-bold shadow-md">
+            <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border-2 border-[#C59B38] text-[#111111] flex items-center justify-center text-[10px] font-bold shadow-md">
               &lt;&gt;
             </div>
           </div>
@@ -78,8 +78,8 @@ function BeforeAfterCard({ item, lightingFilter }) {
 
         <div className="mt-3.5 px-1">
           <h3 className="font-display text-base font-bold text-[#111111]">{item.title}</h3>
-          <p className="text-xs text-[#9E1B2B] font-semibold mt-0.5">{item.bride}</p>
-          <p className="text-[11px] text-stone-500">{item.package}</p>
+          <p className="text-xs text-[#C59B38] font-semibold mt-0.5">{item.bride}</p>
+          <p className="text-[11px] text-[#111111]/55">{item.package}</p>
         </div>
       </div>
     </Tilt3DCard>
@@ -90,34 +90,34 @@ export default function GallerySection() {
   const [lighting, setLighting] = useState(LIGHTING_MODES[0]);
 
   return (
-    <section className="reveal-section py-16 sm:py-20 px-4 bg-[#F7F3EB] border-y border-stone-200/80">
+    <section className="reveal-section py-16 sm:py-20 px-4 bg-[#F5F5F7] border-y border-[#111111]/8">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-7">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E1B2B] bg-white px-4 py-1.5 rounded-full border border-[#C9A227]/35">
-            <CssSparkle size={10} className="text-[#C9A227]" /> Real Transformations
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111] bg-white px-4 py-1.5 rounded-full border border-[#C59B38]/40">
+            <CssSparkle size={10} className="text-[#C59B38]" /> Real Transformations
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
             Before / After Mirror Gallery
           </h2>
-          <p className="text-sm text-stone-600 mt-1.5">
+          <p className="text-sm text-[#111111]/60 mt-1.5">
             Drag the gold slider &amp; test real ceremony lighting conditions.{' '}
             <a
               href="https://www.instagram.com/fusionsaloon16"
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-[#9E1B2B] underline"
+              className="font-semibold text-[#111111] underline decoration-[#C59B38] underline-offset-4"
             >
               @fusionsaloon16
             </a>
           </p>
-          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-full bg-white border border-stone-200 shadow-xs">
+          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-full bg-white border border-[#111111]/10 shadow-xs">
             {LIGHTING_MODES.map((m) => (
               <button
                 key={m.id}
                 type="button"
                 onClick={() => setLighting(m)}
                 className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer transition ${
-                  lighting.id === m.id ? 'bg-[#111111] text-[#F3DF98]' : 'text-stone-600 hover:text-[#111111]'
+                  lighting.id === m.id ? 'bg-[#111111] text-[#C59B38]' : 'text-[#111111]/60 hover:text-[#111111]'
                 }`}
               >
                 {m.label}
@@ -133,27 +133,27 @@ export default function GallerySection() {
         </div>
 
         {/* Signature Nail Art Studio Showcase */}
-        <div className="mt-12 rounded-3xl bg-white p-6 sm:p-8 border border-[#C9A227]/30 shadow-[0_24px_60px_-22px_rgba(17,17,17,0.12)] grid md:grid-cols-12 gap-7 items-center">
+        <div className="mt-12 rounded-3xl bg-white p-6 sm:p-8 border border-[#111111]/10 shadow-[0_24px_60px_-22px_rgba(17,17,17,0.08)] grid md:grid-cols-12 gap-7 items-center">
           <div className="md:col-span-6 space-y-2.5">
-            <span className="text-[10px] uppercase tracking-[0.22em] text-[#9E1B2B] font-bold">
+            <span className="text-[10px] uppercase tracking-[0.22em] text-[#C59B38] font-bold">
               Signature Nail Art Studio · By Mini Jain
             </span>
             <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#111111]">
               Sheer Nail Pink + White French Tip + 24K Gold Accent
             </h3>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#111111]/65 leading-relaxed">
               Bridal gel extensions &amp; custom French tip nail artistry crafted to pair effortlessly with your red lehenga and Kundan/Polki jewellery.
             </p>
           </div>
           <div className="md:col-span-6">
             <Tilt3DCard maxTilt={8} scale={1.02} className="rounded-2xl">
-              <div className="relative h-56 rounded-2xl overflow-hidden border border-[#C9A227]/40 shadow-md">
+              <div className="relative h-56 rounded-2xl overflow-hidden border border-[#C59B38]/40 shadow-md">
                 <img
                   src="/images/nails.jpg"
                   alt="Signature French Manicure Bridal Nail Art Studio By Mini Jain"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full glass-dark text-[10px] font-semibold text-[#F3DF98]">
+                <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full glass-dark text-[10px] font-semibold text-[#C59B38]">
                   Gel Extensions · Bridal French
                 </div>
               </div>
@@ -169,7 +169,7 @@ export default function GallerySection() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {REAL_BRIDES.map((b) => (
               <Tilt3DCard key={b.name} maxTilt={8} scale={1.02} className="rounded-2xl">
-                <div className="group bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs hover:shadow-xl transition">
+                <div className="group bg-white rounded-2xl overflow-hidden border border-[#111111]/10 shadow-xs hover:shadow-xl transition">
                   <div className="h-44 overflow-hidden">
                     <img
                       src={b.image}
@@ -179,8 +179,8 @@ export default function GallerySection() {
                   </div>
                   <div className="p-3.5">
                     <div className="font-display text-sm font-bold text-[#111111]">{b.name}</div>
-                    <div className="text-[11px] text-[#9E1B2B] font-semibold">{b.city}</div>
-                    <div className="text-[10px] text-stone-500 mt-0.5">{b.look}</div>
+                    <div className="text-[11px] text-[#C59B38] font-semibold">{b.city}</div>
+                    <div className="text-[10px] text-[#111111]/55 mt-0.5">{b.look}</div>
                   </div>
                 </div>
               </Tilt3DCard>
