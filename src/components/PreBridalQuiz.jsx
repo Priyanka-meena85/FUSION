@@ -32,25 +32,25 @@ export default function PreBridalQuiz({ onApplyQuiz }) {
   const [hair, setHair] = useState(QUIZ_OPTIONS.hair[0]);
 
   return (
-    <section className="reveal-section py-16 px-4 bg-[#070709] text-[#F5F3EE] border-y border-white/10">
+    <section className="reveal-section py-16 px-4 bg-[#F5F5F7] border-y border-[#111111]/8">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-9">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D9B56F] bg-[#121215] px-4 py-1.5 rounded-full border border-[#D9B56F]/40">
-            <CssSparkle size={10} className="text-[#D9B56F]" /> Zovi Pre-Bridal Diagnostic Quiz
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111] bg-white px-4 py-1.5 rounded-full border border-[#C59B38]/40">
+            <CssSparkle size={10} className="text-[#C59B38]" /> Pre-Bridal Diagnostic Quiz
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#F5F3EE] mt-3">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
             4-Step Skin, Heritage &amp; Lighting Prescription
           </h2>
-          <p className="text-sm text-[#F5F3EE]/60 mt-1.5 max-w-xl mx-auto">
+          <p className="text-sm text-[#111111]/60 mt-1.5 max-w-xl mx-auto">
             Tailored for Ajmer &amp; Rajasthan weddings—get your exact D-30 to D-7 skincare, hair, and makeup blueprint.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 bg-[#121215] rounded-3xl p-6 border border-white/10 space-y-5 shadow-xs">
+          <div className="lg:col-span-7 bg-white rounded-3xl p-6 border border-[#111111]/10 space-y-5 shadow-xs">
             {/* 1. Skin */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#F5F3EE]/55 mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#111111]/55 mb-2">
                 1. Primary Skin Goal
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -60,7 +60,7 @@ export default function PreBridalQuiz({ onApplyQuiz }) {
                     type="button"
                     onClick={() => setSkin(s)}
                     className={`p-2.5 rounded-xl border text-left text-xs font-semibold cursor-pointer transition ${
-                      skin.id === s.id ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]' : 'bg-[#070709] text-[#F5F3EE]/75 border-white/10'
+                      skin.id === s.id ? 'bg-[#111111] text-white border-[#C59B38]' : 'bg-[#F5F5F7] text-[#111111]/75 border-[#111111]/10'
                     }`}
                   >
                     {s.label}
@@ -71,7 +71,7 @@ export default function PreBridalQuiz({ onApplyQuiz }) {
 
             {/* 2. Lighting */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#F5F3EE]/55 mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#111111]/55 mb-2">
                 2. Ceremony Lighting
               </label>
               <div className="grid sm:grid-cols-3 gap-2">
@@ -81,7 +81,7 @@ export default function PreBridalQuiz({ onApplyQuiz }) {
                     type="button"
                     onClick={() => setLighting(l)}
                     className={`p-2.5 rounded-xl border text-left text-xs font-semibold cursor-pointer transition ${
-                      lighting.id === l.id ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]' : 'bg-[#070709] text-[#F5F3EE]/75 border-white/10'
+                      lighting.id === l.id ? 'bg-[#111111] text-[#C59B38] border-[#C59B38]' : 'bg-[#F5F5F7] text-[#111111]/75 border-[#111111]/10'
                     }`}
                   >
                     {l.label}
@@ -92,7 +92,7 @@ export default function PreBridalQuiz({ onApplyQuiz }) {
 
             {/* 3. Heritage */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#F5F3EE]/55 mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#111111]/55 mb-2">
                 3. Regional Bridal Heritage
               </label>
               <div className="grid sm:grid-cols-3 gap-2">
@@ -102,7 +102,7 @@ export default function PreBridalQuiz({ onApplyQuiz }) {
                     type="button"
                     onClick={() => setHeritage(h)}
                     className={`p-2.5 rounded-xl border text-left text-xs font-semibold cursor-pointer transition ${
-                      heritage.id === h.id ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]' : 'bg-[#070709] text-[#F5F3EE]/75 border-white/10'
+                      heritage.id === h.id ? 'bg-[#111111] text-white border-[#C59B38]' : 'bg-[#F5F5F7] text-[#111111]/75 border-[#111111]/10'
                     }`}
                   >
                     {h.label}
@@ -113,7 +113,7 @@ export default function PreBridalQuiz({ onApplyQuiz }) {
 
             {/* 4. Hair */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#F5F3EE]/55 mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#111111]/55 mb-2">
                 4. Hair Texture
               </label>
               <div className="grid sm:grid-cols-3 gap-2">
@@ -123,7 +123,7 @@ export default function PreBridalQuiz({ onApplyQuiz }) {
                     type="button"
                     onClick={() => setHair(hr)}
                     className={`p-2.5 rounded-xl border text-left text-xs font-semibold cursor-pointer transition ${
-                      hair.id === hr.id ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]' : 'bg-[#070709] text-[#F5F3EE]/75 border-white/10'
+                      hair.id === hr.id ? 'bg-[#111111] text-white border-[#C59B38]' : 'bg-[#F5F5F7] text-[#111111]/75 border-[#111111]/10'
                     }`}
                   >
                     {hr.label}
@@ -134,42 +134,42 @@ export default function PreBridalQuiz({ onApplyQuiz }) {
           </div>
 
           {/* Diagnostic Prescription Output */}
-          <div className="lg:col-span-5 bg-[#121215] text-[#F5F3EE] rounded-3xl p-6 border border-[#D9B56F]/40 shadow-xl space-y-4">
+          <div className="lg:col-span-5 bg-[#111111] text-white rounded-3xl p-6 border border-[#C59B38]/40 shadow-xl space-y-4">
             <div>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#D9B56F] font-bold">
-                Your Custom Zovi Blueprint
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#C59B38] font-bold">
+                Your Custom Atelier Blueprint
               </span>
               <h3 className="font-display text-2xl font-bold mt-1">{lighting.pkg}</h3>
-              <p className="text-xs text-[#F5F3EE]/75 mt-1">{lighting.note}</p>
+              <p className="text-xs text-white/75 mt-1">{lighting.note}</p>
             </div>
 
             <div className="space-y-2.5 text-xs border-t border-white/15 pt-4">
               <div className="flex items-start gap-2">
-                <span className="text-[#D9B56F] mt-0.5"><CssCheck /></span>
+                <span className="text-[#C59B38] mt-0.5"><CssCheck /></span>
                 <div>
-                  <strong className="text-[#D9B56F]">Skin Prep:</strong>{' '}
-                  <span className="text-[#F5F3EE]/80">{skin.prep}</span>
+                  <strong className="text-[#C59B38]">Skin Prep:</strong>{' '}
+                  <span className="text-white/80">{skin.prep}</span>
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <span className="text-[#D9B56F] mt-0.5"><CssCheck /></span>
+                <span className="text-[#C59B38] mt-0.5"><CssCheck /></span>
                 <div>
-                  <strong className="text-[#D9B56F]">Heritage Styling:</strong>{' '}
-                  <span className="text-[#F5F3EE]/80">{heritage.tip}</span>
+                  <strong className="text-[#C59B38]">Heritage Styling:</strong>{' '}
+                  <span className="text-white/80">{heritage.tip}</span>
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <span className="text-[#D9B56F] mt-0.5"><CssCheck /></span>
+                <span className="text-[#C59B38] mt-0.5"><CssCheck /></span>
                 <div>
-                  <strong className="text-[#D9B56F]">Hair Protocol:</strong>{' '}
-                  <span className="text-[#F5F3EE]/80">{hair.hairRx}</span>
+                  <strong className="text-[#C59B38]">Hair Protocol:</strong>{' '}
+                  <span className="text-white/80">{hair.hairRx}</span>
                 </div>
               </div>
             </div>
 
             <div className="pt-3 border-t border-white/15 flex items-baseline justify-between">
-              <span className="text-xs text-[#F5F3EE]/65">Recommended Package</span>
-              <span className="font-display text-2xl font-bold text-[#D9B56F]">
+              <span className="text-xs text-white/65">Recommended Package</span>
+              <span className="font-display text-2xl font-bold text-[#C59B38]">
                 ₹{lighting.price.toLocaleString('en-IN')}
               </span>
             </div>
@@ -178,7 +178,7 @@ export default function PreBridalQuiz({ onApplyQuiz }) {
               <button
                 type="button"
                 onClick={() => onApplyQuiz({ packageName: lighting.pkg, price: lighting.price })}
-                className="btn-shimmer w-full py-3 rounded-full bg-[#D9B56F] text-[#070709] font-bold text-xs cursor-pointer"
+                className="btn-shimmer w-full py-3 rounded-full bg-[#C59B38] text-[#111111] font-bold text-xs cursor-pointer"
               >
                 Lock {lighting.pkg} With This Plan
               </button>

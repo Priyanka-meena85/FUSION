@@ -39,20 +39,20 @@ export default function FestivalOffers() {
   };
 
   return (
-    <section className="reveal-section py-16 px-4 bg-[#070709] text-[#F5F3EE] border-y border-white/10">
+    <section className="reveal-section py-16 px-4 bg-[#F5F5F7] border-y border-[#111111]/8">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-9">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D9B56F] bg-[#121215] px-4 py-1.5 rounded-full border border-[#D9B56F]/40">
-            <CssSparkle size={10} className="text-[#D9B56F]" /> Auto Repeat Bookings
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111] bg-white px-4 py-1.5 rounded-full border border-[#C59B38]/40">
+            <CssSparkle size={10} className="text-[#C59B38]" /> Auto Repeat Bookings
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#F5F3EE] mt-3">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111111] mt-3">
             Festival Offers — Auto WhatsApp Campaign
           </h2>
-          <p className="text-sm text-[#F5F3EE]/60 mt-1.5">
-            Toggle ON any festival campaign to auto-send party makeup offers to past brides &amp; Zovi regulars.
+          <p className="text-sm text-[#111111]/60 mt-1.5">
+            Toggle ON any festival campaign to auto-send party makeup offers to past brides &amp; Ajmer regulars.
           </p>
           {authNotice && (
-            <p className="text-xs text-[#D9B56F] font-semibold mt-2">{authNotice}</p>
+            <p className="text-xs text-[#C59B38] font-semibold mt-2">{authNotice}</p>
           )}
         </div>
 
@@ -64,25 +64,25 @@ export default function FestivalOffers() {
                 key={c.id}
                 className={`relative rounded-3xl p-5 border transition-all duration-300 ${
                   on
-                    ? 'bg-[#121215] text-[#F5F3EE] border-[#D9B56F] shadow-[0_18px_40px_-15px_rgba(0,0,0,0.8)]'
-                    : 'bg-[#121215]/70 text-[#F5F3EE]/80 border-white/10'
+                    ? 'bg-[#111111] text-white border-[#C59B38] shadow-[0_18px_40px_-15px_rgba(17,17,17,0.28)]'
+                    : 'bg-white text-[#111111] border-[#111111]/10'
                 }`}
               >
                 {on && (
-                  <div className="absolute top-3 right-3 text-[#D9B56F] pointer-events-none">
+                  <div className="absolute top-3 right-3 text-[#C59B38] pointer-events-none">
                     <CssSparkle size={16} />
                   </div>
                 )}
 
-                <div className="text-[11px] uppercase tracking-wider font-bold text-[#D9B56F]">
+                <div className="text-[11px] uppercase tracking-wider font-bold text-[#C59B38]">
                   {c.subtitle}
                 </div>
                 <h3 className="font-display text-xl font-bold mt-1">{c.title}</h3>
-                <p className="text-xs mt-2 leading-relaxed text-[#F5F3EE]/70">
+                <p className={`text-xs mt-2 leading-relaxed ${on ? 'text-white/80' : 'text-[#111111]/65'}`}>
                   {c.offer_text}
                 </p>
 
-                <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                <div className="mt-5 pt-4 border-t border-current/15 flex items-center justify-between">
                   <div className="text-[11px]">
                     <span className="font-bold">{c.target_count} Clients</span>
                     <span className="block opacity-75">
@@ -97,7 +97,7 @@ export default function FestivalOffers() {
                     aria-checked={on}
                     onClick={() => toggleCampaign(c)}
                     className={`press-bounce relative w-12 h-7 rounded-full transition-colors cursor-pointer ${
-                      on ? 'bg-[#D9B56F]' : 'bg-white/20'
+                      on ? 'bg-[#C59B38]' : 'bg-[#111111]/20'
                     }`}
                   >
                     <span

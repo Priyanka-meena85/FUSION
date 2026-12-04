@@ -58,7 +58,7 @@ export async function openRazorpayCheckout({ payment, description, prefill }) {
         name: prefill?.name || '',
         contact: prefill?.contact || '',
       },
-      theme: { color: '#070709' },
+      theme: { color: '#111111' },
       handler(response) {
         resolve({
           razorpay_payment_id: response.razorpay_payment_id,

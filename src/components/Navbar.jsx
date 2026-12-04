@@ -18,26 +18,26 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070709]/92 backdrop-blur-2xl text-[#F5F3EE]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-40 border-b border-[#111111]/10 bg-white/85 backdrop-blur-2xl text-[#111111]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
         <NavLink to="/" onClick={() => setDrawerOpen(false)} className="flex items-center gap-3 group">
-          <ZoviLogoMark size={44} variant="wide" />
+          <ZoviLogoMark size={40} />
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="font-display text-base sm:text-xl font-bold tracking-[0.24em] text-[#D9B56F] leading-none">
+              <span className="font-display text-base sm:text-xl font-bold tracking-[0.22em] text-[#111111] leading-none">
                 ZOVI
               </span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#F5F3EE]/70 leading-none hidden sm:inline">
+              <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#C59B38] font-bold leading-none">
                 Bridal &amp; Unisex Atelier
               </span>
             </div>
-            <div className="hidden sm:flex items-center gap-2 text-[10px] tracking-[0.14em] uppercase text-[#F5F3EE]/55 mt-1">
+            <div className="hidden sm:flex items-center gap-2 text-[10px] tracking-[0.14em] uppercase text-[#111111]/55 mt-1">
               <span>Naka Madar, Ajmer</span>
-              <span className="text-[#D9B56F]">·</span>
-              <span className="inline-flex items-center gap-1 text-[#F5F3EE] font-semibold">
-                <CssStar size={9} className="text-[#D9B56F]" /> 4.4
+              <span className="text-[#C59B38]">·</span>
+              <span className="inline-flex items-center gap-1 text-[#111111] font-semibold">
+                <CssStar size={9} className="text-[#C59B38]" /> 4.4
               </span>
-              <span className="text-[#D9B56F]">·</span>
+              <span className="text-[#C59B38]">·</span>
               <span className="inline-flex items-center gap-1">
                 <CssClock /> 10 AM – 8:30 PM
               </span>
@@ -46,7 +46,7 @@ export default function Navbar() {
         </NavLink>
 
         {/* Center: Minimal Mac Segmented Navigation */}
-        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1 bg-[#121215] p-1 rounded-full border border-white/10">
+        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1 bg-[#F5F5F7] p-1 rounded-full border border-[#111111]/8">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
@@ -55,8 +55,8 @@ export default function Navbar() {
               className={({ isActive }) =>
                 `px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all ${
                   isActive
-                    ? 'bg-[#D9B56F] text-[#070709] font-semibold shadow-sm'
-                    : 'text-[#F5F3EE]/70 hover:text-[#F5F3EE] hover:bg-white/5'
+                    ? 'bg-[#111111] text-white shadow-sm'
+                    : 'text-[#111111]/65 hover:text-[#111111] hover:bg-white'
                 }`
               }
             >
@@ -67,12 +67,12 @@ export default function Navbar() {
 
         {/* Right: EN/HI Language Toggle + Admin + WhatsApp */}
         <div className="flex items-center gap-2">
-          <div className="inline-flex items-center rounded-full border border-white/12 bg-[#121215] p-0.5 text-[10px] font-bold">
+          <div className="inline-flex items-center rounded-full border border-[#111111]/10 bg-[#F5F5F7] p-0.5 text-[10px] font-bold">
             <button
               type="button"
               onClick={() => setLang('en')}
               className={`px-2 py-1 rounded-full cursor-pointer transition ${
-                lang === 'en' ? 'bg-[#F5F3EE] text-[#070709]' : 'text-[#F5F3EE]/55'
+                lang === 'en' ? 'bg-[#111111] text-white' : 'text-[#111111]/55'
               }`}
             >
               EN
@@ -81,7 +81,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setLang('hi')}
               className={`px-2 py-1 rounded-full cursor-pointer transition ${
-                lang === 'hi' ? 'bg-[#D9B56F] text-[#070709]' : 'text-[#F5F3EE]/55'
+                lang === 'hi' ? 'bg-[#C59B38] text-[#111111]' : 'text-[#111111]/55'
               }`}
             >
               हिं
@@ -94,18 +94,18 @@ export default function Navbar() {
             className={({ isActive }) =>
               `press-bounce hidden sm:inline-block text-[11px] font-semibold px-3.5 py-1.5 rounded-full border transition ${
                 isActive
-                  ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]'
-                  : 'border-white/15 text-[#F5F3EE]/80 hover:border-[#D9B56F] hover:text-[#D9B56F] bg-[#121215]'
+                  ? 'bg-[#111111] text-[#C59B38] border-[#111111]'
+                  : 'border-[#111111]/15 text-[#111111]/75 hover:border-[#C59B38] hover:text-[#111111] bg-white'
               }`
             }
           >
             Owner Admin
           </NavLink>
           <a
-            href="https://wa.me/919829000000?text=Hi%20Zovi%20Bridal%20%26%20Unisex%20Atelier%20Ajmer"
+            href="https://wa.me/919829000000?text=Hi%20Zovi%20Bridal%20and%20Unisex%20Atelier%20Ajmer"
             target="_blank"
             rel="noreferrer"
-            className="press-bounce inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#D9B56F] text-[#070709] text-xs font-bold shadow-sm hover:bg-[#F5F3EE] transition-colors"
+            className="press-bounce inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111111] text-white text-xs font-semibold shadow-sm hover:bg-[#111111]/85 border border-[#C59B38]/40 transition-colors"
           >
             <CssPhone />
             <span className="hidden sm:inline">WhatsApp</span>
@@ -116,11 +116,11 @@ export default function Navbar() {
             aria-label="Toggle Menu"
             aria-expanded={drawerOpen}
             onClick={() => setDrawerOpen((o) => !o)}
-            className="lg:hidden w-9 h-9 rounded-full border border-white/15 bg-[#121215] flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+            className="lg:hidden w-9 h-9 rounded-full border border-[#111111]/15 bg-white flex flex-col items-center justify-center gap-1.5 cursor-pointer"
           >
-            <span className={`w-4 h-0.5 bg-[#F5F3EE] transition-transform ${drawerOpen ? 'rotate-45 translate-y-2' : ''}`} />
-            <span className={`w-4 h-0.5 bg-[#F5F3EE] transition-opacity ${drawerOpen ? 'opacity-0' : ''}`} />
-            <span className={`w-4 h-0.5 bg-[#F5F3EE] transition-transform ${drawerOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+            <span className={`w-4 h-0.5 bg-[#111111] transition-transform ${drawerOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`w-4 h-0.5 bg-[#111111] transition-opacity ${drawerOpen ? 'opacity-0' : ''}`} />
+            <span className={`w-4 h-0.5 bg-[#111111] transition-transform ${drawerOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </button>
         </div>
       </div>
@@ -129,7 +129,7 @@ export default function Navbar() {
       {drawerOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="lg:hidden border-t border-white/10 bg-[#070709]/98 backdrop-blur-xl px-4 py-4 grid grid-cols-2 gap-2 shadow-2xl"
+          className="lg:hidden border-t border-[#111111]/10 bg-white/95 backdrop-blur-xl px-4 py-4 grid grid-cols-2 gap-2 shadow-lg"
         >
           {[...NAV_LINKS, { to: '/admin', label: 'Owner Admin' }].map((link) => (
             <NavLink
@@ -140,8 +140,8 @@ export default function Navbar() {
               className={({ isActive }) =>
                 `px-3.5 py-2.5 rounded-xl text-xs font-semibold border text-center transition ${
                   isActive
-                    ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]'
-                    : 'bg-[#121215] text-[#F5F3EE]/80 border-white/10 hover:border-[#D9B56F]'
+                    ? 'bg-[#111111] text-white border-[#111111]'
+                    : 'bg-[#F5F5F7] text-[#111111]/75 border-[#111111]/10 hover:border-[#C59B38]'
                 }`
               }
             >

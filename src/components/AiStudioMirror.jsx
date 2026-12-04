@@ -111,12 +111,12 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
   };
 
   return (
-    <section className="relative overflow-hidden reveal-section py-16 sm:py-20 px-4 bg-[#070709] text-[#F5F3EE] border-y border-white/10">
+    <section className="relative overflow-hidden reveal-section py-16 sm:py-20 px-4 bg-[#111111] text-white border-y border-white/10">
       <Ambient3DLuxeCanvas variant="dark" />
       <div className="relative z-10 max-w-5xl mx-auto">
         <div className="text-center mb-8">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D9B56F] bg-[#121215] px-4 py-1.5 rounded-full border border-[#D9B56F]/35">
-            <CssSparkle size={10} /> Zovi Real-Time Mirror Studio
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C59B38] bg-white/5 px-4 py-1.5 rounded-full border border-[#C59B38]/35">
+            <CssSparkle size={10} /> Real-Time Mirror Studio
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold mt-3 text-white">
             Live Camera Try-On, Skin Guide &amp; Budget Planner
@@ -140,8 +140,8 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
               onClick={() => setActiveTab(t.id)}
               className={`press-bounce px-4 py-2 rounded-full text-xs font-semibold border cursor-pointer transition ${
                 activeTab === t.id
-                  ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F] shadow-md'
-                  : 'bg-white/5 text-[#F5F3EE]/80 border-white/15 hover:border-[#D9B56F]/60'
+                  ? 'bg-[#C59B38] text-[#111111] border-[#C59B38] shadow-md'
+                  : 'bg-white/5 text-white/80 border-white/15 hover:border-[#C59B38]/60'
               }`}
             >
               {t.label}
@@ -149,13 +149,13 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
           ))}
         </div>
 
-        <div className="rounded-3xl bg-[#121215]/95 backdrop-blur-xl border border-white/12 p-5 sm:p-8 shadow-2xl">
+        <div className="rounded-3xl bg-white/[0.04] backdrop-blur-xl border border-white/12 p-5 sm:p-8 shadow-2xl">
           {activeTab === 'ar' && (
             <div className="grid md:grid-cols-12 gap-8 items-center">
               {/* Live Real-Time Camera / Studio Portrait 3D Mirror */}
               <div className="md:col-span-5 flex flex-col items-center">
                 <Tilt3DCard maxTilt={9} scale={1.02} className="rounded-t-[140px] rounded-b-2xl">
-                  <div className="relative w-64 h-80 rounded-t-[140px] rounded-b-2xl border-2 border-[#D9B56F] bg-[#070709] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+                  <div className="relative w-64 h-80 rounded-t-[140px] rounded-b-2xl border-2 border-[#C59B38] bg-[#111111] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
                     {cameraOn ? (
                       <video
                         ref={videoRef}
@@ -186,7 +186,7 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                       style={{ background: `linear-gradient(to bottom, ${hairColour.hex}, transparent)` }}
                     />
 
-                    <div className="absolute bottom-3 inset-x-3 glass-dark rounded-xl px-3 py-1.5 text-center text-[10px] text-[#D9B56F] flex items-center justify-center gap-2">
+                    <div className="absolute bottom-3 inset-x-3 glass-dark rounded-xl px-3 py-1.5 text-center text-[10px] text-[#C59B38] flex items-center justify-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full border border-white/60" style={{ backgroundColor: lipShade.hex }} />
                       <span>{lipShade.name}</span>
                       <span className="text-white/40">·</span>
@@ -200,7 +200,7 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                   <button
                     type="button"
                     onClick={toggleCamera}
-                    className="press-bounce px-4 py-2 rounded-full bg-[#D9B56F] text-[#070709] text-[11px] font-bold cursor-pointer"
+                    className="press-bounce px-4 py-2 rounded-full bg-[#C59B38] text-[#111111] text-[11px] font-bold cursor-pointer"
                   >
                     {cameraOn ? 'Stop Live Camera' : 'Open Real-Time Camera'}
                   </button>
@@ -208,7 +208,7 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                     <button
                       type="button"
                       onClick={captureMirrorSnapshot}
-                      className="press-bounce px-4 py-2 rounded-full border border-[#D9B56F] text-[#D9B56F] text-[11px] font-semibold cursor-pointer"
+                      className="press-bounce px-4 py-2 rounded-full border border-[#C59B38] text-[#C59B38] text-[11px] font-semibold cursor-pointer"
                     >
                       Capture Snapshot
                     </button>
@@ -217,19 +217,19 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                     <a
                       href={capturedPhoto}
                       download="zovi-mirror-look.jpg"
-                      className="press-bounce px-4 py-2 rounded-full border border-white/30 text-[#F5F3EE] text-[11px] font-semibold"
+                      className="press-bounce px-4 py-2 rounded-full border border-white/30 text-white text-[11px] font-semibold"
                     >
                       Save Photo
                     </a>
                   )}
                 </div>
-                {cameraErr && <p className="text-[11px] text-[#D9B56F] mt-2 text-center">{cameraErr}</p>}
+                {cameraErr && <p className="text-[11px] text-[#C59B38] mt-2 text-center">{cameraErr}</p>}
               </div>
 
               {/* Lip & Hair Selectors */}
               <div className="md:col-span-7 space-y-6">
                 <div>
-                  <label className="text-[11px] uppercase tracking-[0.18em] text-[#D9B56F] font-bold block mb-2.5">
+                  <label className="text-[11px] uppercase tracking-[0.18em] text-[#C59B38] font-bold block mb-2.5">
                     Lipstick Shade Calibration
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -240,8 +240,8 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                         onClick={() => setLipShade(s)}
                         className={`press-bounce p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2 cursor-pointer transition ${
                           lipShade.name === s.name
-                            ? 'border-[#D9B56F] bg-white/15 text-[#F5F3EE]'
-                            : 'border-white/15 bg-[#070709]/60 text-[#F5F3EE]/75 hover:border-white/40'
+                            ? 'border-[#C59B38] bg-white/15 text-white'
+                            : 'border-white/15 bg-black/30 text-white/75 hover:border-white/40'
                         }`}
                       >
                         <span className="w-4 h-4 rounded-full border border-white/80 shrink-0" style={{ backgroundColor: s.hex }} />
@@ -252,7 +252,7 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                 </div>
 
                 <div>
-                  <label className="text-[11px] uppercase tracking-[0.18em] text-[#D9B56F] font-bold block mb-2.5">
+                  <label className="text-[11px] uppercase tracking-[0.18em] text-[#C59B38] font-bold block mb-2.5">
                     Hair Colour &amp; Gloss Tone
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -263,8 +263,8 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                         onClick={() => setHairColour(h)}
                         className={`press-bounce p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2 cursor-pointer transition ${
                           hairColour.name === h.name
-                            ? 'border-[#D9B56F] bg-white/15 text-[#F5F3EE]'
-                            : 'border-white/15 bg-[#070709]/60 text-[#F5F3EE]/75 hover:border-white/40'
+                            ? 'border-[#C59B38] bg-white/15 text-white'
+                            : 'border-white/15 bg-black/30 text-white/75 hover:border-white/40'
                         }`}
                       >
                         <span className="w-4 h-4 rounded-full border border-white/80 shrink-0" style={{ backgroundColor: h.hex }} />
@@ -274,10 +274,10 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#070709]/70 border border-white/10 p-4 text-xs text-[#F5F3EE]/85 flex items-center justify-between gap-3">
+                <div className="rounded-2xl bg-white/5 border border-white/10 p-4 text-xs text-white/80 flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-[#D9B56F] font-semibold">Studio Shade Recommendation</div>
-                    <div className="mt-0.5 text-[#F5F3EE]/70">
+                    <div className="text-[#C59B38] font-semibold">Studio Shade Recommendation</div>
+                    <div className="mt-0.5 text-white/70">
                       Pair <strong>{lipShade.name}</strong> with <strong>{hairColour.name}</strong> glossy waves for warm golden phera lighting.
                     </div>
                   </div>
@@ -285,7 +285,7 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                     <button
                       type="button"
                       onClick={() => onApplyRecommendation({ packageName: 'HD Bridal', price: 25000 })}
-                      className="btn-shimmer shrink-0 px-4 py-2 rounded-full bg-[#F5F3EE] text-[#070709] border border-[#D9B56F]/60 text-xs font-semibold cursor-pointer"
+                      className="btn-shimmer shrink-0 px-4 py-2 rounded-full bg-white text-[#111111] border border-[#C59B38]/60 text-xs font-semibold cursor-pointer"
                     >
                       Book Look
                     </button>
@@ -298,7 +298,7 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
           {activeTab === 'skin' && (
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-3">
-                <h3 className="font-display text-lg font-bold text-[#D9B56F]">Pre-Bridal Skin Guide</h3>
+                <h3 className="font-display text-lg font-bold text-[#C59B38]">Pre-Bridal Skin Guide</h3>
                 <div className="flex flex-wrap gap-2">
                   {Object.keys(SKIN_PLANS).map((sk) => (
                     <button
@@ -306,20 +306,20 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                       type="button"
                       onClick={() => setSkinType(sk)}
                       className={`px-4 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${
-                        skinType === sk ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]' : 'bg-[#070709]/60 text-[#F5F3EE]/80 border-white/15'
+                        skinType === sk ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]' : 'bg-black/40 text-white/80 border-white/15'
                       }`}
                     >
                       {sk} Skin
                     </button>
                   ))}
                 </div>
-                <div className="rounded-2xl bg-[#070709]/60 border border-white/15 p-4 text-xs text-[#F5F3EE]/90 leading-relaxed">
-                  <strong className="text-[#D9B56F]">AI Prescription ({skinType}):</strong> {SKIN_PLANS[skinType]}
+                <div className="rounded-2xl bg-white/5 border border-white/15 p-4 text-xs text-white/90 leading-relaxed">
+                  <strong className="text-[#C59B38]">AI Prescription ({skinType}):</strong> {SKIN_PLANS[skinType]}
                 </div>
               </div>
 
               <div className="space-y-3">
-                <h3 className="font-display text-lg font-bold text-[#D9B56F]">Face Shape &amp; Glam Guide</h3>
+                <h3 className="font-display text-lg font-bold text-[#C59B38]">Face Shape &amp; Glam Guide</h3>
                 <div className="flex flex-wrap gap-2">
                   {Object.keys(FACE_TIPS).map((fs) => (
                     <button
@@ -327,15 +327,15 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                       type="button"
                       onClick={() => setFaceShape(fs)}
                       className={`px-4 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${
-                        faceShape === fs ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]' : 'bg-[#070709]/60 text-[#F5F3EE]/80 border-white/15'
+                        faceShape === fs ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]' : 'bg-black/40 text-white/80 border-white/15'
                       }`}
                     >
                       {fs}
                     </button>
                   ))}
                 </div>
-                <div className="rounded-2xl bg-[#070709]/60 border border-white/15 p-4 text-xs text-[#F5F3EE]/90 leading-relaxed">
-                  <strong className="text-[#D9B56F]">AI Look Match ({faceShape} Face):</strong> {FACE_TIPS[faceShape]}
+                <div className="rounded-2xl bg-white/5 border border-white/15 p-4 text-xs text-white/90 leading-relaxed">
+                  <strong className="text-[#C59B38]">AI Look Match ({faceShape} Face):</strong> {FACE_TIPS[faceShape]}
                 </div>
               </div>
             </div>
@@ -344,12 +344,12 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
           {activeTab === 'budget' && (
             <div className="grid md:grid-cols-2 gap-6 items-center">
               <div className="space-y-3">
-                <h3 className="font-display text-lg font-bold text-[#D9B56F]">
+                <h3 className="font-display text-lg font-bold text-[#C59B38]">
                   Package Budget Planner
                 </h3>
                 <div className="flex justify-between text-xs">
-                  <span className="text-[#F5F3EE]/75">Your Bridal Budget</span>
-                  <strong className="text-[#D9B56F] text-base">₹{budget.toLocaleString('en-IN')}</strong>
+                  <span className="text-white/75">Your Bridal Budget</span>
+                  <strong className="text-[#C59B38] text-base">₹{budget.toLocaleString('en-IN')}</strong>
                 </div>
                 <input
                   type="range"
@@ -358,16 +358,16 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                   step={5000}
                   value={budget}
                   onChange={(e) => setBudget(Number(e.target.value))}
-                  className="w-full accent-[#D9B56F]"
+                  className="w-full accent-[#C59B38]"
                 />
-                <div className="rounded-2xl bg-[#070709]/60 border border-white/15 p-4 text-xs space-y-1">
-                  <div className="font-bold text-[#D9B56F]">{budgetRec.pkg}</div>
-                  <div className="text-[#F5F3EE]/75">{budgetRec.note}</div>
+                <div className="rounded-2xl bg-black/40 border border-white/15 p-4 text-xs space-y-1">
+                  <div className="font-bold text-[#C59B38]">{budgetRec.pkg}</div>
+                  <div className="text-white/75">{budgetRec.note}</div>
                 </div>
               </div>
 
               <div className="space-y-3">
-                <h3 className="font-display text-lg font-bold text-[#D9B56F]">
+                <h3 className="font-display text-lg font-bold text-[#C59B38]">
                   Lehenga &amp; Makeup Pairing
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -377,15 +377,15 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                       type="button"
                       onClick={() => setLehengaTone(l)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${
-                        lehengaTone === l ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]' : 'bg-[#070709]/60 text-[#F5F3EE]/80 border-white/15'
+                        lehengaTone === l ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]' : 'bg-black/40 text-white/80 border-white/15'
                       }`}
                     >
                       {l}
                     </button>
                   ))}
                 </div>
-                <div className="rounded-2xl bg-[#070709]/60 border border-white/15 p-4 text-xs text-[#F5F3EE]/85">
-                  <strong className="text-[#D9B56F]">Best Match for {lehengaTone}:</strong>{' '}
+                <div className="rounded-2xl bg-black/40 border border-white/15 p-4 text-xs text-white/85">
+                  <strong className="text-[#C59B38]">Best Match for {lehengaTone}:</strong>{' '}
                   {lehengaTone === 'Red'
                     ? '24K Gold Foil Lid + Velvet Bridal Red Lip'
                     : lehengaTone === 'Pastel Pink'
@@ -396,7 +396,7 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
                   <button
                     type="button"
                     onClick={() => onApplyRecommendation({ packageName: budget >= 35000 ? 'Airbrush Bridal' : 'HD Bridal', price: budget })}
-                    className="btn-shimmer px-5 py-2.5 rounded-full bg-[#F5F3EE] text-[#070709] border border-[#D9B56F]/60 text-xs font-semibold cursor-pointer"
+                    className="btn-shimmer px-5 py-2.5 rounded-full bg-white text-[#111111] border border-[#C59B38]/60 text-xs font-semibold cursor-pointer"
                   >
                     Lock Recommended Package
                   </button>
@@ -407,23 +407,23 @@ export default function AiStudioMirror({ onApplyRecommendation }) {
 
           {activeTab === 'voice' && (
             <div className="text-center max-w-xl mx-auto space-y-4">
-              <h3 className="font-display text-xl font-bold text-[#D9B56F]">
+              <h3 className="font-display text-xl font-bold text-[#C59B38]">
                 Hands-Free Voice Booking
               </h3>
-              <p className="text-xs text-[#F5F3EE]/75">
+              <p className="text-xs text-white/75">
                 Tap below and say: &ldquo;I want to book bridal makeup for 12 February&rdquo;
               </p>
               <button
                 type="button"
                 onClick={handleVoiceDemo}
-                className="btn-shimmer px-7 py-3 rounded-full bg-[#D9B56F] text-[#070709] text-sm font-bold cursor-pointer"
+                className="btn-shimmer px-7 py-3 rounded-full bg-[#C59B38] text-[#111111] text-sm font-bold cursor-pointer"
               >
                 Start Voice Booking
               </button>
               {voiceText && (
-                <div className="rounded-2xl bg-[#070709]/65 border border-white/15 p-4 text-xs space-y-1">
-                  <div className="text-[#F5F3EE]">&ldquo;{voiceText}&rdquo;</div>
-                  <div className="text-[#D9B56F] font-bold inline-flex items-center gap-1.5">
+                <div className="rounded-2xl bg-black/45 border border-white/15 p-4 text-xs space-y-1">
+                  <div className="text-white">&ldquo;{voiceText}&rdquo;</div>
+                  <div className="text-[#C59B38] font-bold inline-flex items-center gap-1.5">
                     <CssCheck /> {voiceResult}
                   </div>
                 </div>

@@ -197,22 +197,22 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
   };
 
   return (
-    <section id="admin" className="reveal-section py-14 sm:py-18 px-4 bg-[#070709] text-[#F5F3EE]">
+    <section id="admin" className="reveal-section py-14 sm:py-18 px-4 bg-[#111111] text-white">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#D9B56F] bg-[#121215] px-3.5 py-1 rounded-full border border-[#D9B56F]/45">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#C59B38] bg-white/10 px-3.5 py-1 rounded-full border border-[#C59B38]/45">
                 <CssCrown /> Owner Command Center
               </span>
               {isDemoActive && (
-                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#D9B56F]/15 border border-[#D9B56F]/50 text-[#D9B56F]">
+                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#C59B38]/15 border border-[#C59B38]/50 text-[#C59B38]">
                   Demo CRM Mode · Interactive Preview
                 </span>
               )}
             </div>
-            <h2 className="font-display text-2xl sm:text-4xl font-bold mt-3 text-[#F5F3EE]">
-              Zovi Admin Dashboard — CRM, Timers &amp; Reports
+            <h2 className="font-display text-2xl sm:text-4xl font-bold mt-3">
+              Admin Dashboard — CRM, Timers &amp; Reports
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -221,8 +221,8 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
               onClick={() => setActiveTab('operations')}
               className={`px-4 py-2 rounded-full text-xs font-bold border cursor-pointer ${
                 activeTab === 'operations'
-                  ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]'
-                  : 'border-white/15 text-[#F5F3EE]/80 hover:border-[#D9B56F]'
+                  ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]'
+                  : 'border-white/15 text-white/80 hover:border-[#C59B38]'
               }`}
             >
               Live Operations
@@ -232,8 +232,8 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
               onClick={() => setActiveTab('reports')}
               className={`px-4 py-2 rounded-full text-xs font-bold border cursor-pointer ${
                 activeTab === 'reports'
-                  ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]'
-                  : 'border-white/15 text-[#F5F3EE]/80 hover:border-[#D9B56F]'
+                  ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]'
+                  : 'border-white/15 text-white/80 hover:border-[#C59B38]'
               }`}
             >
               Monthly Reports
@@ -243,8 +243,8 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
               onClick={() => setActiveTab('pro')}
               className={`px-4 py-2 rounded-full text-xs font-bold border cursor-pointer ${
                 activeTab === 'pro'
-                  ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]'
-                  : 'border-white/15 text-[#F5F3EE]/80 hover:border-[#D9B56F]'
+                  ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]'
+                  : 'border-white/15 text-white/80 hover:border-[#C59B38]'
               }`}
             >
               Owner Pro Suite
@@ -254,8 +254,8 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
               onClick={() => setActiveTab('media')}
               className={`px-4 py-2 rounded-full text-xs font-bold border cursor-pointer ${
                 activeTab === 'media'
-                  ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]'
-                  : 'border-white/15 text-[#F5F3EE]/80 hover:border-[#D9B56F]'
+                  ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]'
+                  : 'border-white/15 text-white/80 hover:border-[#C59B38]'
               }`}
             >
               Upload IG Photos
@@ -264,7 +264,7 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
               <button
                 type="button"
                 onClick={onLogout}
-                className="px-4 py-2 rounded-full border border-white/25 text-xs font-bold text-[#F5F3EE]/80 hover:border-[#D9B56F] cursor-pointer"
+                className="px-4 py-2 rounded-full border border-white/25 text-xs font-bold text-white/80 hover:border-[#C59B38] cursor-pointer"
               >
                 Lock
               </button>
@@ -273,7 +273,7 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-full border border-[#D9B56F] text-xs font-bold text-[#D9B56F] cursor-pointer"
+                className="px-4 py-2 rounded-full border border-[#C59B38] text-xs font-bold text-[#C59B38] cursor-pointer"
               >
                 Close
               </button>
@@ -283,47 +283,47 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
 
         {/* 3 KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-7">
-          <div className="rounded-2xl bg-[#121215] border border-white/10 p-5">
-            <span className="text-xs uppercase tracking-wider text-[#F5F3EE]/60">Total Bookings</span>
-            <div className="font-display text-3xl font-bold text-[#D9B56F] mt-1">
+          <div className="rounded-2xl bg-white/[0.04] border border-white/15 p-5">
+            <span className="text-xs uppercase tracking-wider text-white/60">Total Bookings</span>
+            <div className="font-display text-3xl font-bold text-[#C59B38] mt-1">
               {data?.stats?.todayBookings ?? 5}
             </div>
-            <span className="text-[11px] text-[#F5F3EE]/70">Live from SQLite DB</span>
+            <span className="text-[11px] text-white/70">Live from SQLite DB</span>
           </div>
-          <div className="rounded-2xl bg-[#121215] border border-white/10 p-5">
-            <span className="text-xs uppercase tracking-wider text-[#F5F3EE]/60">Advance Collected</span>
-            <div className="font-display text-3xl font-bold text-[#D9B56F] mt-1">
+          <div className="rounded-2xl bg-white/[0.04] border border-white/15 p-5">
+            <span className="text-xs uppercase tracking-wider text-white/60">Advance Collected</span>
+            <div className="font-display text-3xl font-bold text-[#C59B38] mt-1">
               ₹{(data?.stats?.advanceCollected ?? 22500).toLocaleString('en-IN')}
             </div>
-            <span className="text-[11px] text-[#F5F3EE]/60">UPI &amp; ₹199 Token Advances</span>
+            <span className="text-[11px] text-white/60">UPI &amp; ₹199 Token Advances</span>
           </div>
-          <div className="rounded-2xl bg-[#121215] border border-white/10 p-5">
-            <span className="text-xs uppercase tracking-wider text-[#F5F3EE]/60">Pending 48-Hr Timers</span>
-            <div className="font-display text-3xl font-bold text-[#D9B56F] mt-1">
+          <div className="rounded-2xl bg-white/[0.04] border border-white/15 p-5">
+            <span className="text-xs uppercase tracking-wider text-white/60">Pending 48-Hr Timers</span>
+            <div className="font-display text-3xl font-bold text-[#C59B38] mt-1">
               {data?.stats?.pendingTimersCount ?? 2}
             </div>
-            <span className="text-[11px] text-[#F5F3EE]/70">Auto-release if unpaid</span>
+            <span className="text-[11px] text-white/70">Auto-release if unpaid</span>
           </div>
         </div>
 
         {activeTab === 'media' ? (
-          <div className="rounded-3xl bg-[#121215] border border-white/10 p-6 space-y-4">
+          <div className="rounded-3xl bg-white/[0.04] border border-white/15 p-6 space-y-4">
             <div>
-              <h3 className="font-display text-xl font-bold text-[#D9B56F]">
+              <h3 className="font-display text-xl font-bold text-[#C59B38]">
                 1-Click Instagram Photo Uploader (No Code Needed)
               </h3>
-              <p className="text-xs text-[#F5F3EE]/70 mt-1">
+              <p className="text-xs text-white/70 mt-1">
                 Download your photos from @zovi.atelier and upload them directly to any slot below.
               </p>
               {uploadStatus && (
-                <div className="mt-2 px-3 py-2 rounded-xl bg-[#070709] border border-[#D9B56F]/50 text-xs text-[#D9B56F]">
+                <div className="mt-2 px-3 py-2 rounded-xl bg-white/10 border border-[#C59B38]/50 text-xs text-[#C59B38]">
                   {uploadStatus}
                 </div>
               )}
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {[
-                { slot: 'logo.jpg', label: 'Zovi Header Crest Slot' },
+                { slot: 'logo.jpg', label: 'Circular Header Logo' },
                 { slot: 'bride-red.jpg', label: 'Red Lehenga Bride (Mirror)' },
                 { slot: 'bride-pastel.jpg', label: 'Pastel Bride (Mirror)' },
                 { slot: 'engagement.jpg', label: 'Engagement Look (Mirror)' },
@@ -332,15 +332,15 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
               ].map((item) => (
                 <label
                   key={item.slot}
-                  className="rounded-2xl bg-[#070709] border border-white/15 p-4 flex flex-col gap-2 cursor-pointer hover:border-[#D9B56F]"
+                  className="rounded-2xl bg-black/35 border border-white/15 p-4 flex flex-col gap-2 cursor-pointer hover:border-[#C59B38]"
                 >
-                  <span className="text-xs font-bold text-[#D9B56F]">{item.label}</span>
-                  <span className="text-[10px] text-[#F5F3EE]/60">Target: /images/{item.slot}</span>
+                  <span className="text-xs font-bold text-[#C59B38]">{item.label}</span>
+                  <span className="text-[10px] text-white/60">Target: /images/{item.slot}</span>
                   <input
                     type="file"
                     accept="image/*"
                     onChange={(e) => handleImageUpload(item.slot, e.target.files?.[0])}
-                    className="text-[11px] text-[#F5F3EE]/80 file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-[#D9B56F] file:text-[#070709] file:text-[10px] file:font-bold"
+                    className="text-[11px] text-white/80 file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-[#C59B38] file:text-[#111111] file:text-[10px] file:font-bold"
                   />
                 </label>
               ))}
@@ -349,8 +349,8 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
         ) : activeTab === 'pro' ? (
           <div className="grid md:grid-cols-2 gap-6">
             {/* Artist Performance + Staff Commission */}
-            <div className="rounded-3xl bg-[#121215] border border-white/10 p-5 space-y-3">
-              <h3 className="font-display text-lg font-bold text-[#D9B56F]">
+            <div className="rounded-3xl bg-white/[0.04] border border-white/15 p-5 space-y-3">
+              <h3 className="font-display text-lg font-bold text-[#C59B38]">
                 Artist Performance &amp; Commission
               </h3>
               {[
@@ -358,126 +358,126 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
                 { name: 'Neha Kapoor', bookings: 9, rating: 4.8, repeat: '54%', comm: '₹11,200' },
                 { name: 'Arjun Mehta', bookings: 11, rating: 4.7, repeat: '61%', comm: '₹9,800' },
               ].map((ar) => (
-                <div key={ar.name} className="rounded-xl bg-[#070709] border border-white/10 p-3 text-xs flex items-center justify-between">
+                <div key={ar.name} className="rounded-xl bg-black/35 border border-white/10 p-3 text-xs flex items-center justify-between">
                   <div>
-                    <div className="font-bold text-[#F5F3EE]">{ar.name}</div>
-                    <div className="text-[11px] text-[#F5F3EE]/65">
+                    <div className="font-bold">{ar.name}</div>
+                    <div className="text-[11px] text-white/65">
                       {ar.bookings} Bookings · {ar.rating} Rating · {ar.repeat} Repeat
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] text-[#F5F3EE]/50 block">Commission</span>
-                    <span className="font-bold text-[#D9B56F]">{ar.comm}</span>
+                    <span className="text-[10px] text-white/50 block">Commission</span>
+                    <span className="font-bold text-[#C59B38]">{ar.comm}</span>
                   </div>
                 </div>
               ))}
             </div>
 
             {/* Peak Pricing + Flash Sale + Competitor Watch + Inventory */}
-            <div className="rounded-3xl bg-[#121215] border border-white/10 p-5 space-y-4 text-xs">
-              <div className="flex items-center justify-between bg-[#070709] border border-white/10 p-3 rounded-xl">
+            <div className="rounded-3xl bg-white/[0.04] border border-white/15 p-5 space-y-4 text-xs">
+              <div className="flex items-center justify-between bg-black/35 border border-white/10 p-3 rounded-xl">
                 <div>
-                  <div className="font-bold text-[#D9B56F]">Peak Wedding Season Smart Pricing</div>
-                  <div className="text-[11px] text-[#F5F3EE]/65">Auto-adjusts Feb/Nov rates (+10% peak / off-season offers)</div>
+                  <div className="font-bold text-[#C59B38]">Peak Wedding Season Smart Pricing</div>
+                  <div className="text-[11px] text-white/65">Auto-adjusts Feb/Nov rates (+10% peak / off-season offers)</div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setPeakPricingOn((p) => !p)}
                   className={`px-3 py-1.5 rounded-full font-bold cursor-pointer ${
-                    peakPricingOn ? 'bg-[#D9B56F] text-[#070709]' : 'bg-white/10 text-[#F5F3EE]'
+                    peakPricingOn ? 'bg-[#C59B38] text-[#111111]' : 'bg-white/10 text-white'
                   }`}
                 >
                   {peakPricingOn ? 'Peak ON' : 'Standard'}
                 </button>
               </div>
 
-              <div className="flex items-center justify-between bg-[#070709] border border-white/10 p-3 rounded-xl">
+              <div className="flex items-center justify-between bg-black/35 border border-white/10 p-3 rounded-xl">
                 <div>
-                  <div className="font-bold text-[#D9B56F]">Cancelled Slot Flash Sale</div>
-                  <div className="text-[11px] text-[#F5F3EE]/65">Blast 50 local clients: Today 4 PM Slot 20% OFF</div>
+                  <div className="font-bold text-[#C59B38]">Cancelled Slot Flash Sale</div>
+                  <div className="text-[11px] text-white/65">Blast 50 local clients: Today 4 PM Slot 20% OFF</div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setFlashSent(true)}
-                  className="px-3 py-1.5 rounded-full bg-[#D9B56F] text-[#070709] font-bold cursor-pointer"
+                  className="px-3 py-1.5 rounded-full bg-[#C59B38] text-[#111111] font-bold cursor-pointer"
                 >
                   {flashSent ? 'Sent to 50!' : 'Send Flash Sale'}
                 </button>
               </div>
 
-              <div className="bg-[#070709] border border-white/10 p-3 rounded-xl space-y-1">
-                <div className="font-bold text-[#D9B56F]">Competitor Price Watch (Ajmer)</div>
-                <div className="flex justify-between text-[#F5F3EE]/80">
+              <div className="bg-black/35 border border-white/10 p-3 rounded-xl space-y-1">
+                <div className="font-bold text-[#C59B38]">Competitor Price Watch (Ajmer)</div>
+                <div className="flex justify-between text-white/80">
                   <span>HD Bridal (Zovi vs Local Luxury)</span>
-                  <strong className="text-[#D9B56F]">₹25k vs ₹28k (Save ₹3,000)</strong>
+                  <strong className="text-[#C59B38]">₹25k vs ₹28k (Save ₹3,000)</strong>
                 </div>
               </div>
 
-              <div className="bg-[#070709] border border-[#D9B56F]/40 p-3 rounded-xl flex justify-between items-center">
+              <div className="bg-white/5 border border-[#C59B38]/40 p-3 rounded-xl flex justify-between items-center">
                 <span><strong>Inventory Alert:</strong> Setting Spray low (2 days left)</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#D9B56F] text-[#070709] text-[10px] font-bold">Reorder</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#C59B38] text-[#111111] text-[10px] font-bold">Reorder</span>
               </div>
 
-              <div className="bg-[#070709] border border-white/15 p-3 rounded-xl space-y-2">
+              <div className="bg-black/35 border border-white/15 p-3 rounded-xl space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <div className="font-bold text-[#D9B56F]">Hold Watchdog &amp; WhatsApp Reminders</div>
-                    <div className="text-[11px] text-[#F5F3EE]/65">Expire overdue holds &amp; notify waitlisted brides</div>
+                    <div className="font-bold text-[#C59B38]">Hold Watchdog &amp; WhatsApp Reminders</div>
+                    <div className="text-[11px] text-white/65">Expire overdue holds &amp; notify waitlisted brides</div>
                   </div>
                   <button
                     type="button"
                     onClick={handleRunReminders}
-                    className="px-3 py-1.5 rounded-full bg-[#D9B56F] text-[#070709] font-bold cursor-pointer shrink-0"
+                    className="px-3 py-1.5 rounded-full bg-[#C59B38] text-[#111111] font-bold cursor-pointer shrink-0"
                   >
                     Run Watchdog
                   </button>
                 </div>
-                {reminderStatus && <div className="text-[11px] text-[#D9B56F]">{reminderStatus}</div>}
+                {reminderStatus && <div className="text-[11px] text-[#C59B38]">{reminderStatus}</div>}
               </div>
             </div>
           </div>
         ) : activeTab === 'reports' ? (
           /* Monthly Reports + Artist Leave Calendar */
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="rounded-3xl bg-[#121215] border border-white/10 p-6 space-y-4">
-              <h3 className="font-display text-xl font-bold text-[#D9B56F]">Feb 2026 Business Report</h3>
+            <div className="rounded-3xl bg-white/[0.04] border border-white/15 p-6 space-y-4">
+              <h3 className="font-display text-xl font-bold text-[#C59B38]">Feb 2026 Business Report</h3>
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between py-2 border-b border-white/10">
-                  <span className="text-[#F5F3EE]/70">Projected Monthly Revenue</span>
-                  <span className="font-bold text-[#D9B56F]">
+                  <span className="text-white/70">Projected Monthly Revenue</span>
+                  <span className="font-bold text-[#C59B38]">
                     ₹{(data?.stats?.totalRevenueProjected ?? 113000).toLocaleString('en-IN')}
                   </span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-white/10">
-                  <span className="text-[#F5F3EE]/70">Top-Selling Package</span>
-                  <span className="font-bold text-[#F5F3EE]">{data?.stats?.topPackage || 'HD Bridal'}</span>
+                  <span className="text-white/70">Top-Selling Package</span>
+                  <span className="font-bold">{data?.stats?.topPackage || 'HD Bridal'}</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-white/10">
-                  <span className="text-[#F5F3EE]/70">Referral Conversions (ZOVI500)</span>
-                  <span className="font-bold text-[#D9B56F]">{data?.stats?.referralConversions ?? 4} Brides</span>
+                  <span className="text-white/70">Referral Conversions (ZOVI500)</span>
+                  <span className="font-bold text-[#C59B38]">{data?.stats?.referralConversions ?? 4} Brides</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-3xl bg-[#121215] border border-white/10 p-6 space-y-3">
-              <h3 className="font-display text-xl font-bold text-[#D9B56F]">Artist Leave Calendar</h3>
-              <p className="text-xs text-[#F5F3EE]/65">
+            <div className="rounded-3xl bg-white/[0.04] border border-white/15 p-6 space-y-3">
+              <h3 className="font-display text-xl font-bold text-[#C59B38]">Artist Leave Calendar</h3>
+              <p className="text-xs text-white/65">
                 Toggle leave on 18 Feb to automatically block that artist&apos;s slot in the booking flow.
               </p>
               <div className="space-y-2">
                 {(data?.artists || []).map((a) => {
                   const onLeave18 = a.leave_dates.includes('2026-02-18');
                   return (
-                    <div key={a.id} className="flex items-center justify-between bg-[#070709] border border-white/10 p-3 rounded-xl text-xs">
+                    <div key={a.id} className="flex items-center justify-between bg-black/30 border border-white/10 p-3 rounded-xl text-xs">
                       <div>
-                        <div className="font-bold text-[#F5F3EE]">{a.name}</div>
-                        <div className="text-[11px] text-[#F5F3EE]/60">Leaves: {a.leave_dates || 'None'}</div>
+                        <div className="font-bold">{a.name}</div>
+                        <div className="text-[11px] text-white/60">Leaves: {a.leave_dates || 'None'}</div>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleToggleArtistLeave(a.id)}
                         className={`px-3 py-1.5 rounded-full font-bold cursor-pointer ${
-                          onLeave18 ? 'bg-white/15 text-[#F5F3EE] border border-white/30' : 'bg-[#D9B56F] text-[#070709]'
+                          onLeave18 ? 'bg-white/15 text-white border border-white/30' : 'bg-[#C59B38] text-[#111111]'
                         }`}
                       >
                         {onLeave18 ? 'On Leave 18 Feb' : 'Toggle 18 Feb Leave'}
@@ -492,33 +492,33 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
           <div className="grid lg:grid-cols-12 gap-6">
             <div className="lg:col-span-7 space-y-6">
               {/* Pending 48-Hr Timers */}
-              <div className="rounded-3xl bg-[#121215] border border-white/10 p-5">
-                <h3 className="font-display text-lg font-bold text-[#D9B56F] mb-3 flex items-center gap-2">
+              <div className="rounded-3xl bg-white/[0.04] border border-white/15 p-5">
+                <h3 className="font-display text-lg font-bold text-[#C59B38] mb-3 flex items-center gap-2">
                   <CssClock /> Pending 48-Hr Hold Timers
                 </h3>
                 <div className="space-y-2.5">
                   {(data?.pendingTimers || []).length === 0 ? (
-                    <p className="text-xs text-[#F5F3EE]/60">All active holds are paid &amp; locked!</p>
+                    <p className="text-xs text-white/60">All active holds are paid &amp; locked!</p>
                   ) : (
                     data.pendingTimers.map((b) => (
                       <div
                         key={b.id}
-                        className="rounded-2xl bg-[#070709] border border-[#D9B56F]/40 p-3.5 flex flex-wrap items-center justify-between gap-3"
+                        className="rounded-2xl bg-black/40 border border-[#C59B38]/40 p-3.5 flex flex-wrap items-center justify-between gap-3"
                       >
                         <div>
-                          <div className="text-sm font-bold text-[#F5F3EE]">{b.customer_name} · {b.city}</div>
-                          <div className="text-[11px] text-[#F5F3EE]/70">
+                          <div className="text-sm font-bold">{b.customer_name} · {b.city}</div>
+                          <div className="text-[11px] text-white/70">
                             {b.event_date} · {b.package_name} (Adv ₹{b.advance_amount.toLocaleString('en-IN')})
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className="font-mono text-sm font-bold text-[#D9B56F]">
+                          <span className="font-mono text-sm font-bold text-[#C59B38]">
                             {formatTimer(b.hold_expires_at, now)}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleMarkPaid(b.id)}
-                            className="press-bounce px-3 py-1.5 rounded-full bg-[#D9B56F] text-[#070709] text-[11px] font-bold cursor-pointer"
+                            className="press-bounce px-3 py-1.5 rounded-full bg-[#C59B38] text-[#111111] text-[11px] font-bold cursor-pointer"
                           >
                             Mark Paid &amp; Lock
                           </button>
@@ -530,21 +530,21 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
               </div>
 
               {/* Waitlist Auto-Refill */}
-              <div className="rounded-3xl bg-[#121215] border border-white/10 p-5">
-                <h3 className="font-display text-lg font-bold text-[#D9B56F] mb-3">
+              <div className="rounded-3xl bg-white/[0.04] border border-white/15 p-5">
+                <h3 className="font-display text-lg font-bold text-[#C59B38] mb-3">
                   Waitlist &amp; Auto-Refill Queue
                 </h3>
                 <div className="space-y-2">
                   {(data?.waitlist || []).map((w) => (
-                    <div key={w.id} className="rounded-xl bg-[#070709] border border-white/10 p-3 flex items-center justify-between text-xs">
+                    <div key={w.id} className="rounded-xl bg-white/5 border border-white/10 p-3 flex items-center justify-between text-xs">
                       <div>
-                        <span className="font-bold text-[#F5F3EE]">{w.bride_name}</span> · {w.date_str} ({w.package_name})
+                        <span className="font-bold">{w.bride_name}</span> · {w.date_str} ({w.package_name})
                       </div>
                       <button
                         type="button"
                         disabled={Boolean(w.notified)}
                         onClick={() => handleNotifyWaitlist(w.id)}
-                        className="px-3 py-1 rounded-full bg-white/10 text-[#D9B56F] font-bold text-[11px] border border-[#D9B56F]/40 cursor-pointer disabled:opacity-60"
+                        className="px-3 py-1 rounded-full bg-white/10 text-[#C59B38] font-bold text-[11px] border border-[#C59B38]/40 cursor-pointer disabled:opacity-60"
                       >
                         {w.notified ? 'WhatsApp Sent' : 'Auto-Notify'}
                       </button>
@@ -554,29 +554,29 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
               </div>
 
               {/* Unified Lead Inbox */}
-              <div className="rounded-3xl bg-[#121215] border border-white/10 p-5">
-                <h3 className="font-display text-lg font-bold text-[#D9B56F] mb-3">
+              <div className="rounded-3xl bg-white/[0.04] border border-white/15 p-5">
+                <h3 className="font-display text-lg font-bold text-[#C59B38] mb-3">
                   Unified Lead Inbox (Instagram + WhatsApp + Web)
                 </h3>
                 <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
                   {(data?.leads || []).map((lead) => (
                     <div
                       key={lead.id}
-                      className="rounded-xl bg-[#070709] border border-white/10 p-3 flex items-center justify-between gap-3 text-xs"
+                      className="rounded-xl bg-white/5 border border-white/10 p-3 flex items-center justify-between gap-3 text-xs"
                     >
                       <div>
-                        <div className="font-bold text-[#F5F3EE]">
-                          {lead.name} <span className="text-[#D9B56F] font-normal">· {lead.city}</span>
+                        <div className="font-bold text-white">
+                          {lead.name} <span className="text-[#C59B38] font-normal">· {lead.city}</span>
                         </div>
-                        <div className="text-[11px] text-[#F5F3EE]/65">
+                        <div className="text-[11px] text-white/65">
                           {lead.makeup_type} · {lead.event_date} · {lead.notes}
                         </div>
                       </div>
                       <div className="text-right shrink-0">
-                        <span className="px-2 py-0.5 rounded-full bg-white/10 border border-[#D9B56F]/40 text-[#D9B56F] text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-white/10 border border-[#C59B38]/40 text-[#C59B38] text-[10px] font-bold">
                           {lead.source}
                         </span>
-                        <div className="text-[10px] text-[#F5F3EE]/70 mt-1">{lead.status}</div>
+                        <div className="text-[10px] text-white/70 mt-1">{lead.status}</div>
                       </div>
                     </div>
                   ))}
@@ -585,8 +585,8 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
             </div>
 
             {/* Right: Bride Detail & Payment Tracking */}
-            <div className="lg:col-span-5 rounded-3xl bg-[#121215] border border-[#D9B56F]/40 p-5">
-              <h3 className="font-display text-lg font-bold text-[#D9B56F] mb-3">
+            <div className="lg:col-span-5 rounded-3xl bg-white/[0.04] border border-[#C59B38]/40 p-5">
+              <h3 className="font-display text-lg font-bold text-[#C59B38] mb-3">
                 Bride Detail &amp; Payment History
               </h3>
 
@@ -598,8 +598,8 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
                     onClick={() => setSelectedBride(b)}
                     className={`px-3 py-1 rounded-full text-[11px] font-semibold border cursor-pointer ${
                       selectedBride?.id === b.id
-                        ? 'bg-[#D9B56F] text-[#070709] border-[#D9B56F]'
-                        : 'bg-[#070709] text-[#F5F3EE]/80 border-white/15'
+                        ? 'bg-[#C59B38] text-[#111111] border-[#C59B38]'
+                        : 'bg-white/5 text-white/80 border-white/15'
                     }`}
                   >
                     {b.customer_name.split(' ')[0]}
@@ -609,47 +609,47 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMo
 
               {selectedBride && (
                 <div className="space-y-3 text-xs">
-                  <div className="rounded-2xl bg-[#070709] p-4 border border-white/15 space-y-2">
+                  <div className="rounded-2xl bg-black/35 p-4 border border-white/15 space-y-2">
                     <div className="flex justify-between">
-                      <span className="text-[#F5F3EE]/60">Bride Name</span>
-                      <span className="font-bold text-[#D9B56F]">{selectedBride.customer_name}</span>
+                      <span className="text-white/60">Bride Name</span>
+                      <span className="font-bold text-[#C59B38]">{selectedBride.customer_name}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#F5F3EE]/60">Event Date &amp; City</span>
+                      <span className="text-white/60">Event Date &amp; City</span>
                       <span>{selectedBride.event_date} · {selectedBride.city}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#F5F3EE]/60">Package</span>
+                      <span className="text-white/60">Package</span>
                       <span>{selectedBride.package_name}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#F5F3EE]/60">Outfit &amp; Jewellery</span>
+                      <span className="text-white/60">Outfit &amp; Jewellery</span>
                       <span>{selectedBride.lehenga_colour || 'Red'} · {selectedBride.jewellery || 'Kundan'}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#F5F3EE]/60">Assigned Artist</span>
+                      <span className="text-white/60">Assigned Artist</span>
                       <span>{selectedBride.artist_name || 'Riya Sen'}</span>
                     </div>
                     {selectedBride.upsells && (
-                      <div className="flex justify-between text-[#D9B56F]">
+                      <div className="flex justify-between text-[#C59B38]">
                         <span>Upsells</span>
                         <span>{selectedBride.upsells}</span>
                       </div>
                     )}
                   </div>
 
-                  <div className="rounded-2xl bg-[#070709] p-4 border border-white/15 space-y-2">
-                    <div className="text-[11px] uppercase tracking-wider text-[#D9B56F] font-bold">
+                  <div className="rounded-2xl bg-black/35 p-4 border border-white/15 space-y-2">
+                    <div className="text-[11px] uppercase tracking-wider text-[#C59B38] font-bold">
                       Payment History
                     </div>
                     <div className="flex justify-between items-center">
                       <span>Receipt {selectedBride.receipt_code}</span>
-                      <span className="font-bold text-[#D9B56F] inline-flex items-center gap-1">
+                      <span className="font-bold text-[#C59B38] inline-flex items-center gap-1">
                         {selectedBride.status === 'locked' ? <CssCheck /> : <CssLock />}
                         ₹{selectedBride.advance_amount.toLocaleString('en-IN')} ({selectedBride.status})
                       </span>
                     </div>
-                    <div className="flex justify-between text-[#F5F3EE]/60 pt-1 border-t border-white/10">
+                    <div className="flex justify-between text-white/60 pt-1 border-t border-white/10">
                       <span>Balance Due on D-Day</span>
                       <span>
                         ₹{Math.max(0, selectedBride.total_price - selectedBride.advance_amount).toLocaleString('en-IN')}
