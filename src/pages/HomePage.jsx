@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import HeroMirror from '../components/HeroMirror';
 import LookFinder from '../components/LookFinder';
 import HomeAiTeaser from '../components/HomeAiTeaser';
@@ -114,6 +114,14 @@ export default function HomePage({
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+
+  const location = useLocation();
+  useEffect(() => {
+    const id = location.state?.scrollTo;
+    if (!id) return undefined;
+    const tm = setTimeout(() => scrollTo(id), 300);
+    return () => clearTimeout(tm);
+  }, [location.state]);
 
   const handleBookLook = (lookData) => {
     onSelectLookForBooking(lookData);
