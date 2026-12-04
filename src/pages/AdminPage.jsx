@@ -1,18 +1,31 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import AdminDashboard from '../components/AdminDashboard';
-import { CssLock } from '../components/CssIcons';
+import { safeJsonFetch } from '../utils/api';
+import { CssCrown, CssLock, CssSparkle } from '../components/CssIcons';
 
 export default function AdminPage({ refreshTrigger }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
+  const [apiAvailable, setApiAvailable] = useState(true);
   const [pin, setPin] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    fetch('/api/admin/session', { credentials: 'include' })
-      .then((res) => setIsAuthenticated(res.ok))
-      .catch(() => setIsAuthenticated(false))
+    safeJsonFetch('/api/admin/session')
+      .then(({ res, data }) => {
+        setApiAvailable(true);
+        if (res.ok && data?.authenticated) {
+          setIsAuthenticated(true);
+          setDemoMode(false);
+        }
+      })
+      .catch(() => {
+        setApiAvailable(false);
+        setIsAuthenticated(false);
+      })
       .finally(() => setCheckingSession(false));
   }, []);
 
@@ -21,88 +34,130 @@ export default function AdminPage({ refreshTrigger }) {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('/api/admin/login', {
+      const { res, data } = await safeJsonFetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
         body: JSON.stringify({ pin }),
       });
-      const data = await res.json();
       if (!res.ok) {
         setError(data.error || 'Invalid PIN');
       } else {
+        setDemoMode(false);
         setIsAuthenticated(true);
         setPin('');
       }
     } catch {
-      setError('Backend server unreachable');
+      // Static Vercel / offline fallback: allow demo PIN 2026 seamlessly
+      setApiAvailable(false);
+      if (pin.trim() === '2026') {
+        setDemoMode(true);
+        setIsAuthenticated(true);
+        setPin('');
+      } else {
+        setError('Static host detected: use Demo PIN 2026 or click "Enter Demo Admin CRM" below.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
+  const handleEnterDemo = () => {
+    setError('');
+    setDemoMode(true);
+    setIsAuthenticated(true);
+  };
+
   const handleLogout = () => {
-    fetch('/api/admin/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
+    if (!demoMode) {
+      safeJsonFetch('/api/admin/logout', { method: 'POST' }).catch(() => {});
+    }
+    setDemoMode(false);
     setIsAuthenticated(false);
   };
 
   if (checkingSession) {
     return (
-      <div className="min-h-[75vh] bg-[#0B0B0C] text-[#FAF6F0] flex items-center justify-center px-4 py-16">
-        <p className="text-xs uppercase tracking-widest text-[#D4AF37]">Verifying Owner Session...</p>
+      <div className="min-h-[75vh] bg-[#111111] text-[#FDFBF7] flex items-center justify-center px-4 py-16">
+        <p className="text-xs uppercase tracking-widest text-[#F3DF98]">Verifying Owner Session...</p>
       </div>
     );
   }
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-[75vh] bg-[#0B0B0C] text-[#FAF6F0] flex items-center justify-center px-4 py-16">
-        <form
-          onSubmit={handleLogin}
-          className="w-full max-w-sm rounded-3xl bg-[#1A1214] border-2 border-[#D4AF37] p-7 text-center shadow-[0_0_40px_rgba(212,175,55,0.2)] space-y-4"
-        >
-          <div className="w-12 h-12 mx-auto rounded-full bg-[#9E1B2B] border border-[#D4AF37] flex items-center justify-center text-[#D4AF37]">
-            <CssLock />
-          </div>
-          <div>
-            <span className="text-[10px] uppercase tracking-[0.22em] text-[#D4AF37] font-bold">
-              Protected Area · By Mini Jain
-            </span>
-            <h1 className="font-display text-2xl font-bold mt-1">Owner Admin Login</h1>
-            <p className="text-xs text-white/65 mt-1">
-              Enter 4-digit Owner PIN to access bookings, revenue &amp; CRM leads.
-            </p>
-          </div>
-
-          <input
-            type="password"
-            inputMode="numeric"
-            maxLength={6}
-            required
-            value={pin}
-            onChange={(e) => setPin(e.target.value)}
-            placeholder="Enter Owner PIN"
-            className="w-full text-center tracking-[0.4em] font-mono text-lg px-4 py-3 rounded-2xl bg-black/50 border border-[#D4AF37]/50 text-[#D4AF37] focus:outline-none focus:border-[#D4AF37]"
-          />
-
-          {error && <p className="text-xs text-red-400">{error}</p>}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="btn-shimmer w-full py-3 rounded-full bg-[#9E1B2B] border border-[#D4AF37] text-xs font-bold cursor-pointer disabled:opacity-60"
+      <div className="min-h-[80vh] bg-[#111111] text-[#FDFBF7] flex items-center justify-center px-4 py-14">
+        <div className="w-full max-w-md space-y-4">
+          <form
+            onSubmit={handleLogin}
+            className="rounded-3xl bg-[#1A1614] border border-[#C9A227]/50 p-7 text-center shadow-[0_24px_70px_rgba(0,0,0,0.6)] space-y-4"
           >
-            {loading ? 'Verifying...' : 'Unlock Owner Dashboard'}
-          </button>
-        </form>
+            <div className="w-12 h-12 mx-auto rounded-full bg-[#9E1B2B] border border-[#C9A227] flex items-center justify-center text-[#F3DF98]">
+              <CssLock />
+            </div>
+            <div>
+              <span className="text-[10px] uppercase tracking-[0.22em] text-[#F3DF98] font-bold">
+                Protected Area · By Mini Jain
+              </span>
+              <h1 className="font-display text-2xl font-bold mt-1 text-white">Owner Admin Sign-In</h1>
+              <p className="text-xs text-white/65 mt-1">
+                Sign in with Owner PIN to manage live bookings, 48-hr holds, revenue &amp; CRM leads.
+              </p>
+            </div>
+
+            {!apiAvailable && (
+              <div className="rounded-xl bg-amber-950/60 border border-amber-400/40 px-3 py-2 text-[11px] text-amber-200">
+                Running in Static Hosting Preview — Demo CRM mode is enabled with PIN <strong>2026</strong>.
+              </div>
+            )}
+
+            <input
+              type="password"
+              inputMode="numeric"
+              maxLength={6}
+              required
+              value={pin}
+              onChange={(e) => setPin(e.target.value)}
+              placeholder="Enter Owner PIN (2026)"
+              className="w-full text-center tracking-[0.35em] font-mono text-base px-4 py-3 rounded-2xl bg-black/50 border border-[#C9A227]/50 text-[#F3DF98] focus:outline-none focus:border-[#F3DF98]"
+            />
+
+            {error && <p className="text-xs text-red-400">{error}</p>}
+
+            <div className="space-y-2.5">
+              <button
+                type="submit"
+                disabled={loading}
+                className="btn-shimmer w-full py-3 rounded-full bg-[#9E1B2B] border border-[#C9A227]/70 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+              >
+                {loading ? 'Verifying...' : 'Sign In With Owner PIN'}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleEnterDemo}
+                className="press-bounce w-full py-2.5 rounded-full bg-[#C9A227] text-[#111111] text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
+              >
+                <CssSparkle size={12} /> 1-Click Demo Admin CRM (Instant Access)
+              </button>
+            </div>
+
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-white/65">
+              <span>Dev PIN: <strong className="text-[#F3DF98] font-mono">2026</strong></span>
+              <Link to="/staff" className="inline-flex items-center gap-1 text-[#F3DF98] hover:underline font-semibold">
+                <CssCrown /> Open Staff Morning View &rarr;
+              </Link>
+            </div>
+          </form>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-[75vh] bg-[#0B0B0C]">
+    <div className="min-h-[75vh] bg-[#111111]">
       <AdminDashboard
         refreshTrigger={refreshTrigger}
+        demoMode={demoMode}
         onUnauthorized={handleLogout}
         onLogout={handleLogout}
       />

@@ -5,6 +5,8 @@ export default function LoyaltyMembership() {
   const [joinedPack, setJoinedPack] = useState(null);
   const [bdayDate, setBdayDate] = useState('1998-05-14');
   const [bdaySaved, setBdaySaved] = useState(false);
+  const [giftAmount, setGiftAmount] = useState(2000);
+  const [giftCode, setGiftCode] = useState('');
 
   return (
     <section className="reveal-section py-16 px-4 bg-white">
@@ -106,6 +108,40 @@ export default function LoyaltyMembership() {
               <span className="text-[#B01E2E] mt-0.5"><CssCheck /></span>
               <span><strong>Advance Policy:</strong> ₹10,000 bridal advance &amp; ₹199 daily token are non-refundable upon cancellation.</span>
             </div>
+          </div>
+        </div>
+
+        {/* Digital Fusion Gift Voucher */}
+        <div className="rounded-3xl bg-[#111111] text-[#FDFBF7] p-6 border border-[#C9A227]/40 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="space-y-1">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#F3DF98] font-bold">
+              Digital Gift Card · Instant WhatsApp Delivery
+            </span>
+            <h3 className="font-display text-xl font-bold">Gift a Fusion Glow Voucher</h3>
+            <p className="text-xs text-white/75">
+              Redeemable across Hydra Facials, Hair Spa, Gel Nails &amp; Bridal packages at Naka Madar, Ajmer.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {[2000, 5000].map((amt) => (
+              <button
+                key={amt}
+                type="button"
+                onClick={() => setGiftAmount(amt)}
+                className={`px-3.5 py-2 rounded-full text-xs font-bold border cursor-pointer ${
+                  giftAmount === amt ? 'bg-[#C9A227] text-[#111111] border-[#F3DF98]' : 'bg-white/5 text-white border-white/20'
+                }`}
+              >
+                ₹{amt.toLocaleString('en-IN')}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => setGiftCode(`GIFT-${giftAmount}-${Math.floor(100 + Math.random() * 900)}`)}
+              className="btn-shimmer px-5 py-2 rounded-full bg-[#9E1B2B] border border-[#C9A227]/60 text-white text-xs font-bold cursor-pointer"
+            >
+              {giftCode ? `Issued: ${giftCode}` : `Issue ₹${giftAmount.toLocaleString('en-IN')} Voucher`}
+            </button>
           </div>
         </div>
       </div>

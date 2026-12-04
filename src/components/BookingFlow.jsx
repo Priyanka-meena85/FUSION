@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FALLBACK_ARTISTS, PACKAGES, buildFallbackMonthDates } from '../data/salonData';
 import { useLang } from '../context/LangContext';
+import { trackEvent } from '../utils/analytics';
+import { safeJsonFetch } from '../utils/api';
 import { openRazorpayCheckout } from '../utils/razorpayCheckout';
 import { CssCalendar, CssCheck, CssClock, CssLock, CssSparkle } from './CssIcons';
 
@@ -131,6 +133,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
     setWaitlistTargetDate(null);
     setSelectedDate(d.date_str);
     setErrorMsg('');
+    trackEvent('DateChecked', { date: d.date_str, artist: activeArtist, shift: selectedShift });
     if (d.status === 'hold' && d.hold_expires_at) {
       setHoldExpiresAt(d.hold_expires_at);
     }
@@ -168,14 +171,14 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
     }
     const idempotencyKey = pendingAttemptRef.current.idempotencyKey;
 
+    trackEvent('InitiateCheckout', { package: selectedPkg.name, amount: selectedPkg.advance, mode });
     try {
-      const res = await fetch('/api/bookings', {
+      const { res, data } = await safeJsonFetch('/api/bookings', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Idempotency-Key': idempotencyKey,
         },
-        credentials: 'include',
         body: JSON.stringify({
           customer_name: brideName,
           phone,
@@ -189,7 +192,6 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
           mode,
         }),
       });
-      const data = await res.json();
       if (!res.ok) {
         setErrorMsg(data.error || 'Could not complete booking');
       } else {
@@ -203,10 +205,9 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
             prefill: { name: brideName, contact: phone },
           });
 
-          const verifyRes = await fetch('/api/payments/verify', {
+          const { res: verifyRes, data: verifyData } = await safeJsonFetch('/api/payments/verify', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
             body: JSON.stringify({
               booking_id: data.booking.id,
               orderId: rzpResponse.razorpay_order_id,
@@ -214,7 +215,6 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
               signature: rzpResponse.razorpay_signature,
             }),
           });
-          const verifyData = await verifyRes.json();
           if (!verifyRes.ok) {
             setErrorMsg(verifyData.error || 'Payment verification failed; date held for 48 hours.');
             setIsSubmitting(false);
@@ -225,12 +225,30 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
         }
 
         pendingAttemptRef.current = null;
+        trackEvent('Purchase', { receipt: finalReceipt, total: finalBooking.total_price });
         setConfirmation({ ...finalBooking, receiptCode: finalReceipt, mode });
-        await fetchCalendar();
+        await fetchCalendar(selectedMonth, activeArtist);
         if (onBookingSuccess) onBookingSuccess();
       }
     } catch (err) {
-      setErrorMsg(err?.message || 'Payment or server connection error.');
+      if (err?.message === 'STATIC_HOST_NO_API') {
+        const demoReceipt = `${mode === 'hold' ? 'HOLD' : 'FUS'}-${selectedDate.replace(/-/g, '').slice(2)}`;
+        setConfirmation({
+          id: Date.now(),
+          customer_name: brideName,
+          city: cityObj.city,
+          event_date: selectedDate,
+          package_name: selectedPkg.name,
+          artist_name: activeArtist,
+          total_price: grandTotal,
+          advance_amount: selectedPkg.advance,
+          receiptCode: demoReceipt,
+          mode,
+          isStaticDemo: true,
+        });
+      } else {
+        setErrorMsg(err?.message || 'Payment or server connection error.');
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -628,6 +646,16 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                 <div className="flex justify-between">
                   <span className="text-stone-500">Total (incl. Travel)</span>
                   <span className="font-bold">₹{Number(confirmation.total_price).toLocaleString('en-IN')}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-stone-500">Balance Due (D-Day)</span>
+                  <span className="font-bold text-[#9E1B2B]">
+                    ₹{Math.max(0, Number(confirmation.total_price) - Number(confirmation.advance_amount || selectedPkg.advance)).toLocaleString('en-IN')}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-stone-500">Reporting Shift</span>
+                  <span className="font-semibold">{selectedShift === 'Morning' ? '5:30 AM Morning' : '2:00 PM Evening'}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-stone-500">Status</span>

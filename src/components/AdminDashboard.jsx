@@ -1,5 +1,40 @@
 import React, { useEffect, useState } from 'react';
+import { safeJsonFetch } from '../utils/api';
 import { CssCheck, CssClock, CssCrown, CssLock } from './CssIcons';
+
+function buildDemoAdminData() {
+  const h47 = Date.now() + (47 * 3600 + 12 * 60) * 1000;
+  const h11 = Date.now() + 11 * 3600 * 1000;
+  return {
+    stats: {
+      todayBookings: 5,
+      advanceCollected: 42500,
+      pendingTimersCount: 2,
+    },
+    bookings: [
+      { id: 1, customer_name: 'Ananya Rathore', city: 'Jaipur', event_date: '2026-02-12', package_name: 'HD Bridal', lehenga_colour: 'Red', jewellery: 'Kundan', artist_name: 'Riya Sen', total_price: 28500, advance_amount: 10000, status: 'locked', hold_expires_at: null, receipt_code: 'FUS-2026-0212' },
+      { id: 2, customer_name: 'Priya Sharma', city: 'Ajmer', event_date: '2026-02-14', package_name: 'Airbrush Bridal', lehenga_colour: 'Maroon', jewellery: 'Kundan', artist_name: 'Riya Sen', total_price: 35000, advance_amount: 10000, status: 'hold', hold_expires_at: h47, receipt_code: 'HOLD-2026-0214' },
+      { id: 3, customer_name: 'Meera Jain', city: 'Ajmer', event_date: '2026-02-05', package_name: 'Engagement', lehenga_colour: 'Pastel', jewellery: 'Polki', artist_name: 'Neha Kapoor', total_price: 15000, advance_amount: 10000, status: 'locked', hold_expires_at: null, receipt_code: 'FUS-2026-0205' },
+      { id: 4, customer_name: 'Kavya Solanki', city: 'Kishangarh', event_date: '2026-02-21', package_name: 'HD Bridal', lehenga_colour: 'Pink', jewellery: 'Gold', artist_name: 'Simran Verma', total_price: 26500, advance_amount: 10000, status: 'hold', hold_expires_at: h11, receipt_code: 'HOLD-2026-0221' },
+      { id: 5, customer_name: 'Rohan & Simran', city: 'Ajmer', event_date: '2026-02-18', package_name: 'Groom Package', lehenga_colour: 'Ivory', jewellery: 'Gold', artist_name: 'Arjun Mehta', total_price: 8000, advance_amount: 2500, status: 'locked', hold_expires_at: null, receipt_code: 'FUS-2026-0218' },
+    ],
+    leads: [
+      { id: 1, name: 'Priya Sharma', source: 'Instagram', city: 'Ajmer', event_date: '2026-02-14', makeup_type: 'Airbrush Bridal', status: '48-Hr Hold', notes: 'Red/Maroon Lehenga + Kundan' },
+      { id: 2, name: 'Ananya Rathore', source: 'WhatsApp', city: 'Jaipur', event_date: '2026-02-12', makeup_type: 'HD Bridal', status: 'Confirmed', notes: 'Advance ₹10,000 paid via UPI' },
+      { id: 3, name: 'Nidhi Agarwal', source: 'Website', city: 'Ajmer', event_date: '2026-02-24', makeup_type: 'Engagement', status: 'New', notes: 'Look Finder: Pastel + Polki' },
+      { id: 4, name: 'Rohan Mathur', source: 'WhatsApp', city: 'Ajmer', event_date: '2026-02-19', makeup_type: 'Groom Package', status: 'New', notes: 'Beard styling + matte HD' },
+    ],
+    waitlist: [
+      { id: 1, date_str: '2026-02-12', bride_name: 'Komal Rathore', phone: '+91 98288 71234', package_name: 'HD Bridal', notified: 0 },
+    ],
+    artists: [
+      { id: 1, name: 'Riya Sen', specialty: 'Bridal & Airbrush Director', experience: '8+ Yrs · 320+ Brides', rating: 4.9, leave_dates: '2026-02-25' },
+      { id: 2, name: 'Neha Kapoor', specialty: 'Pastel, Dewy & Engagement', experience: '6+ Yrs · 180+ Looks', rating: 4.8, leave_dates: '2026-02-16' },
+      { id: 3, name: 'Arjun Mehta', specialty: 'Groom Grooming & Hair Styling', experience: '7+ Yrs · Unisex Lead', rating: 4.7, leave_dates: '2026-02-22' },
+      { id: 4, name: 'Simran Verma', specialty: 'Pre-Bridal Skin & Hydra Facial', experience: '5+ Yrs · Skin Specialist', rating: 4.8, leave_dates: '' },
+    ],
+  };
+}
 
 function formatTimer(expiresAt, now) {
   const ms = Math.max(0, expiresAt - now);
@@ -10,8 +45,9 @@ function formatTimer(expiresAt, now) {
   return [h, m, sec].map((v) => String(v).padStart(2, '0')).join(':');
 }
 
-export default function AdminDashboard({ isOpen, onClose, refreshTrigger, onUnauthorized, onLogout }) {
+export default function AdminDashboard({ isOpen, onClose, refreshTrigger, demoMode = false, onUnauthorized, onLogout }) {
   const [data, setData] = useState(null);
+  const [isDemoActive, setIsDemoActive] = useState(demoMode);
   const [selectedBride, setSelectedBride] = useState(null);
   const [activeTab, setActiveTab] = useState('operations'); // 'operations' | 'reports' | 'pro' | 'media'
   const [peakPricingOn, setPeakPricingOn] = useState(true);
@@ -47,29 +83,37 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, onUnau
   };
 
   const loadOverview = () => {
-    fetch('/api/admin/overview', {
-      credentials: 'include',
-    })
-      .then((r) => {
-        if (r.status === 401 && onUnauthorized) {
+    if (demoMode) {
+      const demo = buildDemoAdminData();
+      setIsDemoActive(true);
+      setData(demo);
+      setSelectedBride((prev) => prev || demo.bookings[0]);
+      return;
+    }
+    safeJsonFetch('/api/admin/overview')
+      .then(({ res, data: d }) => {
+        if (res.status === 401 && onUnauthorized) {
           onUnauthorized();
-          return null;
+          return;
         }
-        return r.json();
-      })
-      .then((d) => {
-        if (!d) return;
+        if (!res.ok || !d) return;
+        setIsDemoActive(false);
         setData(d);
         if (d.bookings?.length && !selectedBride) {
           setSelectedBride(d.bookings[0]);
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        const demo = buildDemoAdminData();
+        setIsDemoActive(true);
+        setData(demo);
+        setSelectedBride((prev) => prev || demo.bookings[0]);
+      });
   };
 
   useEffect(() => {
     loadOverview();
-  }, [refreshTrigger, isOpen]);
+  }, [refreshTrigger, isOpen, demoMode]);
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
@@ -77,20 +121,59 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, onUnau
   }, []);
 
   const handleMarkPaid = async (bookingId) => {
-    await fetch(`/api/bookings/${bookingId}/pay`, { method: 'POST', credentials: 'include' });
+    if (isDemoActive) {
+      setData((prev) => {
+        if (!prev) return prev;
+        const bookings = prev.bookings.map((b) =>
+          b.id === bookingId ? { ...b, status: 'locked', hold_expires_at: null } : b
+        );
+        return {
+          ...prev,
+          bookings,
+          stats: {
+            ...prev.stats,
+            pendingTimersCount: bookings.filter((b) => b.status === 'hold').length,
+          },
+        };
+      });
+      return;
+    }
+    await safeJsonFetch(`/api/bookings/${bookingId}/pay`, { method: 'POST' });
     loadOverview();
   };
 
   const handleNotifyWaitlist = async (id) => {
-    await fetch(`/api/waitlist/${id}/notify`, { method: 'POST', credentials: 'include' });
+    if (isDemoActive) {
+      setData((prev) =>
+        prev
+          ? { ...prev, waitlist: prev.waitlist.map((w) => (w.id === id ? { ...w, notified: 1 } : w)) }
+          : prev
+      );
+      return;
+    }
+    await safeJsonFetch(`/api/waitlist/${id}/notify`, { method: 'POST' });
     loadOverview();
   };
 
   const handleToggleArtistLeave = async (artistId) => {
-    await fetch(`/api/artists/${artistId}/leave`, {
+    if (isDemoActive) {
+      setData((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          artists: prev.artists.map((a) => {
+            if (a.id !== artistId) return a;
+            const list = a.leave_dates ? a.leave_dates.split(',').filter(Boolean) : [];
+            const next = list.includes('2026-02-18') ? list.filter((d) => d !== '2026-02-18') : [...list, '2026-02-18'];
+            return { ...a, leave_dates: next.join(',') };
+          }),
+        };
+      });
+      return;
+    }
+    await safeJsonFetch(`/api/artists/${artistId}/leave`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
       body: JSON.stringify({ date_str: '2026-02-18' }),
     });
     loadOverview();
@@ -98,9 +181,14 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, onUnau
 
   const handleRunReminders = async () => {
     setReminderStatus('Checking...');
+    if (isDemoActive) {
+      const holds = (data?.bookings || []).filter((b) => b.status === 'hold').length;
+      const waits = (data?.waitlist || []).filter((w) => !w.notified).length;
+      setReminderStatus(`Demo Check: ${holds} active 48-hr holds monitored & ${waits} waitlisted brides queued.`);
+      return;
+    }
     try {
-      const res = await fetch('/api/admin/run-reminders', { method: 'POST', credentials: 'include' });
-      const d = await res.json();
+      const { res, data: d } = await safeJsonFetch('/api/admin/run-reminders', { method: 'POST' });
       setReminderStatus(res.ok ? d.summary : d.error || 'Failed');
       loadOverview();
     } catch {
@@ -113,9 +201,16 @@ export default function AdminDashboard({ isOpen, onClose, refreshTrigger, onUnau
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F5E08E] bg-[#B01E2E] px-3.5 py-1 rounded-full border border-[#D4AF37]/45">
-              <CssCrown /> Owner Command Center
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F5E08E] bg-[#B01E2E] px-3.5 py-1 rounded-full border border-[#D4AF37]/45">
+                <CssCrown /> Owner Command Center
+              </span>
+              {isDemoActive && (
+                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-950/70 border border-amber-400/50 text-amber-200">
+                  Demo CRM Mode · Interactive Preview
+                </span>
+              )}
+            </div>
             <h2 className="font-display text-2xl sm:text-4xl font-bold mt-3">
               Admin Dashboard — CRM, Timers &amp; Reports
             </h2>

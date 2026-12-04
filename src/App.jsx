@@ -12,6 +12,7 @@ const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const BookPage = lazy(() => import('./pages/BookPage'));
 const ReviewsPage = lazy(() => import('./pages/ReviewsPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+const StaffPage = lazy(() => import('./pages/StaffPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 
 function ScrollToTop() {
@@ -121,6 +122,7 @@ export default function App() {
                 />
                 <Route path="/reviews" element={<ReviewsPage />} />
                 <Route path="/admin" element={<AdminPage refreshTrigger={adminRefresh} />} />
+                <Route path="/staff" element={<StaffPage />} />
                 <Route path="/contact" element={<ContactPage />} />
               </Routes>
             </Suspense>

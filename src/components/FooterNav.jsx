@@ -91,6 +91,12 @@ export default function FooterNav() {
                 >
                   @fusionsaloon16
                 </a>
+                <NavLink
+                  to="/staff"
+                  className="press-bounce px-5 py-2.5 rounded-full border border-white/25 text-white/80 text-xs font-semibold hover:border-[#D4AF37]"
+                >
+                  Staff Dispatch
+                </NavLink>
               </div>
             </div>
 

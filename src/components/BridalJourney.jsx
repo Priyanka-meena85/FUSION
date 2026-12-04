@@ -20,6 +20,8 @@ export default function BridalJourney({ onJourneyUpdate }) {
   const [otpCode, setOtpCode] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [otpNotice, setOtpNotice] = useState('');
+  const [patchConsent, setPatchConsent] = useState(false);
+  const [balancePaid, setBalancePaid] = useState(false);
 
   const handleRequestOtp = async () => {
     setOtpNotice('');
@@ -386,6 +388,43 @@ export default function BridalJourney({ onJourneyUpdate }) {
               <div className="pt-3 border-t border-white/10 text-[11px] text-[#F5E08E]">
                 <strong>D+1 Auto Thank You:</strong> &ldquo;Thank you Priya! Share your glow on Google &amp; unlock FUSION500.&rdquo;
               </div>
+            </div>
+
+            {/* Digital Skin-Patch Consent & Remaining Balance Settler */}
+            <div className="rounded-3xl bg-white/5 border border-[#C9A227]/35 p-5 space-y-3 text-xs">
+              <div className="font-display text-base font-bold text-[#F3DF98]">
+                Skin-Patch Consent &amp; D-Day Balance
+              </div>
+              <label className="flex items-start gap-2.5 cursor-pointer text-white/85">
+                <input
+                  type="checkbox"
+                  checked={patchConsent}
+                  onChange={(e) => setPatchConsent(e.target.checked)}
+                  className="mt-0.5 accent-[#C9A227]"
+                />
+                <span>
+                  I confirm I have completed / scheduled my D-15 sensitivity patch test &amp; disclosed allergies for HD/Airbrush &amp; lash adhesives.
+                </span>
+              </label>
+
+              {latestBooking && (
+                <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] uppercase text-white/60 block">Remaining Balance</span>
+                    <strong className="text-sm text-[#F3DF98]">
+                      ₹{balancePaid ? '0 (Settled)' : Math.max(0, Number(latestBooking.total_price) - Number(latestBooking.advance_amount)).toLocaleString('en-IN')}
+                    </strong>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={balancePaid}
+                    onClick={() => setBalancePaid(true)}
+                    className="btn-shimmer px-4 py-2 rounded-full bg-[#C9A227] text-[#111111] font-bold text-[11px] cursor-pointer disabled:bg-emerald-500 disabled:text-white"
+                  >
+                    {balancePaid ? 'Balance Paid ✓' : 'Pay Remaining Balance'}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
