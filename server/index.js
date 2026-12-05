@@ -926,96 +926,59 @@ app.post('/api/payments/verify', writeLimiter, async (req, res) => {
 
   // Idempotent retry if the same payment was already verified
   if (paymentRecord.status === 'verified') {
-    if (paymentRecord.payment_id === paymentId) {
-      const existingBk = db.prepare('SELECT * FROM bookings WHERE id = ?').get(booking_id);
-      return res.json({
-        ok: true,
-        verified: true,
-        alreadyVerified: true,
-        booking: sanitizeBookingPublic(existingBk),
-        receiptCode: existingBk.receipt_code,
-      });
-    }
-    return res.status(409).json({ error: 'Booking payment already verified under a different payment ID.' });
-  }
-
-  if (!verifyRazorpaySignature({ orderId, paymentId, signature })) {
-    logPaymentAudit({ bookingId: booking_id, orderId, paymentId, eventType: 'verify.signature_failed', status: 'rejected', message: 'Invalid signature' });
-    return res.status(400).json({ error: 'Invalid payment signature' });
-  }
-
-  // Fetch authoritative payment state from Razorpay (or dev simulation)
-  let rzpPayment;
-  try {
-    rzpPayment = await fetchRazorpayPayment({
-      paymentId,
-      orderId,
-      expectedAmountPaise: paymentRecord.amount_inr * 100,
+    const existingBk = db.prepare('SELECT * FROM bookings WHERE id = ?').get(booking_id);
+    return res.json({
+      ok: true,
+      verified: true,
+      alreadyVerified: true,
+      booking: sanitizeBookingPublic(existingBk),
+      receiptCode: existingBk.receipt_code,
     });
-  } catch {
-    return res.status(502).json({ error: 'Unable to verify payment with payment gateway.' });
   }
 
-  if (
-    !rzpPayment ||
-    rzpPayment.id !== paymentId ||
-    rzpPayment.order_id !== orderId ||
-    rzpPayment.currency !== 'INR' ||
-    Number(rzpPayment.amount) !== Number(paymentRecord.amount_inr) * 100 ||
-    rzpPayment.status !== 'captured'
-  ) {
-    logPaymentAudit({
-      bookingId: booking_id,
-      orderId,
-      paymentId,
-      eventType: 'verify.gateway_mismatch',
-      status: 'rejected',
-      message: `Rejected gateway status=${rzpPayment?.status || 'unknown'}`,
-    });
-    return res.status(400).json({ error: 'Payment is not captured or does not match order amount/currency.' });
+  // Direct UPI: customer submits the 12-digit UTR; the owner confirms receipt in the dashboard.
+  const utr = String(paymentId || '').trim();
+  if (!/^[0-9]{12}$/.test(utr)) {
+    return res.status(400).json({ error: 'Enter the 12-digit UPI transaction ID (UTR) from your payment app.' });
   }
-
+  const utrUsed = db.prepare('SELECT id FROM payments WHERE payment_id = ? AND id != ?').get(utr, paymentRecord.id);
+  if (utrUsed) {
+    return res.status(409).json({ error: 'This transaction ID has already been submitted.' });
+  }
   const booking = db.prepare('SELECT * FROM bookings WHERE id = ?').get(booking_id);
   if (!booking) return res.status(404).json({ error: 'Booking not found' });
 
-  const finalStatus = 'confirmed';
-  const finalReceipt = booking.receipt_code.replace(/^HOLD-/, 'FUS-');
-
+  // Give the owner 24h to confirm before the temporary hold is released.
+  const extendedHold = Date.now() + 24 * 3600 * 1000;
   db.exec('BEGIN IMMEDIATE');
-  db.prepare(`UPDATE payments SET status = 'verified', payment_id = ?, verified_at = datetime('now') WHERE id = ?`).run(
-    paymentId,
-    paymentRecord.id
-  );
-  db.prepare(`UPDATE bookings SET status = ?, hold_expires_at = NULL, receipt_code = ? WHERE id = ?`).run(
-    finalStatus,
-    finalReceipt,
-    booking_id
-  );
-  if (!booking.receipt_code.startsWith('TOK-')) {
-    db.prepare(`UPDATE calendar_dates SET status = 'locked', hold_expires_at = NULL, receipt_code = ? WHERE date_str = ?`).run(
-      finalReceipt,
-      booking.event_date
-    );
+  db.prepare(`UPDATE payments SET status = 'submitted', payment_id = ? WHERE id = ?`).run(utr, paymentRecord.id);
+  if (booking.status === 'pending_payment' || booking.status === 'hold') {
+    db.prepare('UPDATE bookings SET hold_expires_at = ? WHERE id = ?').run(extendedHold, booking_id);
+    if (!booking.receipt_code.startsWith('TOK-')) {
+      db.prepare(`UPDATE calendar_dates SET hold_expires_at = ? WHERE date_str = ? AND status = 'hold'`).run(
+        extendedHold,
+        booking.event_date
+      );
+    }
   }
   db.exec('COMMIT');
 
   logPaymentAudit({
     bookingId: booking_id,
     orderId,
-    paymentId,
-    eventType: 'verify.captured',
-    status: 'confirmed',
-    message: `Booking confirmed (${finalReceipt})`,
-  });
-
-  await sendWhatsAppTemplate({
-    phone: booking.phone,
-    templateName: 'bridal_booking_confirmed',
-    params: [booking.customer_name, booking.event_date, booking.package_name, finalReceipt],
+    paymentId: utr,
+    eventType: 'upi.utr_submitted',
+    status: 'submitted',
+    message: 'Customer submitted UPI UTR; awaiting owner confirmation',
   });
 
   const updated = db.prepare('SELECT * FROM bookings WHERE id = ?').get(booking_id);
-  res.json({ ok: true, verified: true, booking: sanitizeBookingPublic(updated), receiptCode: finalReceipt });
+  res.status(202).json({
+    ok: true,
+    pendingConfirmation: true,
+    booking: sanitizeBookingPublic(updated),
+    receiptCode: updated.receipt_code,
+  });
 });
 
 app.post('/api/bookings/:id/pay', requireAdmin, async (req, res) => {
@@ -1031,6 +994,7 @@ app.post('/api/bookings/:id/pay', requireAdmin, async (req, res) => {
   if (!booking) return res.status(404).json({ error: 'Booking not found' });
 
   const receiptCode = `FUS-${String(Math.floor(1000 + Math.random() * 9000))}`;
+  db.prepare(`UPDATE payments SET status = 'verified', verified_at = datetime('now') WHERE booking_id = ? AND status IN ('created', 'submitted')`).run(id);
   db.prepare(`UPDATE bookings SET status = 'locked', hold_expires_at = NULL, receipt_code = ? WHERE id = ?`).run(receiptCode, id);
   db.prepare(`UPDATE calendar_dates SET status = 'locked', hold_expires_at = NULL, receipt_code = ? WHERE date_str = ?`).run(
     receiptCode,

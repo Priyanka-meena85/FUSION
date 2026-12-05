@@ -155,7 +155,7 @@ const verifyPaymentSchema = z
     booking_id: z.number().int().positive(),
     orderId: z.string().min(3).max(100),
     paymentId: z.string().min(3).max(100),
-    signature: z.string().min(6).max(200),
+    signature: z.string().max(200).optional(),
   })
   .strict();
 

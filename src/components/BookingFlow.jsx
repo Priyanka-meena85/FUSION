@@ -5,7 +5,7 @@ import { useSettings } from '../context/SettingsContext';
 import { trackEvent } from '../utils/analytics';
 import { safeJsonFetch } from '../utils/api';
 import { openBridalReceiptPrint } from '../utils/printReceipt';
-import { openRazorpayCheckout } from '../utils/razorpayCheckout';
+import { openUpiCheckout } from '../utils/upiCheckout';
 import { CssCalendar, CssCheck, CssClock, CssLock, CssSparkle } from './CssIcons';
 
 const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -236,9 +236,10 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
       } else {
         let finalBooking = data.booking;
         let finalReceipt = data.receiptCode;
+        let verifyPending = false;
 
         if (mode === 'pay') {
-          const rzpResponse = await openRazorpayCheckout({
+          const upiResponse = await openUpiCheckout({
             payment: data.payment,
             description: `${selectedPkg.name} Advance (${selectedDate})`,
             prefill: { name: brideName, contact: phone },
@@ -249,9 +250,8 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               booking_id: data.booking.id,
-              orderId: rzpResponse.razorpay_order_id,
-              paymentId: rzpResponse.razorpay_payment_id,
-              signature: rzpResponse.razorpay_signature,
+              orderId: upiResponse.orderId,
+              paymentId: upiResponse.paymentId,
             }),
           });
           if (!verifyRes.ok) {
@@ -261,11 +261,12 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
           }
           finalBooking = verifyData.booking;
           finalReceipt = verifyData.receiptCode;
+          verifyPending = Boolean(verifyData.pendingConfirmation);
         }
 
         pendingAttemptRef.current = null;
         trackEvent('Purchase', { receipt: finalReceipt, total: finalBooking.total_price });
-        setConfirmation({ ...finalBooking, receiptCode: finalReceipt, mode });
+        setConfirmation({ ...finalBooking, receiptCode: finalReceipt, mode, paymentPending: verifyPending });
         await fetchCalendar(selectedMonth, activeArtist);
         if (onBookingSuccess) onBookingSuccess();
       }
@@ -685,7 +686,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
               </div>
 
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#C59B38] font-bold">
-                {confirmation.mode === 'hold' ? '48-Hr Hold Activated' : 'Booking Confirmed · WhatsApp Receipt Sent'}
+                {confirmation.mode === 'hold' ? '48-Hr Hold Activated' : confirmation.paymentPending ? 'Payment Submitted · Awaiting Salon Confirmation' : 'Booking Confirmed · WhatsApp Receipt Sent'}
               </p>
               <h4 className="font-display text-xl font-bold text-[#111111] mt-1">
                 {Number(confirmation.event_date.slice(-2))} Feb · {confirmation.package_name}, {confirmation.city}

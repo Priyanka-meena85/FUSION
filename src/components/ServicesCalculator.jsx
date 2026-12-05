@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { SERVICES_DATA } from '../data/salonData';
-import { openRazorpayCheckout } from '../utils/razorpayCheckout';
+import { openUpiCheckout } from '../utils/upiCheckout';
 import { CssCheck, CssSparkle } from './CssIcons';
 
 const TABS = ['Hair', 'Skin', 'Makeup', 'Groom'];
@@ -90,7 +90,7 @@ export default function ServicesCalculator({ onTokenBooked }) {
         return;
       }
 
-      const rzpResponse = await openRazorpayCheckout({
+      const upiResponse = await openUpiCheckout({
         payment: data.payment,
         description: '₹199 Daily Salon Slot Token',
         prefill: { name: clientName.trim(), contact: clientPhone.trim() },
@@ -102,9 +102,8 @@ export default function ServicesCalculator({ onTokenBooked }) {
         credentials: 'include',
         body: JSON.stringify({
           booking_id: data.booking.id,
-          orderId: rzpResponse.razorpay_order_id,
-          paymentId: rzpResponse.razorpay_payment_id,
-          signature: rzpResponse.razorpay_signature,
+          orderId: upiResponse.orderId,
+          paymentId: upiResponse.paymentId,
         }),
       });
       const verifyData = await verifyRes.json();
@@ -263,7 +262,7 @@ export default function ServicesCalculator({ onTokenBooked }) {
 
             {tokenReceipt && (
               <div className="mt-3 rounded-xl bg-white/10 border border-[#C59B38]/50 p-3 text-xs text-[#C59B38] flex items-center justify-between">
-                <span>Slot Locked! Token Receipt:</span>
+                <span>Payment submitted — awaiting salon confirmation. Token:</span>
                 <span className="font-mono font-bold text-white">{tokenReceipt}</span>
               </div>
             )}

@@ -7,48 +7,42 @@ const { assertSafeOutboundUrl } = require('./security/ssrf');
  * Fails closed in production if Razorpay secrets are missing.
  */
 
+const DEFAULT_UPI_ID = '8503996575@ybl';
+
+function getUpiConfig() {
+  return {
+    vpa: String(process.env.UPI_ID || DEFAULT_UPI_ID).trim(),
+    payeeName: String(process.env.UPI_PAYEE_NAME || 'Zovi Atelier').trim(),
+  };
+}
+
+/**
+ * Direct UPI payment (no gateway). Builds a upi://pay deep link for the owner's VPA.
+ * UPI to a personal VPA cannot be verified automatically: the customer submits the
+ * 12-digit UTR and the owner confirms receipt from the admin dashboard.
+ */
 async function createPaymentOrder({ amountInInr, receiptCode, customerName }) {
-  const keyId = process.env.RAZORPAY_KEY_ID;
-  const keySecret = process.env.RAZORPAY_KEY_SECRET;
-  const isProd = process.env.NODE_ENV === 'production';
-
-  if (!keyId || !keySecret) {
-    if (isProd) {
-      throw new Error('Razorpay credentials are not configured in production.');
-    }
-    return {
-      provider: 'local-simulation',
-      orderId: `sim_order_${receiptCode}`,
-      paymentId: `sim_pay_${receiptCode}`,
-      signature: `sim_sig_${receiptCode}`,
-      amount: Number(amountInInr) * 100,
-      currency: 'INR',
-      status: 'created',
-    };
-  }
-
-  const auth = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
-  const orderUrl = assertSafeOutboundUrl('https://api.razorpay.com/v1/orders', {
-    allowedHosts: ['api.razorpay.com'],
+  const { vpa, payeeName } = getUpiConfig();
+  const amount = Number(amountInInr);
+  const orderId = `upi_${receiptCode}`;
+  const params = new URLSearchParams({
+    pa: vpa,
+    pn: payeeName,
+    am: amount.toFixed(2),
+    cu: 'INR',
+    tn: `${receiptCode} ${String(customerName || '').slice(0, 30)}`.trim(),
+    tr: receiptCode,
   });
-  const res = await fetch(orderUrl, {
-    method: 'POST',
-    headers: {
-      Authorization: `Basic ${auth}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      amount: Number(amountInInr) * 100,
-      currency: 'INR',
-      receipt: receiptCode,
-      notes: { customerName },
-    }),
-  });
-  if (!res.ok) {
-    throw new Error(`Razorpay order creation failed with status ${res.status}`);
-  }
-  const data = await res.json();
-  return { provider: 'razorpay', keyId, orderId: data.id, ...data };
+  return {
+    provider: 'upi',
+    orderId,
+    vpa,
+    payeeName,
+    amount,
+    currency: 'INR',
+    status: 'created',
+    upiLink: `upi://pay?${params.toString().replaceAll('+', '%20')}`,
+  };
 }
 
 function verifyRazorpaySignature({ orderId, paymentId, signature }) {
