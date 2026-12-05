@@ -689,7 +689,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                 {confirmation.mode === 'hold' ? '48-Hr Hold Activated' : confirmation.paymentPending ? 'Payment Submitted · Awaiting Salon Confirmation' : 'Booking Confirmed · WhatsApp Receipt Sent'}
               </p>
               <h4 className="font-display text-xl font-bold text-[#111111] mt-1">
-                {Number(confirmation.event_date.slice(-2))} Feb · {confirmation.package_name}, {confirmation.city}
+                {Number(confirmation.event_date.slice(-2))} {new Date(`${confirmation.event_date}T00:00:00`).toLocaleString('en-IN', { month: 'short' })} · {confirmation.package_name}, {confirmation.city}
               </h4>
 
               <div className="mt-3 bg-[#F5F5F7] rounded-2xl p-4 border border-[#111111]/10 text-left text-xs space-y-1.5">
@@ -718,7 +718,7 @@ export default function BookingFlow({ preselectedLook, selectedArtist, onBooking
                 <div className="flex justify-between">
                   <span className="text-[#111111]/55">Status</span>
                   <span className="font-bold text-[#C59B38] inline-flex items-center gap-1">
-                    <CssLock className="scale-75" /> {confirmation.mode === 'hold' ? '48-Hr Hold' : 'Date Locked'}
+                    <CssLock className="scale-75" /> {confirmation.mode === 'hold' ? '48-Hr Hold' : confirmation.paymentPending ? 'Pending Salon Confirmation' : 'Date Locked'}
                   </span>
                 </div>
               </div>

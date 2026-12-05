@@ -5,6 +5,7 @@ function UpiDialog({ payment, description, onSubmit, onCancel }) {
   const [utr, setUtr] = useState('');
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
+  const amountLabel = Number(payment.amount).toLocaleString('en-IN');
 
   const copyVpa = async () => {
     try {
@@ -37,14 +38,14 @@ function UpiDialog({ payment, description, onSubmit, onCancel }) {
         onSubmit={submit}
         style={{ background: '#fff', color: '#111', borderRadius: 16, maxWidth: 420, width: '100%', padding: 22, fontFamily: 'inherit', boxShadow: '0 20px 60px rgba(0,0,0,.35)' }}
       >
-        <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>Pay ₹{payment.amount} via UPI</h3>
+        <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>Pay ₹{amountLabel} via UPI</h3>
         <p style={{ margin: '4px 0 14px', fontSize: 13, opacity: 0.65 }}>{description}</p>
 
         <a
           href={payment.upiLink}
           style={{ display: 'block', textAlign: 'center', background: '#111', color: '#fff', padding: '12px 14px', borderRadius: 10, fontWeight: 600, textDecoration: 'none' }}
         >
-          Open UPI app &amp; pay ₹{payment.amount}
+          Open UPI app &amp; pay ₹{amountLabel}
         </a>
 
         <div style={{ margin: '14px 0', padding: 12, background: '#F5F5F7', borderRadius: 10, fontSize: 13 }}>
@@ -55,7 +56,7 @@ function UpiDialog({ payment, description, onSubmit, onCancel }) {
               {copied ? 'Copied' : 'Copy'}
             </button>
           </div>
-          <div style={{ marginTop: 6, opacity: 0.65 }}>Amount: ₹{payment.amount} · Note: {payment.orderId.replace(/^upi_/, '')}</div>
+          <div style={{ marginTop: 6, opacity: 0.65 }}>Amount: ₹{amountLabel} · Note: {payment.orderId.replace(/^upi_/, '')}</div>
         </div>
 
         <label style={{ fontSize: 13, fontWeight: 600 }} htmlFor="upi-utr">After paying, enter the 12-digit UTR / transaction ID</label>
