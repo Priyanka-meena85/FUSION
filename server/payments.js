@@ -113,30 +113,37 @@ function verifyWebhookSignature(rawBodyBuffer, signature) {
   return timingSafeMatch(expected, signature);
 }
 
+function isPlaceholder(value) {
+  return /replace-with|replace_me|your-whatsapp-provider|example.com|changeme/i.test(String(value || ''));
+}
+
+/**
+ * Best-effort WhatsApp notification. NEVER throws: a notification failure
+ * must not fail a booking or payment request.
+ */
 async function sendWhatsAppTemplate({ phone, templateName, params = [] }) {
   const apiUrl = process.env.WHATSAPP_API_URL;
   const apiToken = process.env.WHATSAPP_API_TOKEN;
 
-  if (!apiUrl || !apiToken) {
-    return {
-      delivered: true,
-      provider: 'local-simulation',
-      phone,
-      templateName,
-      params,
-    };
+  if (!apiUrl || !apiToken || isPlaceholder(apiUrl) || isPlaceholder(apiToken)) {
+    return { delivered: true, provider: 'local-simulation', phone, templateName, params };
   }
 
-  const safeWhatsappUrl = assertSafeOutboundUrl(apiUrl);
-  const res = await fetch(safeWhatsappUrl, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiToken}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ phone, templateName, params }),
-  });
-  return { delivered: res.ok, provider: 'whatsapp-business-api' };
+  try {
+    const safeWhatsappUrl = assertSafeOutboundUrl(apiUrl);
+    const res = await fetch(safeWhatsappUrl, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ phone, templateName, params }),
+      signal: AbortSignal.timeout(4000),
+    });
+    return { delivered: res.ok, provider: 'whatsapp-business-api' };
+  } catch {
+    return { delivered: false, provider: 'whatsapp-business-api', error: 'send_failed' };
+  }
 }
 
 module.exports = {

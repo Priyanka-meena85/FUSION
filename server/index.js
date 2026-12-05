@@ -1429,6 +1429,7 @@ app.use((err, _req, res, _next) => {
   if (err?.message === 'Origin not allowed by CORS' || err?.status === 403) {
     return res.status(403).json({ error: 'Forbidden: Origin not allowed by CORS.' });
   }
+  console.error('[unhandled]', _req?.method, _req?.originalUrl, err?.stack || err);
   return res.status(500).json({ error: 'An unexpected server error occurred.' });
 });
 
